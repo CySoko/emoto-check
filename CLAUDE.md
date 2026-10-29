@@ -4,6 +4,8 @@ A web tool that gives parents a clear, sourced verdict on whether an electric tw
 
 **Read `docs/spec.md` before making changes.** Check `docs/decisions.md` for recent changes and anything marked "later."
 
+Also follow @AGENTS.md (Next.js version rules from the installer).
+
 ## Rules that never bend
 - **The legal call is made by `lib/classifier.ts` (plain code), never by the AI.** The AI only reads product pages and writes the explanation.
 - Classify by the **highest speed the bike can reach in any mode**, not the advertised speed.
