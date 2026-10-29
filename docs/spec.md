@@ -1,0 +1,162 @@
+# E-Moto Check — Design Spec (v1)
+
+*Working title. Author: Cy. ATLS 4519 Generative AI final project. Presentation: December 2, 2026.*
+*Spec approved section by section in planning chat, October 28, 2026.*
+
+## 1. Purpose
+
+Parents are buying high-powered electric two-wheelers ("e-motos") for their kids, believing they are e-bikes. Many are legally motorcycles: they need registration, a license and insurance, and kids can't legally ride them. The law hasn't caught up and enforcement is uneven, so parents have no easy way to get a straight answer.
+
+E-Moto Check gives a parent who is **about to buy** a bike a clear, sourced verdict on whether it's legal for their kid, where it can be ridden, what's realistically enforced and what they're risking. The voice is a calm parent who did the homework, not a lawyer.
+
+The goal is to solve a real problem and help people, not primarily to build a business.
+
+## 2. Scope
+
+**v1 user:** parents, at the before-buying moment.
+
+**In scope for v1**
+- Input: a bike product link or model name, the kid's age and the US state.
+- Coverage: all 50 US states. Each state's data is labeled verified or unverified.
+- Output: a single verdict card (Section 5).
+
+**Out of scope for v1** (logged as "later" in `docs/decisions.md`)
+- Police mode, or any user other than parents
+- Parents whose kid already rides, or who are dealing with a ticket or crash
+- City and county rules below state level
+- Naming specific legal bikes as alternatives
+- Accounts, saved results, sharing
+
+## 3. Architecture
+
+Five parts. The parent only sees the first one.
+
+```
+Parent → [1 Page] → [2 Bike reader (AI)] → [4 Classifier (code)] ← [3 Law table (data)]
+                                                   ↓
+                                    [5 Verdict writer (AI)] → [1 Page: verdict card]
+```
+
+**Core rule: the legal call is made by plain code (the classifier), never by the AI.** The AI reads messy product pages and writes in a human voice. It does not decide what the law says.
+
+### 3.1 Page
+A single form with three inputs (bike link or model name, kid's age, state) and a verdict card as the result. It also shows loading and error states.
+
+### 3.2 Bike reader (AI)
+- The server fetches the product page, reduces it to text and asks Claude to extract the specs into a fixed structure (Section 4.2).
+- If the input is a model name, or the page can't be read, the reader looks the bike up in the catalog (`data/catalog.json`).
+- Where the page and catalog both have the bike, the catalog values win and any mismatch is noted.
+- The reader never invents a value. Unlisted specs go into `missing`.
+
+### 3.3 Law table (data)
+`data/laws.json`: one entry per state (Section 4.1). Every fact carries a source URL. Each state has a `verified` flag set only after Cy checks it by hand. All 50 states are drafted with AI help from the actual statutes; Colorado and two more are hand-verified for v1.
+
+### 3.4 Classifier (code, no AI)
+Takes the bike specs, kid's age and state row, and returns the vehicle's legal category, the verdict, plain-language reasons, the where-to-ride grid and any missing facts (Section 4.3).
+
+**Classification uses the highest speed the bike can reach across any mode** (street, off-road, unlocked), not the advertised street-mode speed. If the two differ, the result flags it.
+
+Same inputs always give the same output.
+
+### 3.5 Verdict writer (AI)
+Turns the classifier result, plus that state's enforcement notes, into the parent-voice explanation. It may only use facts passed to it. It does not choose the verdict; the headline comes from the classifier.
+
+## 4. Data
+
+### 4.1 Law table entry (`data/laws.json`)
+Every fact is stored as `{ "value": ..., "source": "<url>" }`.
+
+- `state`, `verified` (true/false), `verified_date`, `verified_by`
+- `ebike_classes`: for each class the state recognizes, the max motor power, max assisted speed, whether a throttle is allowed and the minimum rider age
+- `moped`: the definition (speed/power limits) and requirements (registration, license, minimum age)
+- `motorcycle`: requirements (registration, license, insurance, minimum age)
+- `where_allowed`: for each category, whether it's allowed on streets, bike lanes, bike paths, trails and private land
+- `enforcement_notes`: a list of `{ text, source, date }` from news and local police statements, **labeled as reporting, not law**
+
+### 4.2 Bike specs (bike reader output)
+- `model`, `source` (`page` / `catalog` / `both`)
+- `motor_watts` (nominal rating; peak recorded separately if listed)
+- `max_speed_mph` (highest across all modes), `advertised_speed_mph`, `unlockable` (true/false)
+- `has_pedals`, `has_throttle`, `weight_lbs`
+- `missing`: list of specs that couldn't be found
+
+### 4.3 Classifier result
+- `category`: e.g. `ebike_class_1`, `ebike_class_2`, `ebike_class_3`, `moped`, `motorcycle`
+- `verdict`: exactly one of `legal`, `legal_with_registration`, `private_land_only`, `not_legal`, `cannot_determine`
+- `reasons`: plain-language list, each pointing to the spec and the law fact that drove it
+- `age_ok`, `where_ride` grid, `unlock_flag`, `missing_facts`
+
+### 4.4 Catalog (`data/catalog.json`)
+10–15 popular models with hand-checked specs and source links. It is a check on the bike reader, not a list of recommendations.
+
+## 5. Verdict card
+
+From top to bottom:
+
+1. **Headline:** one of the four verdicts (*Legal for your kid* / *Legal only with registration/license* / *Private land only* / *Not legal for your kid*), or *Couldn't determine*. Plus one plain sentence of why.
+2. **What this bike legally is in your state:** the reasoning, with the deciding specs and thresholds. If unlockable: "Advertised as X mph, unlocks to Y mph."
+3. **Where they can ride:** yes/no grid for streets, bike lanes, bike paths, trails and private land.
+4. **What's actually enforced:** enforcement notes, visibly labeled as news and local reporting.
+5. **What you're risking:** tickets, impound and insurance/liability, from table facts only.
+6. **If it's a no, what would work:** a description of the bike type that would be legal for this kid in this state. No named models in v1.
+7. **Fine print:** sources, the verified/unverified badge, the specs read (missing ones flagged) and a short "not legal advice" line.
+
+Tone: direct and calm, no scare tactics, no legalese.
+
+## 6. Error handling
+
+| Situation | What the tool does |
+|---|---|
+| Link can't be read (blocked, timeout) | Says so plainly and asks for the model name; checks the catalog. Never guesses specs. |
+| Specs missing | Names the missing spec and why it matters. If the verdict needs it, returns `cannot_determine`. |
+| Not an electric two-wheeler | Says the tool only covers electric two-wheelers. |
+| State data incomplete | Returns `cannot_determine` with what's missing and who to ask (e.g. the state DMV). |
+| AI service unavailable | "Try again in a minute." No partial verdict. |
+| AI text contradicts the classifier | A consistency check rejects the text and regenerates it once. If it fails again, show the classifier result with a plain template explanation. |
+
+## 7. Testing
+
+1. **Classifier:** unit tests written before the code (test-driven). Each verified state gets cases covering every verdict, age edge cases and an unlockable bike.
+2. **Law table:** a validation script fails if any state is missing a required field or any fact lacks a source. It runs with the tests.
+3. **Bike reader:** about 10 saved product pages as fixtures; extracted specs must match hand-read values, including unlock detection.
+4. **Verdict writer:** the automatic consistency check, plus a set of about 10 scenarios Cy reads before each demo.
+5. **Real parents:** 3–5 parents (via Nextdoor/Facebook) use it unassisted. Key question: *"Did this change what you'd buy?"*
+
+## 8. Definition of done (Dec 2)
+
+- [ ] Colorado plus two more states hand-verified, with passing classifier tests
+- [ ] All 50 states drafted and sourced, unverified ones labeled
+- [ ] 10–15 bikes in the catalog
+- [ ] At least 3 real parents have used it
+- [ ] Deployed live on Vercel
+
+New ideas after this point go into `docs/decisions.md` as "later," not into the v1 build.
+
+## 9. Stack
+
+- **Next.js** (TypeScript, App Router, Tailwind CSS), hosted on **Vercel**, auto-deployed from GitHub
+- **Claude via the Anthropic API** for the bike reader and verdict writer. The API key lives only in Vercel environment variables, never in the repo or the browser.
+- **Vitest** for tests
+- Data as JSON files in the repo, with every change versioned in git
+
+### Project layout
+```
+app/page.tsx             form + verdict card
+app/api/check/route.ts   server endpoint: runs the pipeline
+lib/types.ts             shared data shapes (law entry, bike specs, classifier result)
+lib/bikeReader.ts
+lib/classifier.ts
+lib/verdictWriter.ts
+lib/consistencyCheck.ts
+data/laws.json
+data/catalog.json
+scripts/validate-laws.ts
+tests/                   classifier, law table, bike reader (with fixtures/)
+docs/spec.md, docs/decisions.md, docs/handoffs/
+CLAUDE.md
+```
+
+## 10. Decisions still to make
+
+- **Which two states to hand-verify alongside Colorado.** Cy picks these before law-table work starts (first task in the implementation plan).
+- **Final product name.** Not needed for building; needed before the presentation.
