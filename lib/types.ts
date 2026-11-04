@@ -9,10 +9,13 @@ export const PLACES: Place[] = ['streets', 'bike_lanes', 'bike_paths', 'trails',
 
 export interface EbikeClassRule {
   class: 1 | 2 | 3;
-  max_watts: Fact<number>;
+  label?: string; // the state's own name for this tier, e.g. "low-speed electric bicycle" (NJ)
+  max_watts: Fact<number | 'none'>; // 'none' = the definition sets no wattage cap
   max_assisted_speed_mph: Fact<number>;
   throttle_allowed: Fact<boolean>;
   min_age: Fact<number>; // 0 = no minimum
+  registration_required?: Fact<boolean>; // absent = not required (e.g. NJ requires it)
+  license_required?: Fact<boolean>;
 }
 
 export interface StateLaw {

@@ -42,10 +42,11 @@ function legalAlternative(law: StateLaw, kidAge: number): string | null {
   const ok = law.ebike_classes.filter((c) => c.min_age.value != null && kidAge >= (c.min_age.value as number) && c.max_watts.value != null && c.max_assisted_speed_mph.value != null);
   if (!ok.length) return null;
   const nums = ok.map((c) => c.class).sort();
-  const w = Math.min(...ok.map((c) => c.max_watts.value as number));
+  const caps = ok.map((c) => c.max_watts.value).filter((v): v is number => typeof v === 'number');
+  const w = caps.length ? Math.min(...caps) : null;
   const slowest = ok.reduce((a, b) => ((a.max_assisted_speed_mph.value as number) <= (b.max_assisted_speed_mph.value as number) ? a : b));
   const label = nums.length === 1 ? `Class ${nums[0]}` : `Class ${nums.slice(0, -1).join(', ')} or ${nums[nums.length - 1]}`;
-  return `A ${label} e-bike: working pedals, ${w}W or less, and motor help that tops out at ${slowest.max_assisted_speed_mph.value} mph.`;
+  return `A ${label} e-bike: working pedals, ${w != null ? `${w}W or less, ` : ''}and motor help that tops out at ${slowest.max_assisted_speed_mph.value} mph.`;
 }
 
 export function templateExplanation({ specs, result, law, kidAge }: WriterInput): Explanation {

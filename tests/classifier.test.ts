@@ -137,3 +137,21 @@ test('where_ride for an undecided category is allowed only where both allow', ()
   expect(r.where_ride.bike_lanes).toBe(false);
   expect(r.where_ride.streets).toBe(true);
 });
+
+// Schema extension for states like NJ where e-bikes need registration/license
+test('e-bike class that requires registration → legal_with_registration when age ok', () => {
+  const law = makeSampleLaw();
+  law.ebike_classes[1].registration_required = { value: true, source: 'https://example.test/reg' };
+  law.ebike_classes[1].license_required = { value: true, source: 'https://example.test/lic' };
+  law.ebike_classes[1].label = 'motorized bicycle';
+  const r = classify(makeSpecs(), 16, law);
+  expect(r.verdict).toBe('legal_with_registration');
+  expect(r.reasons[0].text).toMatch(/motorized bicycle/);
+});
+
+test('e-bike class with no wattage cap ("none")', () => {
+  const law = makeSampleLaw();
+  law.ebike_classes.forEach((c) => (c.max_watts.value = 'none'));
+  const r = classify(makeSpecs({ motor_watts: 1500 }), 12, law);
+  expect(r.category).toBe('ebike_class_2');
+});

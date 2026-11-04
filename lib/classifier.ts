@@ -86,9 +86,10 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
   else {
     const speeds = classes.map((c) => c.max_assisted_speed_mph.value);
     const wattsCaps = classes.map((c) => c.max_watts.value);
+    const anyUncapped = wattsCaps.includes('none');
     if (speed != null && speeds.length && speeds.every((s) => s != null) && speed > Math.max(...(speeds as number[])))
       notEbikeWhy = `At ${speed} mph it is faster than any e-bike class allows (${Math.max(...(speeds as number[]))} mph)`;
-    else if (watts != null && wattsCaps.length && wattsCaps.every((w) => w != null) && watts > Math.max(...(wattsCaps as number[])))
+    else if (!anyUncapped && watts != null && wattsCaps.length && wattsCaps.every((w) => w != null) && watts > Math.max(...(wattsCaps as number[])))
       notEbikeWhy = `Its ${watts}W motor is over the e-bike limit (${Math.max(...(wattsCaps as number[]))}W)`;
   }
   const notEbikeSource = notEbikeWhy ? (classes[0]?.max_watts.source ?? null) : null;
@@ -105,7 +106,7 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
       const maxW = need(c.max_watts, `ebike_classes[${idx}].max_watts`);
       const maxS = need(c.max_assisted_speed_mph, `ebike_classes[${idx}].max_assisted_speed_mph`);
       if (maxW == null || maxS == null) return undetermined();
-      if ((watts as number) > maxW || (speed as number) > maxS) continue;
+      if ((maxW !== 'none' && (watts as number) > maxW) || (speed as number) > maxS) continue;
       if (specs.has_pedals == null || specs.has_throttle == null) {
         if (specs.has_pedals == null) missing.push('has_pedals');
         if (specs.has_throttle == null) missing.push('has_throttle');
@@ -117,7 +118,7 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
       category = `ebike_class_${c.class}` as Category;
       classIdx = idx;
       reasons.push({
-        text: `It has pedals, a ${watts}W motor and tops out at ${speed} mph, which fits ${law.state_name}'s Class ${c.class} e-bike limits (${maxW}W, ${maxS} mph${specs.has_throttle ? ', throttle allowed' : ''}).`,
+        text: `It has pedals, a ${watts}W motor and tops out at ${speed} mph, which fits ${law.state_name}'s ${c.label ?? `Class ${c.class} e-bike`} limits (${maxW === 'none' ? '' : `${maxW}W, `}${maxS} mph${specs.has_throttle ? ', throttle allowed' : ''}).`,
         spec: 'motor_watts, max_speed_mph, has_pedals, has_throttle',
         law_source: c.max_watts.source,
       });
@@ -140,12 +141,23 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
     const minAge = need(c.min_age, `ebike_classes[${classIdx}].min_age`);
     if (minAge == null) return undetermined();
     const ageOk = kidAge >= minAge;
-    const verdict: Verdict = ageOk ? 'legal' : 'not_legal';
+    const reg = c.registration_required?.value;
+    const lic = c.license_required?.value;
+    if (c.registration_required && reg == null) missing.push(`ebike_classes[${classIdx}].registration_required`);
+    if (c.license_required && lic == null) missing.push(`ebike_classes[${classIdx}].license_required`);
+    if (missing.length) return undetermined();
+    const verdict: Verdict = !ageOk ? 'not_legal' : reg || lic ? 'legal_with_registration' : 'legal';
     reasons.push({
       text: minAge === 0 ? `${law.state_name} sets no minimum age for this class.` : `${law.state_name} requires riders of this class to be at least ${minAge}; your kid is ${kidAge}.`,
       spec: 'kid_age',
       law_source: c.min_age.source,
     });
+    if (reg || lic)
+      reasons.push({
+        text: `In ${law.state_name} this class must be ${[reg && 'registered', lic && 'ridden with a license'].filter(Boolean).join(' and ')}.`,
+        spec: 'kid_age',
+        law_source: (reg ? c.registration_required : c.license_required)!.source,
+      });
     return { category, verdict, reasons, age_ok: ageOk, where_ride: whereFor(category, verdict, law), unlock_flag: unlock, missing_facts: [] };
   }
 
