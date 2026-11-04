@@ -5,10 +5,21 @@ import { extractSpecs, writeExplanation } from '@/lib/ai';
 import laws from '@/data/laws.json';
 import catalog from '@/data/catalog.json';
 import type { CatalogEntry, StateLaw } from '@/lib/types';
+import { clientKey, createRateLimiter } from '@/lib/rateLimit';
 
 export const maxDuration = 60;
 
+const limiter = createRateLimiter({ limit: 20, windowMs: 60 * 60 * 1000 });
+
 export async function POST(request: Request) {
+  const rl = limiter.check(clientKey(request.headers));
+  if (!rl.ok) {
+    const mins = Math.ceil(rl.retryAfterSec / 60);
+    return Response.json(
+      { error: { code: 'rate_limited', message: `You've run 20 checks in the last hour. Try again in about ${mins} minute${mins === 1 ? '' : 's'}.` } },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } },
+    );
+  }
   let body: unknown;
   try {
     body = await request.json();

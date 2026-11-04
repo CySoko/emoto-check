@@ -37,6 +37,8 @@ One line per decision: date, what, why. Newest at the bottom. "Later" items are 
 - Schema: moped speed cap and e-bike wattage cap can be "none"; e-bike tiers can require registration/license and carry the state's own label. Why: Colorado's low-power scooter has no speed cap; NJ e-bikes need registration.
 - Classifier answers even without the nominal wattage when moped vs. motorcycle gives the same answer for this kid. Why: most listings give only peak watts, and for kids under 16 both tiers are "private land only."
 
+- 2026-11-04: **20 checks per visitor per hour** (by IP, kept in server memory). Why: the site is public and each check costs a few cents. Best effort only; the Anthropic spend limit is the hard cap. A shared store (e.g. Upstash Redis) would make it exact.
+
 ## Later
 - Police mode
 - Kid-already-rides and something-happened moments
