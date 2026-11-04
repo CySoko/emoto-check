@@ -1,1 +1,477 @@
-[]
+[
+  {
+    "state": "CO",
+    "state_name": "Colorado",
+    "verified": false,
+    "verified_date": null,
+    "verified_by": null,
+    "ebike_classes": [
+      {
+        "class": 1,
+        "max_watts": {
+          "value": 750,
+          "source": "https://content.leg.colorado.gov/node/1154731"
+        },
+        "max_assisted_speed_mph": {
+          "value": 20,
+          "source": "https://content.leg.colorado.gov/content/electric-bicycles"
+        },
+        "throttle_allowed": {
+          "value": false,
+          "source": "https://legiscan.com/CO/text/HB1151/id/1578684/Colorado-2017-HB1151-Enrolled.pdf"
+        },
+        "min_age": {
+          "value": 0,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        }
+      },
+      {
+        "class": 2,
+        "max_watts": {
+          "value": 750,
+          "source": "https://content.leg.colorado.gov/node/1154731"
+        },
+        "max_assisted_speed_mph": {
+          "value": 20,
+          "source": "https://content.leg.colorado.gov/content/electric-bicycles"
+        },
+        "throttle_allowed": {
+          "value": true,
+          "source": "https://legiscan.com/CO/text/HB1151/id/1578684/Colorado-2017-HB1151-Enrolled.pdf"
+        },
+        "min_age": {
+          "value": 0,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        }
+      },
+      {
+        "class": 3,
+        "max_watts": {
+          "value": 750,
+          "source": "https://content.leg.colorado.gov/node/1154731"
+        },
+        "max_assisted_speed_mph": {
+          "value": 28,
+          "source": "https://content.leg.colorado.gov/content/electric-bicycles"
+        },
+        "throttle_allowed": {
+          "value": false,
+          "source": "https://content.leg.colorado.gov/content/electric-bicycles"
+        },
+        "min_age": {
+          "value": 16,
+          "source": "https://content.leg.colorado.gov/node/1155481"
+        }
+      }
+    ],
+    "moped": {
+      "max_speed_mph": {
+        "value": "none",
+        "source": "https://content.leg.colorado.gov/node/928251"
+      },
+      "max_watts": {
+        "value": 4476,
+        "source": "https://content.leg.colorado.gov/node/928251"
+      },
+      "registration_required": {
+        "value": true,
+        "source": "https://content.leg.colorado.gov/node/928251"
+      },
+      "license_required": {
+        "value": true,
+        "source": "https://content.leg.colorado.gov/node/928251"
+      },
+      "min_age": {
+        "value": 16,
+        "source": "https://www.superiorcolorado.gov/Community/News/Not-all-electric-rides-are-e-bikes"
+      }
+    },
+    "motorcycle": {
+      "registration_required": {
+        "value": true,
+        "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+      },
+      "license_required": {
+        "value": true,
+        "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+      },
+      "insurance_required": {
+        "value": true,
+        "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+      },
+      "min_age": {
+        "value": 16,
+        "source": "https://www.superiorcolorado.gov/Community/News/Not-all-electric-rides-are-e-bikes"
+      }
+    },
+    "where_allowed": {
+      "ebike_class_1": {
+        "streets": {
+          "value": true,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        },
+        "bike_lanes": {
+          "value": true,
+          "source": "https://www.bikelaw.com/2017/08/colorado-electric-bicycle-laws/"
+        },
+        "bike_paths": {
+          "value": true,
+          "source": "https://content.leg.colorado.gov/sites/default/files/issue_brief_on_electric_bicycles_8232017.pdf"
+        },
+        "trails": {
+          "value": null,
+          "source": "https://content.leg.colorado.gov/content/electric-bicycles"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://crimewatch.net/us/co/weld/keenesburg-pd/174292/post/highway-vehicles-atvs-and-public-roadways"
+        }
+      },
+      "ebike_class_2": {
+        "streets": {
+          "value": true,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        },
+        "bike_lanes": {
+          "value": true,
+          "source": "https://www.bikelaw.com/2017/08/colorado-electric-bicycle-laws/"
+        },
+        "bike_paths": {
+          "value": true,
+          "source": "https://content.leg.colorado.gov/sites/default/files/issue_brief_on_electric_bicycles_8232017.pdf"
+        },
+        "trails": {
+          "value": null,
+          "source": "https://content.leg.colorado.gov/content/electric-bicycles"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://crimewatch.net/us/co/weld/keenesburg-pd/174292/post/highway-vehicles-atvs-and-public-roadways"
+        }
+      },
+      "ebike_class_3": {
+        "streets": {
+          "value": true,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        },
+        "bike_lanes": {
+          "value": true,
+          "source": "https://www.bikelaw.com/2017/08/colorado-electric-bicycle-laws/"
+        },
+        "bike_paths": {
+          "value": false,
+          "source": "https://content.leg.colorado.gov/content/electric-bicycles"
+        },
+        "trails": {
+          "value": null,
+          "source": "https://content.leg.colorado.gov/content/electric-bicycles"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://crimewatch.net/us/co/weld/keenesburg-pd/174292/post/highway-vehicles-atvs-and-public-roadways"
+        }
+      },
+      "moped": {
+        "streets": {
+          "value": true,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        },
+        "bike_lanes": {
+          "value": true,
+          "source": "https://www.superiorcolorado.gov/Community/News/Not-all-electric-rides-are-e-bikes"
+        },
+        "bike_paths": {
+          "value": null,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        },
+        "trails": {
+          "value": false,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://crimewatch.net/us/co/weld/keenesburg-pd/174292/post/highway-vehicles-atvs-and-public-roadways"
+        }
+      },
+      "motorcycle": {
+        "streets": {
+          "value": true,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        },
+        "bike_lanes": {
+          "value": null,
+          "source": "https://www.jeffcosheriffco.gov/safety/e-bikes"
+        },
+        "bike_paths": {
+          "value": false,
+          "source": "https://www.townofbreckenridge.com/home/showpublisheddocument/27248/639125328577430000"
+        },
+        "trails": {
+          "value": false,
+          "source": "https://www.townofbreckenridge.com/home/showpublisheddocument/27248/639125328577430000"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://codes.findlaw.com/co/title-33-parks-and-wildlife/co-rev-st-sect-33-14-5-102/"
+        }
+      }
+    },
+    "enforcement_notes": [
+      {
+        "text": "Colorado Springs police say electric dirt bikes aren't legal on public roads there, and their rule of thumb is that no pedals means it's an e-motorcycle under state law.",
+        "source": "https://www.kktv.com/2026/07/10/e-motorcycles-raise-safety-concerns-popularity-grows-among-kids-teens-colorado/",
+        "date": "2026-07-10"
+      },
+      {
+        "text": "A 2026 bill to fine parents when a minor rides an e-bike or e-motorcycle illegally (HB26-1125) did not pass statewide.",
+        "source": "https://www.kktv.com/2026/07/10/e-motorcycles-raise-safety-concerns-popularity-grows-among-kids-teens-colorado/",
+        "date": "2026-07-10"
+      },
+      {
+        "text": "A new state law (HB26-1079, the Cole Bradley Act) took effect Aug 12, 2026: minors now need a parent's written permission to get a motorcycle instruction permit.",
+        "source": "https://www.denver7.com/news/state-news/new-colorado-law-aims-to-curb-e-motorbike-crashes-among-minors-as-vehicles-rise-in-popularity",
+        "date": "2026-08-12"
+      },
+      {
+        "text": "Commerce City police cited three teens and their parents after catching them doing wheelies on e-motos on a busy road.",
+        "source": "https://kosi101.com/colorados-new-e-bike-law-can-give-tickets-to-parents-what-you-need-to-know/",
+        "date": "2026-08-13"
+      },
+      {
+        "text": "Aurora fines parents $250 or more if they knowingly let a child under 18 ride an off-highway vehicle in violation of city rules.",
+        "source": "https://gazettedev.gazette.com/2026/06/09/as-juvenile-e-moto-riders-zoom-out-of-control-colorado-counties-threaten-to-go-after-parents/",
+        "date": "2026-06-09"
+      },
+      {
+        "text": "Jefferson County Sheriff: unregistered vehicles may be impounded, and adults who knowingly let a minor ride illegally may be charged with contributing to the delinquency of a minor.",
+        "source": "https://www.jeffcosheriffco.gov/safety/e-bikes",
+        "date": "2026-11-04"
+      }
+    ]
+  },
+  {
+    "state": "CA",
+    "state_name": "California",
+    "verified": false,
+    "verified_date": null,
+    "verified_by": null,
+    "ebike_classes": [
+      {
+        "class": 1,
+        "max_watts": {
+          "value": 750,
+          "source": "https://www.escalon.gov/DocumentCenter/View/345"
+        },
+        "max_assisted_speed_mph": {
+          "value": 20,
+          "source": "https://www.ssfca.gov/Departments/Police-Department/Electric-Bikes-Scooters-and-Motorcycles"
+        },
+        "throttle_allowed": {
+          "value": false,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "min_age": {
+          "value": 0,
+          "source": "https://rpcity.org/m/faq?cat=42"
+        }
+      },
+      {
+        "class": 2,
+        "max_watts": {
+          "value": 750,
+          "source": "https://www.escalon.gov/DocumentCenter/View/345"
+        },
+        "max_assisted_speed_mph": {
+          "value": 20,
+          "source": "https://www.ssfca.gov/Departments/Police-Department/Electric-Bikes-Scooters-and-Motorcycles"
+        },
+        "throttle_allowed": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "min_age": {
+          "value": 0,
+          "source": "https://rpcity.org/m/faq?cat=42"
+        }
+      },
+      {
+        "class": 3,
+        "max_watts": {
+          "value": 750,
+          "source": "https://www.escalon.gov/DocumentCenter/View/345"
+        },
+        "max_assisted_speed_mph": {
+          "value": 28,
+          "source": "https://rpcity.org/m/faq?cat=42"
+        },
+        "throttle_allowed": {
+          "value": false,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "min_age": {
+          "value": 16,
+          "source": "https://rpcity.org/m/faq?cat=42"
+        }
+      }
+    ],
+    "moped": {
+      "max_speed_mph": {
+        "value": 30,
+        "source": "https://www.rocklin.ca.gov/530/E-Bike-NEV-Information"
+      },
+      "max_watts": {
+        "value": 2983,
+        "source": "https://atrn.assembly.ca.gov/sites/atrn.assembly.ca.gov/files/AB%201096%20analysis.pdf"
+      },
+      "registration_required": {
+        "value": true,
+        "source": "https://www.saferoutestoschools.org/wp-content/uploads/2024/07/Letter-from-Chiefs-RE-E-bikes-High-Schools.pdf"
+      },
+      "license_required": {
+        "value": true,
+        "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+      },
+      "min_age": {
+        "value": 16,
+        "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+      }
+    },
+    "motorcycle": {
+      "registration_required": {
+        "value": true,
+        "source": "https://www.legintent.com/?p=13685"
+      },
+      "license_required": {
+        "value": true,
+        "source": "https://www.legintent.com/?p=13685"
+      },
+      "insurance_required": {
+        "value": null,
+        "source": "https://www.legintent.com/?p=13685"
+      },
+      "min_age": {
+        "value": 16,
+        "source": "https://www.legintent.com/?p=13685"
+      }
+    },
+    "where_allowed": {
+      "ebike_class_1": {
+        "streets": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "bike_lanes": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "bike_paths": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "trails": {
+          "value": null,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        }
+      },
+      "ebike_class_2": {
+        "streets": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "bike_lanes": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "bike_paths": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "trails": {
+          "value": null,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        }
+      },
+      "ebike_class_3": {
+        "streets": {
+          "value": true,
+          "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+        },
+        "bike_lanes": {
+          "value": true,
+          "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+        },
+        "bike_paths": {
+          "value": false,
+          "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+        },
+        "trails": {
+          "value": null,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        }
+      },
+      "moped": {
+        "streets": {
+          "value": true,
+          "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+        },
+        "bike_lanes": {
+          "value": null,
+          "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+        },
+        "bike_paths": {
+          "value": null,
+          "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+        },
+        "trails": {
+          "value": null,
+          "source": "https://d16k74nzx9emoe.cloudfront.net/36e6ef15-ca4e-4d5f-9a4b-6c4a2718cbfe/E-Vehicles%20Flyer%202026.pdf"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://www.cityofgalt.org/home/showpublisheddocument/50009/638929898751000000"
+        }
+      },
+      "motorcycle": {
+        "streets": {
+          "value": true,
+          "source": "https://www.legintent.com/?p=13685"
+        },
+        "bike_lanes": {
+          "value": false,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "bike_paths": {
+          "value": false,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "trails": {
+          "value": false,
+          "source": "https://www.cityofsolanabeach.org/sites/default/files/Solana%20Beach/Environmental%20Sustainability/Documents/English%20SDSO%20EBike%20Safety%20.pdf"
+        },
+        "private_land": {
+          "value": true,
+          "source": "https://www.cityofgalt.org/home/showpublisheddocument/50009/638929898751000000"
+        }
+      }
+    },
+    "enforcement_notes": [
+      {
+        "text": "Marin County police chiefs wrote to high schools that 'e-bikes' over the legal definition are really mopeds or electric motorcycles, which need a driver's license and DMV registration, and that only legal e-bikes can be ridden by kids under 16.",
+        "source": "https://www.saferoutestoschools.org/wp-content/uploads/2024/07/Letter-from-Chiefs-RE-E-bikes-High-Schools.pdf",
+        "date": "2024-07-01"
+      }
+    ]
+  }
+]

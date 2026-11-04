@@ -1,1 +1,139 @@
-[]
+[
+  {
+    "model": "Sur-Ron Light Bee X",
+    "aliases": [
+      "Surron Light Bee X",
+      "Sur Ron LBX",
+      "Surron LBX",
+      "Light Bee X",
+      "Sur-Ron X",
+      "Surron X",
+      "Sur-Ron Light Bee",
+      "Surron Light Bee"
+    ],
+    "specs": {
+      "motor_watts": {
+        "value": 3000,
+        "source": "https://sur-ron.us.com/?p=1021"
+      },
+      "peak_watts": {
+        "value": 6000,
+        "source": "https://sur-ron.us.com/?p=1021"
+      },
+      "max_speed_mph": {
+        "value": 46.6,
+        "source": "https://dirtbikevault.com/?p=35453"
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "source": "https://dirtbikevault.com/?p=35453"
+      },
+      "unlockable": {
+        "value": null,
+        "source": "https://dirtbikevault.com/?p=35453"
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://dirtbikevault.com/?p=35453"
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://dirtbikevault.com/?p=35453"
+      },
+      "weight_lbs": {
+        "value": null,
+        "source": "https://dirtbikevault.com/?p=35453"
+      }
+    }
+  },
+  {
+    "model": "Talaria Sting R MX4",
+    "aliases": [
+      "Talaria Sting R",
+      "Talaria MX4",
+      "Talaria Sting MX4",
+      "Talaria Sting",
+      "Talaria TL4000"
+    ],
+    "specs": {
+      "motor_watts": {
+        "value": 4000,
+        "source": "https://escooterclinic.co.uk/en/products/talaria-sting-r-mx4-electric-bike-4000w-power-45ah-battery-55mph-speed-62mi-range-8172"
+      },
+      "peak_watts": {
+        "value": 8000,
+        "source": "https://escooterclinic.co.uk/en/products/talaria-sting-r-mx4-electric-bike-4000w-power-45ah-battery-55mph-speed-62mi-range-8172"
+      },
+      "max_speed_mph": {
+        "value": 52.8,
+        "source": "https://electriccyclerider.com/?p=15237"
+      },
+      "advertised_speed_mph": {
+        "value": 20,
+        "source": "https://talariacanada.com/?p=3834"
+      },
+      "unlockable": {
+        "value": true,
+        "source": "https://talariacanada.com/?p=3834"
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://electriccyclerider.com/?p=15237"
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://talaria.us.com/shop/talaria-ebike/talaria-sting-r-mx4-expert-edition"
+      },
+      "weight_lbs": {
+        "value": 145.5,
+        "source": "https://electriccyclerider.com/2023/04/02/2023-talaria-sting-r-mx4-first-look/"
+      }
+    }
+  },
+  {
+    "model": "Super73-R",
+    "aliases": [
+      "Super73 R",
+      "Super 73 R",
+      "Super73-R Adventure",
+      "Super73 R Adventure",
+      "Super73 R Brooklyn",
+      "Super73-R Brooklyn",
+      "Super73 RX"
+    ],
+    "specs": {
+      "motor_watts": {
+        "value": 1200,
+        "source": "https://shop-eat-surf-outdoor.com/?p=487632"
+      },
+      "peak_watts": {
+        "value": 2000,
+        "source": "https://shop-eat-surf-outdoor.com/?p=487632"
+      },
+      "max_speed_mph": {
+        "value": 28,
+        "source": "https://shop-eat-surf-outdoor.com/?p=487632"
+      },
+      "advertised_speed_mph": {
+        "value": 20,
+        "source": "https://shop-eat-surf-outdoor.com/?p=487632"
+      },
+      "unlockable": {
+        "value": true,
+        "source": "https://shop-eat-surf-outdoor.com/?p=487632"
+      },
+      "has_pedals": {
+        "value": true,
+        "source": "https://upway.co/blogs/news/super73-r-brooklyn-e-bike-review"
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://upway.co/blogs/news/super73-r-brooklyn-e-bike-review"
+      },
+      "weight_lbs": {
+        "value": 88,
+        "source": "https://revolutionbikeshop.com/2023-super73-r-adventure-series"
+      }
+    }
+  }
+]

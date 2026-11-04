@@ -33,6 +33,9 @@ One line per decision: date, what, why. Newest at the bottom. "Later" items are 
 - **Signs of modification** flagged from listing text/photos, reported as signs not proof. Don't assume every bike is modified.
 - **Seller questions** on every result: mods, replaced parts, paperwork.
 - Evaluation plan: run ~20 real listings through plain ChatGPT and through E-Moto Check; count how often each identifies the bike as a motorcycle and catches the speed gap / model mismatch.
+- Law data: **Colorado and California drafted and sourced, both unverified**. New Jersey held back until Cy reads the statute (docs/handoffs/nj-todo.md). Why: NJ's 2026 tiers don't fit 3 classes and summaries disagree.
+- Schema: moped speed cap and e-bike wattage cap can be "none"; e-bike tiers can require registration/license and carry the state's own label. Why: Colorado's low-power scooter has no speed cap; NJ e-bikes need registration.
+- Classifier answers even without the nominal wattage when moped vs. motorcycle gives the same answer for this kid. Why: most listings give only peak watts, and for kids under 16 both tiers are "private land only."
 
 ## Later
 - Police mode
