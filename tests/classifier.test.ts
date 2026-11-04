@@ -98,3 +98,42 @@ test('every reason on a legal result has a law_source', () => {
   expect(r.reasons.length).toBeGreaterThan(0);
   r.reasons.forEach((x) => expect(x.law_source).toMatch(/^http/));
 });
+
+// Nov 4: decide without nominal watts when the answer is the same either way
+test('no pedals, watts unknown, 14-year-old → private_land_only (moped or motorcycle, same answer)', () => {
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, peak_watts: 6000, max_speed_mph: 25 }), 14, sampleLaw);
+  expect(r.verdict).toBe('private_land_only');
+  expect(r.category).toBeNull();
+  expect(r.where_ride.streets).toBe(false);
+  expect(r.where_ride.private_land).toBe(true);
+});
+
+test('no pedals, watts unknown, answers differ → cannot_determine with motor_watts', () => {
+  const law = makeSampleLaw();
+  law.moped.registration_required.value = false;
+  law.moped.license_required.value = false;
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, max_speed_mph: 25 }), 17, law);
+  expect(r.verdict).toBe('cannot_determine');
+  expect(r.missing_facts).toContain('motor_watts');
+});
+
+test('over every e-bike speed limit → not an e-bike even with unknown watts', () => {
+  const r = classify(makeSpecs({ motor_watts: null, max_speed_mph: 50, has_pedals: true }), 14, sampleLaw);
+  expect(r.verdict).toBe('private_land_only');
+});
+
+test('moped with no speed cap in the definition ("none")', () => {
+  const law = makeSampleLaw();
+  law.moped.max_speed_mph.value = 'none';
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 45 }), 17, law);
+  expect(r.category).toBe('moped');
+});
+
+test('where_ride for an undecided category is allowed only where both allow', () => {
+  const law = makeSampleLaw();
+  law.where_allowed.moped.bike_lanes.value = true; // motorcycle bike_lanes stays false
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, max_speed_mph: 25 }), 17, law);
+  expect(r.verdict).toBe('legal_with_registration');
+  expect(r.where_ride.bike_lanes).toBe(false);
+  expect(r.where_ride.streets).toBe(true);
+});

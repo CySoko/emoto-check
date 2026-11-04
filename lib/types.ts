@@ -23,7 +23,7 @@ export interface StateLaw {
   verified_by: string | null;
   ebike_classes: EbikeClassRule[];
   moped: {
-    max_speed_mph: Fact<number>;
+    max_speed_mph: Fact<number | 'none'>; // 'none' = the definition sets no speed cap
     max_watts: Fact<number>;
     registration_required: Fact<boolean>;
     license_required: Fact<boolean>;
