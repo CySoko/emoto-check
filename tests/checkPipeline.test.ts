@@ -1,0 +1,88 @@
+import { expect, test, vi } from 'vitest';
+import { runCheck, type PipelineDeps } from '@/lib/checkPipeline';
+import { makeSampleLaw } from './fixtures/law-co-sample';
+import { makeSpecs } from './fixtures/specs';
+import type { Explanation } from '@/lib/types';
+
+const exp: Explanation = { why: 'Fine.', what_it_is: 'A Class 2 e-bike.', enforcement: 'No reports.', risks: 'Usual.', alternative: null, seller_questions: [] };
+
+const deps = (o: Partial<PipelineDeps> = {}): PipelineDeps => ({
+  read: vi.fn(async () => ({ ok: true as const, specs: makeSpecs() })),
+  write: vi.fn(async () => exp),
+  laws: [makeSampleLaw()],
+  ...o,
+});
+
+test('happy path returns 200 with all parts', async () => {
+  const r = await runCheck({ bike: 'Test Bike', age: 12, state: 'ZZ' }, deps());
+  expect(r.status).toBe(200);
+  if (r.status !== 200) return;
+  expect(r.body.result.verdict).toBe('legal');
+  expect(r.body.specs.model).toBe('Test Bike');
+  expect(r.body.explanation.why).toBe('Fine.');
+  expect(r.body.law.state_name).toBe('Testland');
+});
+
+test.each(['14.5', -3, 26, '', undefined])('age %s → 400', async (age) => {
+  const r = await runCheck({ bike: 'x', age, state: 'ZZ' }, deps());
+  expect(r.status).toBe(400);
+  if (r.status === 400) expect(r.body.error.code).toBe('bad_input');
+});
+
+test('age "14" string accepted', async () => {
+  expect((await runCheck({ bike: 'x', age: '14', state: 'ZZ' }, deps())).status).toBe(200);
+});
+
+test('bike blank (and no images) or too long → 400', async () => {
+  expect((await runCheck({ bike: '  ', age: 12, state: 'ZZ' }, deps())).status).toBe(400);
+  expect((await runCheck({ bike: 'x'.repeat(5001), age: 12, state: 'ZZ' }, deps())).status).toBe(400);
+});
+
+test('bike blank but screenshots given → ok', async () => {
+  const r = await runCheck({ bike: '', age: 12, state: 'ZZ', images: [{ media_type: 'image/jpeg', data: 'AAAA' }] }, deps());
+  expect(r.status).toBe(200);
+});
+
+test('bad images → 400', async () => {
+  const five = Array(5).fill({ media_type: 'image/jpeg', data: 'AAAA' });
+  expect((await runCheck({ bike: '', age: 12, state: 'ZZ', images: five }, deps())).status).toBe(400);
+  expect((await runCheck({ bike: '', age: 12, state: 'ZZ', images: [{ media_type: 'text/html', data: 'AAAA' }] }, deps())).status).toBe(400);
+});
+
+test('unknown state → 400 unknown_state', async () => {
+  const r = await runCheck({ bike: 'x', age: 12, state: 'QQ' }, deps());
+  expect(r.status === 400 && r.body.error.code).toBe('unknown_state');
+});
+
+test.each(['unreadable_link', 'not_in_catalog', 'not_ebike'] as const)('reader %s → 422', async (error) => {
+  const r = await runCheck({ bike: 'x', age: 12, state: 'ZZ' }, deps({ read: async () => ({ ok: false, error }) }));
+  expect(r.status).toBe(422);
+  if (r.status === 422) {
+    expect(r.body.error.code).toBe(error);
+    expect(r.body.error.message.length).toBeGreaterThan(10);
+  }
+});
+
+test('writer throws → 503 with no partial verdict', async () => {
+  const r = await runCheck({ bike: 'x', age: 12, state: 'ZZ' }, deps({ write: async () => { throw new Error('down'); } }));
+  expect(r.status).toBe(503);
+  expect(JSON.stringify(r.body)).not.toContain('verdict');
+});
+
+test('reader throws → 503', async () => {
+  const r = await runCheck({ bike: 'x', age: 12, state: 'ZZ' }, deps({ read: async () => { throw new Error('down'); } }));
+  expect(r.status).toBe(503);
+});
+
+test('cannot_determine still returns 200', async () => {
+  const r = await runCheck({ bike: 'x', age: 12, state: 'ZZ' }, deps({ read: async () => ({ ok: true, specs: makeSpecs({ max_speed_mph: null }) }) }));
+  expect(r.status).toBe(200);
+  if (r.status === 200) expect(r.body.result.verdict).toBe('cannot_determine');
+});
+
+test('sources lists every unique law source used in reasons', async () => {
+  const r = await runCheck({ bike: 'x', age: 12, state: 'ZZ' }, deps());
+  if (r.status !== 200) throw new Error();
+  const used = [...new Set(r.body.result.reasons.map((x) => x.law_source).filter(Boolean))];
+  expect(r.body.law.sources.sort()).toEqual((used as string[]).sort());
+});
