@@ -16,7 +16,7 @@ The goal is to solve a real problem and help people, not primarily to build a bu
 **v1 user:** parents, at the before-buying moment.
 
 **In scope for v1**
-- Input: a bike product link or model name, the kid's age and the US state.
+- Input: a bike product link, a model name **or screenshots of a listing** (Facebook Marketplace and similar sites hide listings behind a login), plus the kid's age and the US state. (Added Nov 4.)
 - Coverage: all 50 US states. Each state's data is labeled verified or unverified.
 - Output: a single verdict card (Section 5).
 
@@ -47,6 +47,8 @@ A single form with three inputs (bike link or model name, kid's age, state) and 
 - If the input is a model name, or the page can't be read, the reader looks the bike up in the catalog (`data/catalog.json`).
 - Where the page and catalog both have the bike, the catalog values win and any mismatch is noted.
 - The reader never invents a value. Unlisted specs go into `missing`.
+- **Screenshots (added Nov 4):** the parent can upload up to 4 listing screenshots. Claude reads the text and photos directly. It names the model the listing *claims* and, separately, the model the *photos* look like; if they disagree, the result says so and walks the parent through finding the frame serial.
+- **Signs of modification (added Nov 4):** the reader lists any mods the listing mentions or shows (controller, battery voltage, "tuned", "does 60"). These are reported as *signs*, never proof, and never change the specs used by the classifier.
 
 ### 3.3 Law table (data)
 `data/laws.json`: one entry per state (Section 4.1). Every fact carries a source URL. Each state has a `verified` flag set only after Cy checks it by hand. All 50 states are drafted with AI help from the actual statutes; Colorado and two more are hand-verified for v1.
@@ -98,8 +100,9 @@ From top to bottom:
 3. **Where they can ride:** yes/no grid for streets, bike lanes, bike paths, trails and private land.
 4. **What's actually enforced:** enforcement notes, visibly labeled as news and local reporting.
 5. **What you're risking:** tickets, impound and insurance/liability, from table facts only.
-6. **If it's a no, what would work:** a description of the bike type that would be legal for this kid in this state. No named models in v1.
-7. **Fine print:** sources, the verified/unverified badge, the specs read (missing ones flagged) and a short "not legal advice" line.
+6. **Questions to ask the seller (added Nov 4):** always includes modifications, replaced parts (controller, battery) and original paperwork/serial; adds specific questions for any signs of modification or model mismatch.
+7. **If it's a no, what would work:** a description of the bike type that would be legal for this kid in this state. No named models in v1.
+8. **Fine print:** sources, the verified/unverified badge, the specs read (missing ones flagged), the line *Assumes your kid has no motorcycle license or permit.* and a short "not legal advice" line.
 
 Tone: direct and calm, no scare tactics, no legalese.
 
@@ -158,5 +161,5 @@ CLAUDE.md
 
 ## 10. Decisions still to make
 
-- **Which two states to hand-verify alongside Colorado.** Cy picks these before law-table work starts (first task in the implementation plan).
+- **States to hand-verify:** Colorado, New Jersey, California (decided Nov 3).
 - **Final product name.** Not needed for building; needed before the presentation.

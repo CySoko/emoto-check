@@ -20,9 +20,28 @@ One line per decision: date, what, why. Newest at the bottom. "Later" items are 
 ## 2026-10-29
 - Switched from JavaScript to **TypeScript** (the installer's recommended default). Why: this project depends on exact data shapes (law rows, bike specs, verdicts), and type checking catches mistakes in them before the code runs; it's also what terminal Claude writes best for Next.js.
 
+## 2026-11-03
+- Spec approved for building.
+- Hand-verify **New Jersey and California** with Colorado. Why: NJ has the newest e-moto registration law; CA is the largest market. The same bike can get three different verdicts, which makes a strong demo.
+- Verdict card states **"assumes no motorcycle license or permit."** Why: 15–16-year-olds are the core riders, and a permit changes the answer; v1 doesn't handle it, so it says so.
+
+## 2026-11-04 (brainstorm + voice session)
+- Distribution: parents reach the tool through **schools, police and shops**, starting with a Boulder High contact. Why: parents don't go looking until it costs them; people who already have this conversation can hand them the link.
+- Parent's first motivation is **safety, then liability**. The card leads with the bike's real top speed vs. what it's advertised as. Why: that gap is the thing only this tool catches, and it's what both teen riders showed (labeled ~34 mph, ridden at 50+).
+- **Screenshot upload** added as an input. Why: Marketplace listings are login-walled, so links won't load. The AI reads the image directly, so no retyping.
+- **Text-vs-photo model check.** If the listing names one model and the photos show another, say so and walk the parent to the frame serial instead of guessing.
+- **Signs of modification** flagged from listing text/photos, reported as signs not proof. Don't assume every bike is modified.
+- **Seller questions** on every result: mods, replaced parts, paperwork.
+- Evaluation plan: run ~20 real listings through plain ChatGPT and through E-Moto Check; count how often each identifies the bike as a motorcycle and catches the speed gap / model mismatch.
+
 ## Later
 - Police mode
 - Kid-already-rides and something-happened moments
-- City and county rules
+- City and county rules (Cy wants explicit local rules, pulled live with citations, not a generic "local rules may be stricter")
+- Live web search to keep the law table current (keep the sourced table as the backbone)
+- Spec-based classification for unknown knockoffs is in v1 via listing specs; a bigger catalog later
+- Share button / browser extension instead of screenshots
+- Safety data (crash stats, gear) once a solid source exists
+- License/permit-aware verdicts for older teens
 - Named legal bike suggestions
 - Accounts and saved results
