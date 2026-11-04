@@ -2,6 +2,9 @@
 import 'server-only';
 import Anthropic from '@anthropic-ai/sdk';
 import type { AiExtract, RawExtraction } from './bikeReader';
+import type { AiWrite } from './verdictWriter';
+import type { Explanation } from './types';
+import { HEADLINES } from './headlines';
 
 export const READER_MODEL = 'claude-haiku-5-5'; // text pages and pasted listings
 export const VISION_READER_MODEL = 'claude-sonnet-5-5'; // screenshots: identifying a model from photos needs the stronger model
@@ -89,4 +92,45 @@ export const extractSpecs: AiExtract = async ({ pageText, images, hint }) => {
   if (!block || block.type !== 'tool_use') throw new Error('No structured output from reader');
   const r = block.input as RawExtraction;
   return { ...r, speeds: r.speeds ?? [], mod_signs: r.mod_signs ?? [] };
+};
+
+const WRITE_TOOL = {
+  name: 'write_explanation',
+  description: 'Write the explanation shown on the verdict card.',
+  input_schema: {
+    type: 'object' as const,
+    properties: {
+      why: { type: 'string', description: 'ONE plain sentence under the headline. Lead with safety: what this machine really is and how fast it really goes, when that matters.' },
+      what_it_is: { type: 'string', description: '2-4 sentences: what the bike legally is in this state and which specs and limits decided it. If it is advertised slower than it can go, say both numbers.' },
+      enforcement: { type: 'string', description: 'What news and local police have reported. Make clear this is reporting, not law. If there are no notes, say so in one sentence.' },
+      risks: { type: 'string', description: 'What the family is risking (tickets, impound, liability, insurance), using only the facts given.' },
+      alternative: { type: ['string', 'null'], description: 'If the verdict is not legal: describe the TYPE of bike that would be legal for this kid in this state (class, watts, speed). Never name a brand or model. null if the verdict is legal.' },
+      seller_questions: { type: 'array', items: { type: 'string' }, description: 'Up to 3 extra questions for the seller specific to THIS listing (its mod signs, mismatches, missing specs). Generic questions are added automatically.' },
+    },
+    required: ['why', 'what_it_is', 'enforcement', 'risks', 'alternative', 'seller_questions'],
+  },
+};
+
+export const writeExplanation: AiWrite = async (input) => {
+  const { verdict } = input.result;
+  const system = `You are a calm parent who did the homework, explaining to another parent what a bike their kid wants really is.
+- Use ONLY the facts in the JSON. Do not add laws, numbers, brands or claims that are not there.
+- The page already shows the verdict headline ("${HEADLINES[verdict]}"). Do not restate a verdict or say whether it is "legal" overall; explain the reasons.
+- Assume the kid has no motorcycle license or permit.
+- Enforcement notes are news and local reporting, not law. Say so.
+- Direct and plain. No scare tactics, no legalese, no exclamation marks. Short sentences.
+- Never name a specific bike brand or model as an alternative.
+Always answer by calling write_explanation.`;
+  const msg = await getClient().messages.create({
+    model: WRITER_MODEL,
+    max_tokens: 1200,
+    system,
+    tools: [WRITE_TOOL],
+    tool_choice: { type: 'tool', name: WRITE_TOOL.name },
+    messages: [{ role: 'user', content: JSON.stringify({ kid_age: input.kidAge, state: input.law.state_name, bike: input.specs, classifier_result: input.result, law: input.law }) }],
+  });
+  const block = msg.content.find((b) => b.type === 'tool_use');
+  if (!block || block.type !== 'tool_use') throw new Error('No structured output from writer');
+  const e = block.input as Explanation;
+  return { ...e, alternative: verdict === 'legal' ? null : e.alternative ?? null, seller_questions: e.seller_questions ?? [] };
 };
