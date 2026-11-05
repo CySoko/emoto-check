@@ -39,6 +39,8 @@ One line per decision: date, what, why. Newest at the bottom. "Later" items are 
 
 - 2026-11-04: **20 checks per visitor per hour** (by IP, kept in server memory). Why: the site is public and each check costs a few cents. Best effort only; the Anthropic spend limit is the hard cap. A shared store (e.g. Upstash Redis) would make it exact.
 
+- 2026-11-04: AI calls use **structured outputs** (`output_config.format` JSON schema) instead of a forced tool. Why: Claude 5.5 models reject forced `tool_choice` (first live test failed with a 400).
+
 ## Later
 - Police mode
 - Kid-already-rides and something-happened moments
