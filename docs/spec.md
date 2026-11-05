@@ -48,7 +48,8 @@ A single form with three inputs (bike link or model name, kid's age, state) and 
 - Where the page and catalog both have the bike, the catalog values win and any mismatch is noted.
 - The reader never invents a value. Unlisted specs go into `missing`.
 - **Screenshots (added Nov 4):** the parent can upload up to 4 listing screenshots. Claude reads the text and photos directly. It names the model the listing *claims* and, separately, the model the *photos* look like; if they disagree, the result says so and walks the parent through finding the frame serial.
-- **Signs of modification (added Nov 4):** the reader lists any mods the listing mentions or shows (controller, battery voltage, "tuned", "does 60"). These are reported as *signs*, never proof, and never change the specs used by the classifier.
+- **Signs of modification (added Nov 4):** the reader lists any mods the listing mentions or shows (controller, battery voltage, "tuned", "does 60"), each with a plain explanation of what that kind of change usually does (general info, labeled as such) and whether it can raise speed/power. Reported as *signs*, never proof, and never change the specs used by the classifier.
+- **Off-road only (added Nov 4):** if the listing or catalog says the bike is sold for off-road use only, the classifier treats a non-e-bike as an off-highway vehicle: "Private land only" at any age (law fact `off_road.street_legal`).
 
 ### 3.3 Law table (data)
 `data/laws.json`: one entry per state (Section 4.1). Every fact carries a source URL. Each state has a `verified` flag set only after Cy checks it by hand. All 50 states are drafted with AI help from the actual statutes; Colorado and two more are hand-verified for v1.

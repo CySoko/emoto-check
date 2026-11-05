@@ -33,8 +33,8 @@
         "source": "https://dirtbikevault.com/?p=35453"
       },
       "has_pedals": {
-        "value": null,
-        "source": "https://dirtbikevault.com/?p=35453"
+        "value": false,
+        "source": "https://surron.com/pages/faq"
       },
       "has_throttle": {
         "value": true,
@@ -43,6 +43,10 @@
       "weight_lbs": {
         "value": null,
         "source": "https://dirtbikevault.com/?p=35453"
+      },
+      "off_road_only": {
+        "value": true,
+        "source": "https://www.cyclenews.com/2022/07/article/sur-ron-light-bee-x-review/"
       }
     }
   },
@@ -77,8 +81,8 @@
         "source": "https://talariacanada.com/?p=3834"
       },
       "has_pedals": {
-        "value": null,
-        "source": "https://electriccyclerider.com/?p=15237"
+        "value": false,
+        "source": "https://factoryminibikes.com/products/emoto-x-billet-ihe-aluminum-foot-pegs-black-talaria"
       },
       "has_throttle": {
         "value": true,
@@ -87,6 +91,10 @@
       "weight_lbs": {
         "value": 145.5,
         "source": "https://electriccyclerider.com/2023/04/02/2023-talaria-sting-r-mx4-first-look/"
+      },
+      "off_road_only": {
+        "value": true,
+        "source": "https://lunacycle.com/talaria-sting-r-mx4"
       }
     }
   },
@@ -133,6 +141,10 @@
       "weight_lbs": {
         "value": 88,
         "source": "https://revolutionbikeshop.com/2023-super73-r-adventure-series"
+      },
+      "off_road_only": {
+        "value": null,
+        "source": "https://upway.co/blogs/news/super73-r-brooklyn-e-bike-review"
       }
     }
   }

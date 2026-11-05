@@ -24,12 +24,12 @@ test('every catalog fact has a source', () => {
 test('CO: Talaria Sting R MX4 for a 14-year-old → private land only, flags the 20 mph limiter', async () => {
   const r = classify(await specsFor('Talaria Sting R MX4'), 14, law('CO'));
   expect(r.verdict).toBe('private_land_only');
-  expect(r.category).toBe('moped'); // 4000W rated ≤ 4,476W, no speed cap in CO's low-power scooter definition
+  expect(r.category).toBe('motorcycle'); // sold off-road only → off-highway vehicle, not a low-power scooter
   expect(r.unlock_flag).toBe(true);
 });
 
-test('CO: Sur-Ron Light Bee X for a 17-year-old → registration and license', async () => {
-  expect(classify(await specsFor('surron light bee x'), 17, law('CO')).verdict).toBe('legal_with_registration');
+test('CO: Sur-Ron Light Bee X for a 17-year-old → still private land only (off-road only, no road registration)', async () => {
+  expect(classify(await specsFor('surron light bee x'), 17, law('CO')).verdict).toBe('private_land_only');
 });
 
 test('CA: Sur-Ron Light Bee X for a 15-year-old → private land only (over 30 mph moped cap → motorcycle)', async () => {

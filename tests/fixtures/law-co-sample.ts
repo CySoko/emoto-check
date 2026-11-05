@@ -42,6 +42,7 @@ export function makeSampleLaw(): StateLaw {
       moped: places(true, false, false, false, true),
       motorcycle: places(true, false, false, false, true),
     },
+    off_road: { street_legal: f(false, 'ohv') },
     enforcement_notes: [{ text: 'Testland police ticketed riders on paths.', source: 'https://example.test/news', date: '2026-01-01' }],
   };
 }

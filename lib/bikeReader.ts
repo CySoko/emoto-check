@@ -3,7 +3,7 @@
 // Never fills a missing value with a guess.
 import { findInCatalog } from './catalog';
 import { kgToLbs, kmhToMph } from './units';
-import type { BikeSpecs, CatalogEntry } from './types';
+import type { BikeSpecs, CatalogEntry, ModSign } from './types';
 
 export type ImageInput = { media_type: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif'; data: string };
 
@@ -21,7 +21,8 @@ export interface RawExtraction {
   has_pedals: boolean | null;
   has_throttle: boolean | null;
   weight: { value: number; unit: 'lb' | 'kg' } | null;
-  mod_signs: string[];
+  mod_signs: ModSign[];
+  off_road_only: boolean | null;
 }
 
 export type AiExtract = (input: { pageText?: string; images?: ImageInput[]; hint?: string }) => Promise<RawExtraction>;
@@ -54,6 +55,7 @@ function isUrl(s: string): boolean {
 }
 
 const SPEC_KEYS = ['motor_watts', 'max_speed_mph', 'advertised_speed_mph', 'unlockable', 'has_pedals', 'has_throttle', 'weight_lbs'] as const;
+const MERGE_KEYS = [...SPEC_KEYS, 'off_road_only'] as const;
 
 function fromCatalog(entry: CatalogEntry): BikeSpecs {
   const s = entry.specs;
@@ -75,6 +77,7 @@ function fromCatalog(entry: CatalogEntry): BikeSpecs {
     photo_model: null,
     model_mismatch: null,
     mod_signs: [],
+    off_road_only: s.off_road_only?.value ?? null,
   };
   specs.missing = SPEC_KEYS.filter((k) => specs[k] == null);
   return specs;
@@ -99,7 +102,8 @@ function fromRaw(raw: RawExtraction, source: BikeSpecs['source']): BikeSpecs {
     claimed_model: raw.claimed_model,
     photo_model: raw.photo_model,
     model_mismatch: null,
-    mod_signs: raw.mod_signs ?? [],
+    mod_signs: (raw.mod_signs ?? []).filter((m) => m && typeof m.evidence === 'string'),
+    off_road_only: raw.off_road_only ?? null,
   };
   specs.missing = SPEC_KEYS.filter((k) => specs[k] == null);
   return specs;
@@ -115,7 +119,7 @@ function mergeWithCatalog(page: BikeSpecs, entry: CatalogEntry): BikeSpecs {
     advertised_speed_mph: 'advertised speed (mph)',
     weight_lbs: 'weight (lbs)',
   };
-  for (const k of SPEC_KEYS) {
+  for (const k of MERGE_KEYS) {
     const cv = cat[k];
     const pv = page[k];
     if (cv == null) continue;

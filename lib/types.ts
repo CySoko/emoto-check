@@ -39,6 +39,8 @@ export interface StateLaw {
     min_age: Fact<number>;
   };
   where_allowed: Record<Category, Record<Place, Fact<boolean>>>;
+  // Bikes sold "for off-road use only" are off-highway vehicles: not registrable for public roads.
+  off_road: { street_legal: Fact<boolean> };
   enforcement_notes: { text: string; source: string; date: string }[];
 }
 
@@ -60,7 +62,14 @@ export interface BikeSpecs {
   claimed_model: string | null; // what the listing text says it is
   photo_model: string | null; // what the photos look like (screenshots only)
   model_mismatch: string | null; // plain-text warning when the two disagree
-  mod_signs: string[]; // signs of modification, never proof
+  mod_signs: ModSign[]; // signs of modification, never proof
+  off_road_only: boolean | null; // sold/marked "off-road use only" / "not street legal" (added Nov 4)
+}
+
+export interface ModSign {
+  evidence: string; // what the listing says or shows
+  effect: string; // what this kind of change usually does (general info, not a spec)
+  affects_speed_or_power: boolean;
 }
 
 export interface Reason {
@@ -91,6 +100,7 @@ export interface CatalogEntry {
     has_pedals: Fact<boolean>;
     has_throttle: Fact<boolean>;
     weight_lbs: Fact<number>;
+    off_road_only: Fact<boolean>;
   };
 }
 

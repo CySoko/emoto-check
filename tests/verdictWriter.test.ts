@@ -42,9 +42,25 @@ test('seller questions always include the base three', async () => {
   const r = await explain(input(), async () => good);
   for (const q of BASE_SELLER_QUESTIONS) expect(r.explanation.seller_questions).toContain(q);
 });
-test('template adds a question for each mod sign and a mismatch', () => {
-  const s = { ...motoSpecs, mod_signs: ['Listing mentions a "72V controller"'], model_mismatch: 'Says Talaria, looks like Sur-Ron.' };
-  const t = templateExplanation(input(14, s));
-  expect(t.seller_questions.join(' ')).toMatch(/72V controller/);
-  expect(t.seller_questions.join(' ')).toMatch(/serial/i);
+test('speed question only for power/speed mods; mismatch adds a serial question', () => {
+  const s = {
+    ...motoSpecs,
+    mod_signs: [
+      { evidence: 'Listing mentions a "72V controller"', effect: 'More power and speed.', affects_speed_or_power: true },
+      { evidence: 'Listing mentions upgraded brake rotors', effect: 'Better stopping.', affects_speed_or_power: false },
+    ],
+    model_mismatch: 'Says Talaria, looks like Sur-Ron.',
+  };
+  const q = templateExplanation(input(14, s)).seller_questions.join(' ');
+  expect(q).toMatch(/72V controller/);
+  expect(q).not.toMatch(/rotors.*how fast/i);
+  expect(q).toMatch(/serial/i);
+});
+
+test('near-duplicate questions from the AI are dropped', async () => {
+  const dup = { ...good, seller_questions: ['Has anything been modified (controller, battery, gearing, speed limiter)?', 'Is the title in your name?'] };
+  const r = await explain(input(), async () => dup);
+  const mods = r.explanation.seller_questions.filter((q) => /modified/i.test(q));
+  expect(mods.length).toBe(1);
+  expect(r.explanation.seller_questions).toContain('Is the title in your name?');
 });

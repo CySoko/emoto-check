@@ -21,6 +21,7 @@ const makeSpecs = (o: Partial<BikeSpecs> = {}): BikeSpecs => ({
   photo_model: null,
   model_mismatch: null,
   mod_signs: [],
+  off_road_only: null,
   ...o,
 });
 
@@ -154,4 +155,27 @@ test('e-bike class with no wattage cap ("none")', () => {
   law.ebike_classes.forEach((c) => (c.max_watts.value = 'none'));
   const r = classify(makeSpecs({ motor_watts: 1500 }), 12, law);
   expect(r.category).toBe('ebike_class_2');
+});
+
+// Nov 4: bikes sold off-road only are off-highway vehicles, never "register it and ride"
+test('off-road-only non-e-bike, 17-year-old → private_land_only, not legal_with_registration', () => {
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true }), 17, sampleLaw);
+  expect(r.verdict).toBe('private_land_only');
+  expect(r.category).toBe('motorcycle');
+  expect(r.where_ride.streets).toBe(false);
+  expect(r.where_ride.private_land).toBe(true);
+  expect(r.reasons.some((x) => /off-road/i.test(x.text) && x.law_source === sampleLaw.off_road.street_legal.source)).toBe(true);
+});
+
+test('off-road-only flag does not affect a real e-bike', () => {
+  const r = classify(makeSpecs({ off_road_only: true }), 12, sampleLaw);
+  expect(r.verdict).toBe('legal');
+});
+
+test('off-road-only with unknown street-legal law fact → cannot_determine', () => {
+  const law = makeSampleLaw();
+  law.off_road.street_legal.value = null;
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true }), 17, law);
+  expect(r.verdict).toBe('cannot_determine');
+  expect(r.missing_facts).toContain('off_road.street_legal');
 });

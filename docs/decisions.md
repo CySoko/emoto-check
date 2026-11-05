@@ -41,6 +41,11 @@ One line per decision: date, what, why. Newest at the bottom. "Later" items are 
 
 - 2026-11-04: AI calls use **structured outputs** (`output_config.format` JSON schema) instead of a forced tool. Why: Claude 5.5 models reject forced `tool_choice` (first live test failed with a 400).
 
+- 2026-11-04 (after first live test): **Bikes sold "off-road only" are off-highway vehicles** → "Private land only" at any age, never "register it." Why: the first live Sur-Ron result would have told a 17-year-old's parent to register a bike Colorado won't road-title (Vickery). Law table gains `off_road.street_legal` (sourced).
+- **Pedals vs. footpegs:** catalog now carries sourced "no pedals" for Sur-Ron and Talaria (catalog beats the photo read), and the reader is told footpegs aren't pedals. Why: the first live test said the Sur-Ron had pedals.
+- **Modifications explained:** each sign of modification now says what that kind of change usually does, labeled as general info, with a "Can raise speed" tag. Speed questions to the seller only for power/speed mods. Why: Cy asked; a "how fast now?" question about brakes made no sense.
+- **Shorter card:** enforcement limited to the 2–3 most relevant notes; explanation sections capped at ~3 sentences; near-duplicate seller questions dropped.
+
 ## Later
 - Police mode
 - Kid-already-rides and something-happened moments

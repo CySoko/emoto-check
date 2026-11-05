@@ -17,6 +17,7 @@ const raw = (o: Partial<RawExtraction> = {}): RawExtraction => ({
   has_throttle: true,
   weight: { value: 120, unit: 'lb' },
   mod_signs: [],
+  off_road_only: null,
   ...o,
 });
 
@@ -108,8 +109,17 @@ test('photo disagrees with listing → model_mismatch, catalog values not applie
   expect(r.specs.source).toBe('screenshot');
 });
 
-test('mod signs pass through', async () => {
-  const d = deps(raw({ mod_signs: ['Listing says "upgraded 72V controller"'] }));
+test('mod signs pass through with what they do', async () => {
+  const sign = { evidence: 'Listing says "upgraded 72V controller"', effect: 'A higher-voltage controller raises power and top speed.', affects_speed_or_power: true };
+  const d = deps(raw({ mod_signs: [sign] }));
   const r = await readBike({ bike: 'https://shop.example/zippy' }, d);
-  expect(r.ok && r.specs.mod_signs).toEqual(['Listing says "upgraded 72V controller"']);
+  expect(r.ok && r.specs.mod_signs).toEqual([sign]);
+});
+
+test('catalog pedals/off-road facts override the AI reading of the photos', async () => {
+  const d = deps(raw({ model: 'Sur-Ron Light Bee X', claimed_model: 'Sur-Ron Light Bee X', has_pedals: true, off_road_only: null, motor_watts: 6000, speeds: [{ value: 47, unit: 'mph', mode: 'top' }] }));
+  const r = await readBike({ bike: '', images: [{ media_type: 'image/jpeg', data: 'AAAA' }] }, d);
+  if (!r.ok) throw new Error('expected ok');
+  expect(r.specs.has_pedals).toBe(false);
+  expect(r.specs.off_road_only).toBe(true);
 });

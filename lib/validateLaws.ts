@@ -56,6 +56,9 @@ export function validateLaws(data: unknown): { errors: string[]; coverage: { sta
     if (!isObj(entry.motorcycle)) err('motorcycle', 'missing');
     else MOTO_FACTS.forEach((k) => requireFact(entry.motorcycle, 'motorcycle', k));
 
+    if (!isObj(entry.off_road)) err('off_road', 'missing');
+    else requireFact(entry.off_road, 'off_road', 'street_legal');
+
     if (!isObj(entry.where_allowed)) err('where_allowed', 'missing');
     else
       CATEGORIES.forEach((cat) => {
@@ -82,7 +85,7 @@ export function validateLaws(data: unknown): { errors: string[]; coverage: { sta
         for (const [k, v] of Object.entries(node)) walk(v, path ? `${path}.${k}` : k);
       }
     };
-    walk({ ebike_classes: entry.ebike_classes, moped: entry.moped, motorcycle: entry.motorcycle, where_allowed: entry.where_allowed }, '');
+    walk({ ebike_classes: entry.ebike_classes, moped: entry.moped, motorcycle: entry.motorcycle, where_allowed: entry.where_allowed, off_road: entry.off_road }, '');
   });
 
   return { errors, coverage: { states: data.length, verified } };

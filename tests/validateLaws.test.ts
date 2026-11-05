@@ -23,6 +23,12 @@ test('flags a missing required field', () => {
   expect(errs.some((e) => e.includes('ZZ') && e.includes('moped'))).toBe(true);
 });
 
+test('flags a missing off_road section', () => {
+  const l = makeSampleLaw() as unknown as Record<string, unknown>;
+  delete l.off_road;
+  expect(validateLaws([l]).errors.some((e) => e.includes('off_road'))).toBe(true);
+});
+
 test('flags verified without a date', () => {
   const l = makeSampleLaw();
   l.verified = true;

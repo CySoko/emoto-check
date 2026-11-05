@@ -161,6 +161,22 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
     return { category, verdict, reasons, age_ok: ageOk, where_ride: whereFor(category, verdict, law), unlock_flag: unlock, missing_facts: [] };
   }
 
+  // 4a. Sold for off-road use only → off-highway vehicle, no road registration path.
+  if (specs.off_road_only === true) {
+    const streetLegal = need(law.off_road?.street_legal, 'off_road.street_legal');
+    if (streetLegal == null) return undetermined();
+    if (!streetLegal) {
+      reasons.unshift({
+        text: `${notEbikeWhy}. It's sold for off-road use only, so in ${law.state_name} it's treated as an off-highway vehicle: it can't be registered or ridden on public streets, bike lanes or paths, whatever the rider's age.`,
+        spec: 'off_road_only, has_pedals, max_speed_mph',
+        law_source: law.off_road.street_legal.source,
+      });
+      const where = emptyWhere();
+      for (const p of PLACES) where[p] = p === 'private_land' ? law.where_allowed.motorcycle?.private_land?.value ?? null : false;
+      return { category: 'motorcycle', verdict: 'private_land_only', reasons, age_ok: null, where_ride: where, unlock_flag: unlock, missing_facts: [] };
+    }
+  }
+
   // 4. Not an e-bike: moped or motorcycle?
   const mS = need(law.moped.max_speed_mph, 'moped.max_speed_mph');
   const mW = need(law.moped.max_watts, 'moped.max_watts');

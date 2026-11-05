@@ -19,7 +19,8 @@ export const BASE_SELLER_QUESTIONS = [
 
 function specificQuestions(specs: BikeSpecs, unlock: boolean): string[] {
   const qs: string[] = [];
-  for (const sign of specs.mod_signs) qs.push(`You noted: ${sign.replace(/\.$/, '')}. What exactly was changed, and how fast does it go now?`);
+  for (const m of specs.mod_signs)
+    if (m.affects_speed_or_power) qs.push(`About "${m.evidence.replace(/\.$/, '')}": what exactly was changed, how fast does it go now, and can it be put back to stock?`);
   if (specs.model_mismatch)
     qs.push('Can you send a clear photo of the frame serial number (usually stamped on the steering head or the frame near the motor)? I want to confirm the exact model.');
   if (unlock) qs.push('Which riding mode is it in now, and how fast does it go in its fastest mode?');
@@ -28,14 +29,20 @@ function specificQuestions(specs: BikeSpecs, unlock: boolean): string[] {
 
 function withQuestions(exp: Explanation, specs: BikeSpecs, result: ClassifierResult): Explanation {
   const extra = specificQuestions(specs, result.unlock_flag);
-  const seen = new Set<string>();
-  const merged = [...BASE_SELLER_QUESTIONS, ...extra, ...(exp.seller_questions ?? [])].filter((q) => {
-    const k = q.trim().toLowerCase();
-    if (!k || seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
-  return { ...exp, seller_questions: merged.slice(0, 8) };
+  // Drop questions that mostly repeat one already asked (same key words).
+  const words = (q: string) => new Set(q.toLowerCase().match(/[a-z0-9]{4,}/g) ?? []);
+  const kept: string[] = [];
+  for (const q of [...BASE_SELLER_QUESTIONS, ...extra, ...(exp.seller_questions ?? [])]) {
+    const w = words(q);
+    if (!w.size) continue;
+    const dup = kept.some((k) => {
+      const kw = words(k);
+      const overlap = [...w].filter((x) => kw.has(x)).length;
+      return overlap / Math.min(w.size, kw.size) >= 0.6;
+    });
+    if (!dup) kept.push(q.trim());
+  }
+  return { ...exp, seller_questions: kept.slice(0, 7) };
 }
 
 function legalAlternative(law: StateLaw, kidAge: number): string | null {

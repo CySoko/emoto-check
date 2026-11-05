@@ -141,11 +141,21 @@ export default function VerdictCard({ data }: { data: CheckOk }) {
         {/* Signs of modification (Nov 4) */}
         {specs.mod_signs.length > 0 && (
           <Section title="Signs of modification" note="Signs, not proof. Many changes (like a controller swap) can't be seen in photos.">
-            <ul className="list-disc pl-5">
+            <ul className="space-y-3">
               {specs.mod_signs.map((m) => (
-                <li key={m}>{m}</li>
+                <li key={m.evidence} className="rounded-lg border border-stone-200 px-4 py-3">
+                  <p className="font-medium">
+                    {m.affects_speed_or_power && <span className="mr-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-900">Can raise speed</span>}
+                    {m.evidence}
+                  </p>
+                  <p className="mt-1 text-stone-600">
+                    <span className="font-semibold text-stone-700">What it usually does: </span>
+                    {m.effect}
+                  </p>
+                </li>
               ))}
             </ul>
+            <p className="mt-2 text-xs text-stone-500">General information about this kind of change, not a measurement of this bike.</p>
           </Section>
         )}
 
@@ -193,7 +203,8 @@ export default function VerdictCard({ data }: { data: CheckOk }) {
             {specs.motor_watts != null ? `${specs.motor_watts}W nominal` : 'Nominal watts: not found'}
             {specs.peak_watts != null && ` (${specs.peak_watts}W peak)`} · Top speed {specs.max_speed_mph ?? 'not found'}
             {specs.max_speed_mph != null && ' mph'} · Pedals: {specs.has_pedals == null ? 'not found' : specs.has_pedals ? 'yes' : 'no'} · Throttle:{' '}
-            {specs.has_throttle == null ? 'not found' : specs.has_throttle ? 'yes' : 'no'} · Read from{' '}
+            {specs.has_throttle == null ? 'not found' : specs.has_throttle ? 'yes' : 'no'}
+            {specs.off_road_only === true && ' · Sold for off-road use only'} · Read from{' '}
             {{ page: 'the listing', catalog: 'our spec catalog', both: 'the listing, checked against our spec catalog', screenshot: 'your screenshots' }[specs.source]}
           </p>
           {specs.missing.length > 0 && <p className="mt-1">Not found: {specs.missing.map(plain).join(', ')}.</p>}

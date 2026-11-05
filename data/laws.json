@@ -247,7 +247,13 @@
         "source": "https://www.jeffcosheriffco.gov/safety/e-bikes",
         "date": "2026-11-04"
       }
-    ]
+    ],
+    "off_road": {
+      "street_legal": {
+        "value": false,
+        "source": "https://www.townofbreckenridge.com/departments/police/safety-information"
+      }
+    }
   },
   {
     "state": "CA",
@@ -472,6 +478,12 @@
         "source": "https://www.saferoutestoschools.org/wp-content/uploads/2024/07/Letter-from-Chiefs-RE-E-bikes-High-Schools.pdf",
         "date": "2024-07-01"
       }
-    ]
+    ],
+    "off_road": {
+      "street_legal": {
+        "value": false,
+        "source": "https://elkgrove.gov/traffic/e-scooter-and-e-bike-rules-road"
+      }
+    }
   }
 ]
