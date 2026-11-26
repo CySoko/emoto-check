@@ -3,6 +3,8 @@
 *Working title. Author: Cy. ATLS 4519 Generative AI final project. Presentation: December 2, 2026.*
 *Spec approved section by section in planning chat, October 28, 2026.*
 
+Scope and the definition of done now live in `loop/ACTIVE/3_DELIVERABLE.md`. This spec describes how the app is built.
+
 ## 1. Purpose
 
 Parents are buying high-powered electric two-wheelers ("e-motos") for their kids, believing they are e-bikes. Many are legally motorcycles: they need registration, a license and insurance, and kids can't legally ride them. The law hasn't caught up and enforcement is uneven, so parents have no easy way to get a straight answer.
@@ -20,7 +22,7 @@ The goal is to solve a real problem and help people, not primarily to build a bu
 - Coverage: all 50 US states. Each state's data is labeled verified or unverified.
 - Output: a single verdict card (Section 5).
 
-**Out of scope for v1** (logged as "later" in `docs/decisions.md`)
+**Out of scope for v1** (now on the Later list in `loop/ACTIVE/6_NEXT-STEP.md`)
 - Police mode, or any user other than parents
 - Parents whose kid already rides, or who are dealing with a ticket or crash
 - City and county rules below state level
@@ -126,15 +128,9 @@ Tone: direct and calm, no scare tactics, no legalese.
 4. **Verdict writer:** the automatic consistency check, plus a set of about 10 scenarios Cy reads before each demo.
 5. **Real parents:** 3–5 parents (via Nextdoor/Facebook) use it unassisted. Key question: *"Did this change what you'd buy?"*
 
-## 8. Definition of done (Dec 2)
+## 8. Definition of done
 
-- [ ] Colorado plus two more states hand-verified, with passing classifier tests
-- [ ] All 50 states drafted and sourced, unverified ones labeled
-- [ ] 10–15 bikes in the catalog
-- [ ] At least 3 real parents have used it
-- [ ] Deployed live on Vercel
-
-New ideas after this point go into `docs/decisions.md` as "later," not into the v1 build.
+Moved. Loop 0's definition of done, with each check's status when it closed, is in `loop/ARCHIVE/loop-00_v1-build/3_DELIVERABLE.md`. The current loop's definition of done is in `loop/ACTIVE/3_DELIVERABLE.md`. New ideas go under Later in `loop/ACTIVE/6_NEXT-STEP.md`.
 
 ## 9. Stack
 
@@ -156,7 +152,8 @@ data/laws.json
 data/catalog.json
 scripts/validate-laws.ts
 tests/                   classifier, law table, bike reader (with fixtures/)
-docs/spec.md, docs/decisions.md, docs/handoffs/
+docs/spec.md, docs/handoffs/
+loop/                    the loop docs (ACTIVE, ARCHIVE, WORK.md)
 CLAUDE.md
 ```
 

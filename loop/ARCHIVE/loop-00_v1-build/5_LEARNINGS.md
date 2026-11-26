@@ -1,3 +1,5 @@
+*Frozen: loop 0's decision log, archived Nov 26, 2026. New decisions go in `loop/ACTIVE/5_LEARNINGS.md`.*
+
 # Decision log
 
 One line per decision: date, what, why. Newest at the bottom. "Later" items are ideas parked until after Dec 2.
