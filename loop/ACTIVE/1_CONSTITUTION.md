@@ -92,7 +92,7 @@ Every fact keeps the exact sentence it came from, not just a link. News and city
 
 ## Quality bars for test listings
 
-These turn the outcomes into pass/fail numbers that the nightly run scores against a set of real listings Cy has labeled. They’re proposed. Cy sets the final numbers before the first scored run, not after seeing results.
+These turn the outcomes into pass/fail numbers that the nightly run scores against a set of real listings Cy has labeled. Cy set these numbers before the first scored run. Changing one takes an amendment at a loop close, with the reason in the amendment log.
 
 | Measure | Bar | Why it matters |
 |---|---|---|
@@ -212,6 +212,6 @@ Why: the volume is small, so splitting work across models only pays off where a 
 
 | Date | Change | Why |
 |---|---|---|
-| 2026-11-26 | The North Star became this Constitution. The Nov 19 suggestions were ruled on: all accepted but one, and the parent bar on verified facts became “legal takeaway vs. real read.” Added the vision, Cy’s why, the voice, outcome 11, ranked rules, what “verified” means, the beautiful edge case, the hollow win and How this project runs. Moved from Google Docs into the repo as Markdown, one copy. | Adopting the loop map |
+| 2026-11-26 | The North Star became this Constitution. The Nov 19 suggestions were ruled on: all accepted but one, and the parent bar on verified facts became “legal takeaway vs. real read.” Added the vision, Cy’s why, the voice, outcome 11, ranked rules, what “verified” means, the beautiful edge case, the hollow win and How this project runs. Moved from Google Docs into the repo as Markdown, one copy. Quality bar numbers set. | Adopting the loop map |
 | 2026-11-09 | Marked as untested; the overnight loop stays off until parent testing | No parent interviews yet |
 | 2026-11-09 | First draft, as the North Star | Starting point for the overnight loop |
