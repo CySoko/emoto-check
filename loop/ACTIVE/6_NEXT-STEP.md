@@ -13,11 +13,11 @@
 
 ## Where work stopped
 
-Setup is finished on branch `loop-setup`, which isn't merged into `main` yet. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4.
+Setup is finished on branch `loop-setup`, which isn't merged into `main` yet. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now.
 
 ## Next action
 
-Write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, then its cast (`4_WHO-I-AM.md`). Loop 1 runs to the Dec 2 presentation. Candidate checks to start from:
+Write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, then its cast (`4_WHO-I-AM.md`). Loop 1 runs to the Dec 2 presentation. While writing doc 3, settle with Cy the proposed amendment in `5_LEARNINGS.md` about unattended law-table updates. Candidate checks to start from:
 
 - 20 states drafted, sourced and watched, with Colorado, New Jersey and California verified.
 - A labeled set of real listings, scored every night against the quality bars.
