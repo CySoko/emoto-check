@@ -1,6 +1,6 @@
 # Frameline: Constitution
 
-*Doc 1 of the Frameline loop system. Owner: Cy. Status: draft, waiting for Cy to lock it.*
+*Doc 1 of the Frameline loop system. Owner: Cy. Status: locked Nov 26, 2026. Changes happen only at a loop close.*
 
 ## How this doc works
 
@@ -212,6 +212,6 @@ Why: the volume is small, so splitting work across models only pays off where a 
 
 | Date | Change | Why |
 |---|---|---|
-| 2026-11-26 | The North Star became this Constitution. The Nov 19 suggestions were ruled on: all accepted but one, and the parent bar on verified facts became “legal takeaway vs. real read.” Added the vision, Cy’s why, the voice, outcome 11, ranked rules, what “verified” means, the beautiful edge case, the hollow win and How this project runs. Moved from Google Docs into the repo as Markdown, one copy. Quality bar numbers set. | Adopting the loop map |
+| 2026-11-26 | The North Star became this Constitution. The Nov 19 suggestions were ruled on: all accepted but one, and the parent bar on verified facts became “legal takeaway vs. real read.” Added the vision, Cy’s why, the voice, outcome 11, ranked rules, what “verified” means, the beautiful edge case, the hollow win and How this project runs. Moved from Google Docs into the repo as Markdown, one copy. Quality bar numbers set. Locked by Cy. | Adopting the loop map |
 | 2026-11-09 | Marked as untested; the overnight loop stays off until parent testing | No parent interviews yet |
 | 2026-11-09 | First draft, as the North Star | Starting point for the overnight loop |
