@@ -1,8 +1,26 @@
-# E-Moto Check
+# Frameline (repo: emoto-check)
 
 A web tool that gives parents a clear, sourced verdict on whether an electric two-wheeler they're about to buy is legal for their kid in their state. ATLS 4519 final project, solo, presenting Dec 2, 2026.
 
-**Read `docs/spec.md` before making changes.** Check `docs/decisions.md` for recent changes and anything marked "later."
+This project runs in loops (see `loop/ACTIVE/0_LOOP-MAP.md`). The docs in `loop/ACTIVE` are the one copy of the project's goals, rules and current state.
+
+## Every session
+
+**Open.** Before anything else:
+1. Read `loop/ACTIVE` 0 to 6 in order: `0_LOOP-MAP.md`, `1_CONSTITUTION.md`, `2_STANDING-LESSONS.md`, `3_DELIVERABLE.md`, `4_WHO-I-AM.md`, `5_LEARNINGS.md`, `6_NEXT-STEP.md`.
+2. Restate the deliverable and the next action in two sentences. Flag any contradiction between the docs before working.
+3. If `3_DELIVERABLE.md` is missing, stop and ask Cy to write it with you. Never invent a deliverable.
+4. Read new items in the INBOX folder in Cy's Google Drive (inside the Frameline folder). Sort each one into the listing set, the law watch list or `5_LEARNINGS.md`, and log it under "Sorted" in the INBOX notes doc. If Google Drive isn't reachable, note that in `6_NEXT-STEP.md` and carry on.
+
+**During.**
+- Never edit `1_CONSTITUTION.md` or `2_STANDING-LESSONS.md` during a loop. They change only at a loop close, with Cy's ruling.
+- Edit `3_DELIVERABLE.md` only after Cy has confirmed the change.
+- Append to `5_LEARNINGS.md` as things are learned, not at the end. Format: next time do X instead of Y, because Z. Proposed amendments to the Constitution go there too.
+- On any conflict with doc 1 or doc 3, stop and raise it with Cy. Never quietly resolve it.
+
+**Session end.** Rewrite `6_NEXT-STEP.md` for a reader with zero memory: what's done, exactly where work stopped, the next action, and what's ahead.
+
+**Read `docs/spec.md` before changing the app.** It describes how the app is built.
 
 Also follow @AGENTS.md (Next.js version rules from the installer).
 
@@ -12,7 +30,7 @@ Also follow @AGENTS.md (Next.js version rules from the installer).
 - Every fact in `data/laws.json` and `data/catalog.json` needs a source URL. Never invent a law fact or a bike spec. If something's unknown, it goes in `missing` and the verdict may be `cannot_determine`.
 - Enforcement notes are reporting, not law, and must be labeled that way in the UI.
 - The Anthropic API key lives only in environment variables. Never commit it or send it to the browser.
-- v1 scope is fixed (spec Sections 2 and 8). New ideas go in `docs/decisions.md` as "later."
+- Scope is set by `loop/ACTIVE/3_DELIVERABLE.md`. New ideas go under Later in `6_NEXT-STEP.md`.
 
 ## Stack
 Next.js (TypeScript, App Router, Tailwind) on Vercel · Anthropic API · Vitest · JSON data files
@@ -26,5 +44,5 @@ The data shapes in `lib/types.ts` mirror spec Section 4. Change the spec and the
 
 ## Workflow
 - Classifier changes are test-first: write or update the test, then the code.
-- After any decision that changes the design, add a dated line to `docs/decisions.md`.
+- After any decision that changes the design, add a dated line to `loop/ACTIVE/5_LEARNINGS.md`.
 - Commit in small steps with clear messages.
