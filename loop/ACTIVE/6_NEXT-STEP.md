@@ -10,10 +10,11 @@
 - [x] Loop 0 archived in `loop/ARCHIVE/loop-00_v1-build/`.
 - [x] INBOX folder and INBOX notes doc set up in Cy's Google Drive.
 - [x] `CLAUDE.md` opens and closes every session through `loop/ACTIVE`.
+- [x] Setup merged into `main` on Nov 26.
 
 ## Where work stopped
 
-Setup is finished on branch `loop-setup`, which isn't merged into `main` yet. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now.
+Setup is finished and on `main`. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now.
 
 ## Next action
 
@@ -32,8 +33,7 @@ Write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, then i
 
 - Authorize Google Drive in Claude Code (`/mcp`) so sessions can read INBOX.
 - For one copy only: delete the LOOP MAP and North Star Google Docs in Drive, and LOOP-MAP.md and Loop Map.pdf in the Claude Project.
-- Open the pull request for branch `loop-setup` and merge it into `main`.
-- Optional: fix the Drive folder's name, which is spelled "Framline."
+- Optional: delete the old `loop-setup` branch on GitHub. It's already merged.
 
 ## Questions for interviews
 
