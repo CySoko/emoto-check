@@ -15,14 +15,15 @@
 - [x] First parent session run on Nov 26: Daniel, on the live site, with a Talaria X3 Facebook listing, Colorado, age 16. Cy's source notes (transcript, handwritten notes, screenshots) are the Google Doc "Daniel Sokolov Prototype 1 Interview" in the Frameline folder. The consolidated write-up is the Google Doc "Parent session 1: Daniel (Nov 26)" in INBOX.
 - [x] Session 1 sorted into `5_LEARNINGS.md` (the entries marked "parent session 1") and logged under Sorted in the INBOX notes doc.
 - [x] Colorado, California and New Jersey drafted and then checked in separate Claude in Chrome sessions (Nov 26–27), with Cy's rulings. Saved verbatim in `data/law-drafts/`. Not verified yet; see the Nov 27 entries in `5_LEARNINGS.md`.
+- [x] 20 test listings collected around Denver and Boulder (Nov 27) and saved in `data/listings/` with session 1's X3, with labels Claude proposed.
 
 ## Where work stopped
 
-Setup is finished and on `main`. Loop 1 isn't open: docs 3 and 4 are drafted below and wait for Cy's yes, along with his ruling on the Constitution's "Loop 1 covers 20" line (he chose to start with Colorado, California and New Jersey). The app hasn't changed since Nov 4; the checked law drafts are in `data/law-drafts/` but not in `data/laws.json`. On Nov 27 Cy is running the listing search (prompt 3 in `docs/chrome-prompts.md`). There's no Anthropic API key in the cloud workspace, so scored runs happen on Cy's laptop or through the site in his Chrome.
+Setup is finished and on `main`. Loop 1 isn't open: docs 3 and 4 are drafted below and wait for Cy's yes, along with his ruling on the Constitution's "Loop 1 covers 20" line (he chose to start with Colorado, California and New Jersey). The app hasn't changed since Nov 4; the checked law drafts are in `data/law-drafts/` but not in `data/laws.json`. The test listings are in `data/listings/` (21 rows) with labels Claude proposed; Cy hasn't confirmed them. There's no Anthropic API key in the cloud workspace, so scored runs happen on Cy's laptop or through the site in his Chrome.
 
 ## Next action
 
-Get Cy's yes on the drafts below and on amending "Loop 1 covers 20," then write `3_DELIVERABLE.md` and `4_WHO-I-AM.md` and plan the build. Nothing changes in the app before that. Hold parent sessions 2 and 3 until the e-moto answer follows the checked law (see the Nov 27 entries in `5_LEARNINGS.md`). When the listings come back, propose a label for each from the checked law and sourced specs for Cy to confirm, then run a baseline trial on the current site. Before any state is marked verified: the re-checks in `5_LEARNINGS.md` (Nov 27) and Cy's review of the rulings he delegated. Session 1's open questions are also in `5_LEARNINGS.md`.
+Get Cy's yes on three things: the drafts below, amending "Loop 1 covers 20," and the labels (one off-highway ruling covers 14 rows; rows 10, 12, 16 and 17 need their own). Then write `3_DELIVERABLE.md` and `4_WHO-I-AM.md` and plan the build. Nothing changes in the app before that. Hold parent sessions 2 and 3 until the e-moto answer follows the checked law (see the Nov 27 entries in `5_LEARNINGS.md`). With Cy's OK on the API use, run all 21 listings through the current live site in his Chrome as a 16-year-old in Colorado (Craigslist and product pages by link, Facebook and OfferUp by screenshots) and score them against the labels: the "before" numbers. Before any state is marked verified: the re-checks in `5_LEARNINGS.md` (Nov 27) and Cy's review of the rulings he delegated. Session 1's open questions are also in `5_LEARNINGS.md`.
 
 **Draft deliverable for loop 1 (not confirmed).** What it makes: the Dec 2 version of Frameline, right about the law in Colorado, California and New Jersey, with the answer Parent 1 needed, proven on real listings and two more parents. Checks:
 
@@ -59,9 +60,7 @@ Not in loop 1: the other 17 states, ZIP and county rules, the nightly schedule a
 
 ## Listings for the listing set
 
-Kept here and in `5_LEARNINGS.md` until the labeled listing set exists. Each needs Cy's label.
-
-- Talaria X3, Facebook Marketplace, Wheat Ridge, CO, $2,200 (screenshots only): https://www.facebook.com/marketplace/item/1682465400049344/ . Used in parent session 1. Frameline said "Legal only with registration and a license" (Colorado, age 16), top speed not found.
+The labeled listing set now lives in `data/listings/` (see its README). Session 1's Talaria X3 is row 21. New listings go there; labels count once Cy confirms them.
 
 ## Later
 
