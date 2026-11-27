@@ -1,0 +1,455 @@
+{
+  "state": "New Jersey",
+  "as_of": "2026-11-26",
+  "statute_site_current_through": {
+    "value": "UPDATED THROUGH P.L.2026, c.70, and J.R.2",
+    "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+    "note": "This is the heading shown on the Legislature's statutes database (linked as 'Statutes' from njleg.state.nj.us). It gives a chapter-law number, not a calendar date."
+  },
+  "source_notes": [
+    "Statute quotes come from the New Jersey Statutes database at https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1, which is what the 'Statutes' link on www.njleg.state.nj.us opens. The database builds a new URL for each section in each session, so there is no stable per-section URL. To check a quote, open that address, search for the section number and compare.",
+    "Quotes match the statute database text. One quote keeps a space the database does show: '(C.39:4-14.3) ,' in 39:4-14.3i.",
+    "The 2026 law is P.L.2025, c.285 (bill S4834). Its official text is at https://pub.njleg.state.nj.us/Bills/2024/PL25/285_.HTM",
+    "MVC guidance comes from https://www.nj.gov/mvc/vehicletopics/ebike.htm and https://www.nj.gov/mvc/vehicletopics/motorcycle.htm"
+  ],
+  "key_law_P.L.2025_c.285": {
+    "signed": {
+      "value": "2026-01-19",
+      "quote": "Approved January 19, 2026.",
+      "url": "https://pub.njleg.state.nj.us/Bills/2024/PL25/285_.HTM",
+      "section": "P.L.2025, c.285 (closing line)"
+    },
+    "effective": {
+      "value": "Immediately on enactment (2026-01-19). Section 4 is the exception (see pending_changes).",
+      "quote": "This act shall take effect immediately, except that section 4 shall take effect on the first day of the 12th month next following the date of enactment and shall apply to every standard automobile insurance policy issued or renewed on or after that date.",
+      "url": "https://pub.njleg.state.nj.us/Bills/2024/PL25/285_.HTM",
+      "section": "P.L.2025, c.285, s.13"
+    },
+    "temporary_fee_waiver": {
+      "quote": "Notwithstanding any law, rule, or regulation to the contrary, for one year following the effective date of P.L.2025, c.285 (C.39:6A-4.8 et al.), the New Jersey Motor Vehicle Commission shall waive all examination, registration, and licensing fees required pursuant to P.L.2025, c.285 (C.39:6A-4.8 et al.) for the operation of low-speed electric bicycles and motorized bicycles.",
+      "url": "https://pub.njleg.state.nj.us/Bills/2024/PL25/285_.HTM",
+      "section": "P.L.2025, c.285, s.10",
+      "note": "The MVC page says the e-bike permit fee '(Fee of $5 will be waived until January of 2027)'."
+    },
+    "temporary_online_sale_ban_e_motos": {
+      "quote": "Notwithstanding any law, rule, or regulation to the contrary, for one year following the effective date of P.L.2025, c.285 (C.39:6A-4.8 et al.), no person shall sell, or offer for sale, on the Internet any electric motorized bicycle as defined in R.S.39:1-1.",
+      "url": "https://pub.njleg.state.nj.us/Bills/2024/PL25/285_.HTM",
+      "section": "P.L.2025, c.285, s.12",
+      "note": "In force today. By the same counting as the grace period, it runs until about January 19, 2027 (computed, not quoted)."
+    }
+  },
+  "categories": {
+    "ebike_class_1": {
+      "state_name": {
+        "value": "Low-speed electric bicycle",
+        "quote": "\"Low-speed electric bicycle\" means a two-wheeled vehicle with fully operable pedals and an electric motor that provides assistance only when the rider is pedaling, and that ceases to provide assistance when the bicycle reaches the speed of 20 miles per hour.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1",
+        "note": "Mapped to class 1 because assist works only while pedaling and stops at 20 mph. P.L.2025, c.285 narrowed this definition. Throttle bikes and 28-mph bikes are no longer low-speed electric bicycles; they are motorized bicycles (see class 2 and class 3)."
+      },
+      "max_motor_watts": {
+        "value": "none",
+        "quote": "\"Low-speed electric bicycle\" means a two-wheeled vehicle with fully operable pedals and an electric motor that provides assistance only when the rider is pedaling, and that ceases to provide assistance when the bicycle reaches the speed of 20 miles per hour.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1",
+        "note": "The definition sets no wattage limit. The separate 'electric motorized bicycle' definition (more than 750 watts AND more than 28 mph) is classed as a motorcycle, but a pedal-only, 20-mph bike is not described by it."
+      },
+      "max_assisted_speed_mph": {
+        "value": 20,
+        "quote": "\"Low-speed electric bicycle\" means a two-wheeled vehicle with fully operable pedals and an electric motor that provides assistance only when the rider is pedaling, and that ceases to provide assistance when the bicycle reaches the speed of 20 miles per hour.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1"
+      },
+      "throttle_allowed": {
+        "value": false,
+        "quote": "\"Low-speed electric bicycle\" means a two-wheeled vehicle with fully operable pedals and an electric motor that provides assistance only when the rider is pedaling, and that ceases to provide assistance when the bicycle reaches the speed of 20 miles per hour.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1",
+        "note": "'Assistance only when the rider is pedaling' rules out a throttle. A bike with a throttle falls under 'motorized bicycle' paragraph (2) or (4)."
+      },
+      "minimum_age": {
+        "value": 15,
+        "quote": "(1) No person who is under 15 years of age shall be permitted to operate a low-speed electric bicycle or motorized bicycle.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3(c)(1)",
+        "note": "Rental exception (MVC version, per Cy's ruling): \"The operator of a rented low-speed (under 21 MPH) electric bike must be at least 16 years old and is not required to be in possession of a driver license or an e-bike license.\" (https://www.nj.gov/mvc/vehicletopics/ebike.htm, 'E-Bike Commercial Renters'). The statute's version, 39:4-14.3(c)(4), is narrower: it covers only shared bikes from a company under contract with a local government that requires riders to be 16+."
+      },
+      "registration_required": {
+        "value": true,
+        "quote": "In addition to the requirements of section 2 of P.L.1975, c.250 (C.39:4-14.3) , P.L.1977, c.267 (C.39:4-14.3a et seq.), and section 2 of P.L.2019, c.121 (C.39:4-14.16), no low-speed electric bicycle or motorized bicycle, as those terms are defined by R.S. 39:1-1, shall be operated on the public highways or on public lands of this State unless registered by the owner thereof as provided by this act and P.L.2025, c.285 (C.39:6A-4.8 et al.).",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3i",
+        "note": "Applies on public highways and public lands. The registrant must be at least 15: \"The Chief Administrator of the New Jersey Motor Vehicle Commission is authorized to grant a registration to the owner of a low-speed electric bicycle or motorized bicycle who is at least 15 years of age, provided that the application for registration has been properly made, the registration fee has been paid, and the motorized bicycle is of a type approved by the chief administrator.\" Also restated in 39:4-14.16(f)(2)."
+      },
+      "license_required": {
+        "value": true,
+        "quote": "d. No person shall operate a low-speed electric bicycle or motorized bicycle unless the person shall be in possession of a valid driver's license of any class or a motorized bicycle license, which shall be issued by the commission to any person who is 15 years of age or older upon proof of identity and date of birth and after the person has passed a satisfactory examination as to the person’s ability as an operator.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3(d)",
+        "note": "Riders 15–16 need a motorized bicycle license or permit: \"(3) No person who is 15 years of age or older but under the age of 17 shall be permitted to operate a low-speed electric bicycle or motorized bicycle, unless the person shall be in possession of a valid motorized bicycle license or permit issued pursuant to subsection d. of this section.\" A 45-day daylight-only learner's permit is available at 15+ (39:4-14.3(d)). The rental exception is under minimum_age."
+      },
+      "insurance_required": {
+        "value": false,
+        "quote": "Only motorized bicycles are required to have insurance coverage. Low-Speed Electric Bicycles do not require insurance but must be registered with MVC.",
+        "url": "https://www.nj.gov/mvc/vehicletopics/ebike.htm",
+        "section": "MVC E-bike page, 'Registration & Insurance'",
+        "note": "Consistent with the statute: the compulsory-insurance section (39:4-14.3e) names only motorized bicycles."
+      },
+      "helmet": {
+        "value": "under 17",
+        "quote": "1. a. A person under 17 years of age shall not operate, or ride upon a bicycle as a passenger, unless that person is wearing a properly fitted and fastened bicycle helmet which meets the standards of the American National Standards Institute (ANSI Z90.4 bicycle helmet standard) or the Snell Memorial Foundation's 1990 Standard for Protective Headgear for Use in Bicycling.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-10.1(a), applied through N.J.S.A. 39:4-14.16(g)",
+        "note": "The helmet statute's own definition of 'bicycle' is human-powered only. It reaches low-speed e-bikes through this cross-reference: \"g. Except as otherwise provided by this section, section 2 of P.L.1975, c.250 (C.39:4-14.3), section 9 of P.L.1983, c.105 (C.39:4-14.3i), and P.L.2025, c.285 (C.39:6A-4.8 et al.), all statutes, including the provisions of chapter 4 of Title 39 of the Revised Statutes, rules, and regulations applicable to bicycles, as defined in section 1 of P.L.1991, c.465 (C.39:4-10.1), shall apply to low-speed electric bicycles and low-speed electric scooters, except those provisions which by their very nature may have no application to low-speed electric bicycles or low-speed electric scooters.\" The checker should confirm this reading. A municipality may exempt riders on car-free roads and dedicated paths (39:4-10.1(c)). Separately, the MVC lists a helmet among the items to bring to the e-bike road test."
+      }
+    },
+    "ebike_class_2": {
+      "state_name": {
+        "value": "Motorized bicycle",
+        "quote": "\"Motorized bicycle\" means a pedal bicycle that is equipped with: (1) a helper motor characterized in that either the maximum piston displacement is less than 50 cubic centimeters or the helper motor is rated at no more than 1.5 brake horsepower; (2) an electric motor that can provide assistance when the rider is pedaling or that, through the use of a throttle, can be used to exclusively propel the bicycle to a speed of not more than 15 miles per hour; (3) a helper motor that is powered by an electric drive motor that provides assistance when the rider is pedaling and has a maximum speed between 21 miles per hour and 28 miles per hour on a flat surface; or (4) an electric motor that is capable of propelling the bicycle in excess of 15 miles per hour through the use of a throttle with a maximum motor-powered speed of no more than 28 miles per hour on a flat surface. This term shall not include a low-speed electric bicycle or low-speed electric scooter, as those terms are defined in this section.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1",
+        "note": "New Jersey has no separate 'class 2' category. A standard class 2 bike (throttle up to 20 mph) fits paragraph (4); a throttle bike limited to 15 mph fits paragraph (2). Either way it is a 'motorized bicycle', the same category Frameline calls moped, so everything under 'moped' below applies. The MVC calls this category 'Motorized Bicycle/Moped'."
+      },
+      "max_motor_watts": {
+        "value": "none",
+        "quote": "(4) an electric motor that is capable of propelling the bicycle in excess of 15 miles per hour through the use of a throttle with a maximum motor-powered speed of no more than 28 miles per hour on a flat surface.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1 ('Motorized bicycle')",
+        "note": "Electric paragraphs (2)–(4) set no wattage cap. A bike over 750 watts that can go faster than 28 mph is an 'electric motorized bicycle', which is a motorcycle (see motorcycle)."
+      },
+      "max_assisted_speed_mph": {
+        "value": 28,
+        "quote": "(4) an electric motor that is capable of propelling the bicycle in excess of 15 miles per hour through the use of a throttle with a maximum motor-powered speed of no more than 28 miles per hour on a flat surface.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1 ('Motorized bicycle' para. (4))",
+        "note": "This is New Jersey's legal ceiling for a throttle motorized bicycle, not the 20 mph of the industry class 2 label. Paragraph (2) throttle bikes are capped at 15 mph."
+      },
+      "throttle_allowed": {
+        "value": true,
+        "quote": "(4) an electric motor that is capable of propelling the bicycle in excess of 15 miles per hour through the use of a throttle with a maximum motor-powered speed of no more than 28 miles per hour on a flat surface.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1 ('Motorized bicycle')"
+      },
+      "minimum_age": {
+        "value": 15,
+        "same_as": "moped.minimum_age"
+      },
+      "registration_required": {
+        "value": true,
+        "same_as": "moped.registration"
+      },
+      "license_required": {
+        "value": true,
+        "same_as": "moped.license"
+      },
+      "insurance_required": {
+        "value": true,
+        "same_as": "moped.insurance"
+      },
+      "helmet": {
+        "value": "everyone",
+        "same_as": "moped.helmet"
+      }
+    },
+    "ebike_class_3": {
+      "state_name": {
+        "value": "Motorized bicycle",
+        "quote": "(3) a helper motor that is powered by an electric drive motor that provides assistance when the rider is pedaling and has a maximum speed between 21 miles per hour and 28 miles per hour on a flat surface;",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1 ('Motorized bicycle' para. (3))",
+        "note": "New Jersey has no separate 'class 3' category. A pedal-assist bike that assists above 20 mph up to 28 mph is a 'motorized bicycle', so everything under 'moped' applies. Full definition quoted under ebike_class_2.state_name."
+      },
+      "max_motor_watts": {
+        "value": "none",
+        "quote": "(3) a helper motor that is powered by an electric drive motor that provides assistance when the rider is pedaling and has a maximum speed between 21 miles per hour and 28 miles per hour on a flat surface;",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1 ('Motorized bicycle' para. (3))",
+        "note": "No wattage cap in this paragraph. See the motorcycle note on 'electric motorized bicycle' (over 750 W and over 28 mph)."
+      },
+      "max_assisted_speed_mph": {
+        "value": 28,
+        "quote": "(3) a helper motor that is powered by an electric drive motor that provides assistance when the rider is pedaling and has a maximum speed between 21 miles per hour and 28 miles per hour on a flat surface;",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1 ('Motorized bicycle' para. (3))"
+      },
+      "throttle_allowed": {
+        "value": null,
+        "note": "Paragraph (3) describes pedal assist only. A 28-mph bike that also has a throttle fits paragraph (4) instead and is still a motorized bicycle. The law doesn't ban throttles on this class as such. It sorts by mechanism, so 'not applicable' is more accurate than true or false. Frameline should decide how to show this. Cy's ruling (2026-11-26): not decided; still open."
+      },
+      "minimum_age": {
+        "value": 15,
+        "same_as": "moped.minimum_age"
+      },
+      "registration_required": {
+        "value": true,
+        "same_as": "moped.registration"
+      },
+      "license_required": {
+        "value": true,
+        "same_as": "moped.license"
+      },
+      "insurance_required": {
+        "value": true,
+        "same_as": "moped.insurance"
+      },
+      "helmet": {
+        "value": "everyone",
+        "same_as": "moped.helmet"
+      }
+    },
+    "moped": {
+      "state_name": {
+        "value": "Motorized bicycle (the MVC uses 'Motorized Bicycle/Moped')",
+        "quote": "\"Motorized bicycle\" means a pedal bicycle that is equipped with: (1) a helper motor characterized in that either the maximum piston displacement is less than 50 cubic centimeters or the helper motor is rated at no more than 1.5 brake horsepower; (2) an electric motor that can provide assistance when the rider is pedaling or that, through the use of a throttle, can be used to exclusively propel the bicycle to a speed of not more than 15 miles per hour; (3) a helper motor that is powered by an electric drive motor that provides assistance when the rider is pedaling and has a maximum speed between 21 miles per hour and 28 miles per hour on a flat surface; or (4) an electric motor that is capable of propelling the bicycle in excess of 15 miles per hour through the use of a throttle with a maximum motor-powered speed of no more than 28 miles per hour on a flat surface. This term shall not include a low-speed electric bicycle or low-speed electric scooter, as those terms are defined in this section.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1",
+        "note": "It must be a 'pedal bicycle'. A vehicle with no pedals is not a motorized bicycle."
+      },
+      "top_speed_cap": {
+        "value": "28 mph for electric types (15 mph for paragraph (2) throttle bikes); no speed cap written for the gas type in paragraph (1)",
+        "quote": "(4) an electric motor that is capable of propelling the bicycle in excess of 15 miles per hour through the use of a throttle with a maximum motor-powered speed of no more than 28 miles per hour on a flat surface.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1 ('Motorized bicycle')"
+      },
+      "power_cap_as_written": {
+        "value": "Gas: less than 50 cubic centimeters, or no more than 1.5 brake horsepower. Electric: no wattage cap written.",
+        "quote": "(1) a helper motor characterized in that either the maximum piston displacement is less than 50 cubic centimeters or the helper motor is rated at no more than 1.5 brake horsepower;",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1 ('Motorized bicycle' para. (1))"
+      },
+      "registration": {
+        "value": true,
+        "quote": "In addition to the requirements of section 2 of P.L.1975, c.250 (C.39:4-14.3) , P.L.1977, c.267 (C.39:4-14.3a et seq.), and section 2 of P.L.2019, c.121 (C.39:4-14.16), no low-speed electric bicycle or motorized bicycle, as those terms are defined by R.S. 39:1-1, shall be operated on the public highways or on public lands of this State unless registered by the owner thereof as provided by this act and P.L.2025, c.285 (C.39:6A-4.8 et al.).",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3i",
+        "note": "Applies on public highways and public lands. Registrant must be 15+ (same section)."
+      },
+      "license": {
+        "value": true,
+        "quote": "d. No person shall operate a low-speed electric bicycle or motorized bicycle unless the person shall be in possession of a valid driver's license of any class or a motorized bicycle license, which shall be issued by the commission to any person who is 15 years of age or older upon proof of identity and date of birth and after the person has passed a satisfactory examination as to the person’s ability as an operator.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3(d)",
+        "note": "Ages 15–16: motorized bicycle license or permit (39:4-14.3(c)(3)). Age 17+: a valid basic driver's license or a motorized bicycle license or permit: \"(2) No person who is 17 years of age or older shall be permitted to operate a low-speed electric bicycle or motorized bicycle, unless the person shall be in possession of a valid basic driver’s license or a valid motorized bicycle license or permit.\" (39:4-14.3(c)(2))"
+      },
+      "insurance": {
+        "value": true,
+        "quote": "Every owner of a motorized bicycle principally garaged or operated in this State and every person in the business of renting motorized bicycles shall maintain liability insurance coverage, under provisions approved by the Commissioner of Insurance, insuring against loss resulting from liability imposed by law for bodily injury, death and property damage sustained by any person arising out of the ownership, operation or use of a motorized bicycle.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3e",
+        "note": "MVC: \"All motorized bicycles are required to have insurance coverage.\""
+      },
+      "minimum_age": {
+        "value": 15,
+        "quote": "(1) No person who is under 15 years of age shall be permitted to operate a low-speed electric bicycle or motorized bicycle.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3(c)(1)"
+      },
+      "helmet": {
+        "value": "everyone",
+        "quote": "No person shall operate a motorized bicycle unless he wears a protective helmet of a type approved by the director.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3q"
+      }
+    },
+    "motorcycle": {
+      "state_name": {
+        "value": "Motorcycle (includes 'electric motorized bicycle', i.e. e-motos)",
+        "quote": "\"Motorcycle\" includes motorcycles, autocycles, motor bikes, electric motorized bicycles, all motor-operated vehicles of the bicycle or tricycle type, and bicycles with a motor attached, except motorized bicycles, low-speed electric bicycles, and low-speed electric scooters, as defined in this section, whether the motive power be a part thereof or attached thereto and having a saddle or seat with driver sitting astride or upon it or a platform on which the driver stands.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:1-1",
+        "note": "E-moto definition: \"“Electric motorized bicycle” means any two-wheeled vehicle with fully operable pedals and an electric motor capable of greater than 750 watts that is capable of reaching a speed greater than 28 miles per hour.\" (39:1-1). IMPORTANT for Sur-Ron/Talaria: that definition requires 'fully operable pedals', and most Sur-Ron/Talaria-style bikes have none. A pedal-less electric dirt bike is not an 'electric motorized bicycle'. It still fits 'Motorcycle' as one of 'all motor-operated vehicles of the bicycle or tricycle type'. If it is built for off-road use only and does not meet federal safety/emissions standards, it may also be a 'dirt bike' under 39:3C-1 (quoted under where_to_ride.motorcycle.trails). Applying these definitions to specific products is an interpretation; the checker should confirm it. Cy's ruling (2026-11-26): pedal-less e-motos (Sur-Ron/Talaria style) are treated as motorcycles, and small ones may be low-speed motorcycles (see low_speed_motorcycle)."
+      },
+      "registration": {
+        "value": true,
+        "quote": "Except as hereinafter provided, every resident of this State and every nonresident whose automobile or motorcycle shall be driven in this State shall, before using the vehicle on the public highways, register the same, and an automobile or motorcycle shall not be driven unless so registered.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:3-4"
+      },
+      "license": {
+        "value": true,
+        "quote": "A person shall not drive a motor vehicle on a public highway in this State unless the person is under supervision while participating in a behind-the-wheel driving course pursuant to section 6 of P.L.1977, c.25 (C.39:3-13.2a) or is in possession of a validated permit, or a probationary or basic driver's license issued to that person in accordance with this article.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:3-10(a)",
+        "note": "A motorcycle is a motor vehicle: \"\"Motor vehicle\" includes all vehicles propelled otherwise than by muscular power, excepting such vehicles as run only upon rails or tracks, low-speed electric bicycles, low-speed electric scooters, and motorized bicycles.\" (39:1-1). A motorcycle license or endorsement is issued after a road test (39:3-10(e))."
+      },
+      "insurance": {
+        "value": true,
+        "quote": "1. a. Every owner or registered owner of a motor vehicle registered or principally garaged in this State shall maintain motor vehicle liability insurance coverage, under provisions approved by the Commissioner of Banking and Insurance, insuring against loss resulting from liability imposed by law for bodily injury, death and property damage sustained by any person arising out of the ownership, maintenance, operation or use of a motor vehicle wherein such coverage shall be at least in: [sentence continues with coverage amounts]",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:6B-1(a)",
+        "note": "Applies to motorcycles because they are 'motor vehicles' under 39:1-1. The sentence is long; only its opening is quoted. The MVC motorcycle page also says to bring a motorcycle that is 'registered and insured' to the road test."
+      },
+      "minimum_age_license": {
+        "value": 18,
+        "quote": "You must be at least age 18 and completed one year probationary riding.",
+        "url": "https://www.nj.gov/mvc/vehicletopics/motorcycle.htm",
+        "section": "MVC Motorcycle page, 'Obtain an unrestricted Motorcycle License'",
+        "note": "Age for an unrestricted motorcycle license. Before that, a probationary motorcycle license (Class E) is issued after the road test, with 'A mandatory minimum of one year probationary riding' and all GDL restrictions (same page). No statute sentence found states a single motorcycle license age."
+      },
+      "minimum_age_permit": {
+        "value": 17,
+        "quote": "b. The chief administrator, in the chief administrator's discretion, may issue for a specified period of not less than one year a passenger automobile or motorcycle-only examination permit to a person over 17 years of age regardless of whether a person has completed a course of behind-the-wheel automobile driving education pursuant to section 1 of P.L.1950, c.127 (C.39:3-13.1).",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:3-13(b)",
+        "note": "The statute says 'over 17 years of age'. The MVC reads that as 17 and older: \"Applicants must be at least age 17; parent/guardian consent is required for persons under age 18.\" (https://www.nj.gov/mvc/vehicletopics/motorcycle.htm). Permit applicants under 18 must finish a motorcycle safety course (39:3-13(f); MVC: 'Basic Rider Course (required for persons under age 18)'). Permit holders may not ride from half an hour after sunset to half an hour before sunrise, may not carry passengers, and may not ride on NJ Turnpike Authority / South Jersey Transportation Authority toll roads or limited-access interstates (39:3-13(d)). Cy's ruling (2026-11-26): 'over 17 years of age' is read as 17 and over, matching the MVC."
+      },
+      "helmet": {
+        "value": "everyone",
+        "quote": "6. a. A person shall not operate or ride upon a motorcycle unless the person is wearing a securely fitted protective helmet of a size proper for that person and of a type approved by the chief administrator.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:3-76.7(a)",
+        "note": "Covers passengers ('or ride upon') as well as operators."
+      },
+      "low_speed_motorcycle": {
+        "value": "Under 50 cc or 1.5 brake horsepower or less, max 35 mph; titled, registered and insured; a basic car license is enough (no motorcycle endorsement); not on roads posted over 35 mph",
+        "quote": "Low-speed motorcycles are less than 50 cubic centimeters (cc) or have a 1.5 brake horsepower motor or less with a maximum speed no more than 35 miles per hour on a flat surface.",
+        "url": "https://www.nj.gov/mvc/vehicletopics/motorcycle.htm",
+        "section": "MVC Motorcycle page, 'Low-speed motorcycles'",
+        "supporting_quotes": [
+          "Low-speed motorcycles may not be driven on any state toll road, limited-access highway or any public road with a posted speed limit greater than 35 miles per hour.",
+          "Low-speed motorcycles must be titled, registered and insured.",
+          "Basic auto license holders can operate a low-speed motorcycle without any endorsement or separate motorcycle license."
+        ],
+        "note": "Added per Cy's ruling. The statute refers to the same kind of vehicle in 39:3-13(e) (examination permit holders). Whether a given e-moto is rated at 1.5 brake horsepower or less is a per-product question."
+      }
+    }
+  },
+  "where_to_ride": {
+    "ebike_class_1": {
+      "streets": {
+        "value": true,
+        "quote": "2. a. A low-speed electric bicycle or low-speed electric scooter, as defined in R.S.39:1-1, may be operated on the streets, highways, roadways, and bicycle paths of this State, except as otherwise provided in this section, section 2 of P.L.1975, c.250 (C.39:4-14.3), section 9 of P.L.1983, c.105 (C.39:4-14.3i), and P.L.2025, c.285 (C.39:6A-4.8 et al.), and may be parked on a sidewalk provided that the low-speed electric bicycle or low-speed electric scooter does not impede the normal movement of pedestrian or other traffic upon the sidewalk.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.16(a)",
+        "note": "Subject to the registration and license requirements. The rider must be 15+ (see categories)."
+      },
+      "bike_lanes": {
+        "value": null,
+        "note": "Not found. 39:4-14.16(a) lists 'streets, highways, roadways, and bicycle paths' and doesn't mention bike lanes by name."
+      },
+      "bike_paths_and_multi_use_paths": {
+        "value": "allowed unless the local government or state agency in charge prohibits it",
+        "quote": "d. A low-speed electric bicycle or low-speed electric scooter may be operated on bicycle paths, except that a local government entity or State agency may prohibit the operation of low-speed electric bicycles or low-speed electric scooters on bicycle paths under its jurisdiction.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.16(d)",
+        "note": "The statute says 'bicycle paths'. It doesn't use the term 'multi-use path'."
+      },
+      "trails": {
+        "value": "not allowed on natural-surface trails designated for non-motorized traffic, unless the agency in charge permits it",
+        "quote": "e. Unless permitted by a local government entity or State agency with jurisdiction, a low-speed electric bicycle or low-speed electric scooter shall not be operated on a trail designated for non-motorized traffic if such trail has a natural surface tread made by clearing and grading the soil and no surfacing materials have been added.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.16(e)",
+        "note": "Other trails are up to the land manager."
+      },
+      "private_land_with_permission": {
+        "value": null,
+        "note": "Not decided by state law as found. Registration is required 'on the public highways or on public lands' (39:4-14.3i), so the registration rule doesn't reach private land, but no official sentence affirmatively addresses private land."
+      }
+    },
+    "ebike_class_2": {
+      "same_as": "where_to_ride.moped",
+      "note": "Class 2 bikes are 'motorized bicycles' in New Jersey."
+    },
+    "ebike_class_3": {
+      "same_as": "where_to_ride.moped",
+      "note": "Class 3 bikes are 'motorized bicycles' in New Jersey."
+    },
+    "moped": {
+      "streets": {
+        "value": "allowed, except interstates, divided highways, roads posted over 50 mph, and railroad rights-of-way",
+        "quote": "a. Motorized bicycles shall not be operated upon interstate highways or upon public highways divided by a grass or concrete median or highways with posted speed limits in excess of 50 miles per hour or upon the railroad or right-of-way of an operating railroad within the State of New Jersey or upon any public land where expressly prohibited by the governing body, department or agency having jurisdiction thereof.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:4-14.3(a)",
+        "note": "Conditions: posted speed limit (over 50 mph banned), road type (interstate, median-divided). The Commissioner may also ban motorized bicycles on roads over 40 mph found hazardous (same subsection). Municipalities may not restrict motorized bicycles on their roads beyond this act (39:4-14.3(b)). Bicycle rules apply on any highway or public land unless the commissioner decides otherwise: \"f. Unless otherwise determined by the commissioner, statutes, rules, and regulations applicable to bicycles shall apply whenever a motorized bicycle is operated upon any highway or upon any public land.\""
+      },
+      "bike_lanes": {
+        "value": null,
+        "note": "Not found. No official sentence names bike lanes for motorized bicycles."
+      },
+      "bike_paths_and_multi_use_paths": {
+        "value": null,
+        "note": "Not found. 39:4-14.16(d) (bicycle paths) covers low-speed e-bikes only, not motorized bicycles. 39:4-14.3(f) applies bicycle rules to motorized bicycles 'upon any public land', but no sentence found expressly allows or bans them on bike paths."
+      },
+      "trails": {
+        "value": null,
+        "note": "not decided by state law — up to land managers. 39:4-14.3(a) bans motorized bicycles 'upon any public land where expressly prohibited by the governing body, department or agency having jurisdiction thereof.'"
+      },
+      "private_land_with_permission": {
+        "value": null,
+        "note": "Not found. Registration is required on public highways and public lands (39:4-14.3i). No sentence addresses private land."
+      }
+    },
+    "motorcycle": {
+      "streets": {
+        "value": "allowed when registered, insured and ridden by a licensed or permitted rider",
+        "quote": "Except as hereinafter provided, every resident of this State and every nonresident whose automobile or motorcycle shall be driven in this State shall, before using the vehicle on the public highways, register the same, and an automobile or motorcycle shall not be driven unless so registered.",
+        "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1",
+        "section": "N.J.S.A. 39:3-4",
+        "note": "Permit holders can't use limited-access interstates or Turnpike Authority/SJTA toll roads (39:3-13(d)). Whether a pedal-less, off-road-only e-moto can be registered for street use at all wasn't found in the sources read. Low-speed motorcycles may not use state toll roads, limited-access highways or roads posted over 35 mph (MVC Motorcycle page)."
+      },
+      "bike_lanes": {
+        "value": null,
+        "note": "Not found."
+      },
+      "bike_paths_and_multi_use_paths": {
+        "value": null,
+        "note": "Not found."
+      },
+      "trails": {
+        "value": null,
+        "note": "Not decided by state law as found; up to land managers. Related rule for off-road-only bikes ('dirt bikes'): \"\"Dirt bike\" means any two-wheeled motorcycle that is designed and manufactured for off-road use only and that does not comply with Federal Motor Vehicle Safety Standards or United States Environmental Protection Agency on-road emissions standards.\" (39:3C-1). These must be registered to ride on public land or across a public highway: \"Except as otherwise provided, no snowmobile, all-terrain vehicle, or dirt bike shall be operated or permitted to be operated on or across a public highway or on public lands or waters of this State unless registered and numbered by the owner thereof as provided by P.L.1973, c.307 (C.39:3C-1 et seq.).\" (39:3C-3). Ages on public land: \"a. A person under the age of 14 years shall not operate or be permitted to operate any snowmobile, all-terrain vehicle, or dirt bike on public lands or waters or across a public highway.\" (39:3C-16(a)). Riders under 18 also need a safety course certificate (39:3C-16(c))."
+      },
+      "private_land_with_permission": {
+        "value": null,
+        "note": "Not found. The dirt-bike registration and age rules quoted above are written for 'public lands or waters' and crossing public highways. No official sentence found addresses private land."
+      }
+    }
+  },
+  "pending_changes": [
+    {
+      "what": "Pedestrian definition for auto-insurance PIP: people riding a bicycle or a low-speed electric bicycle count as 'pedestrians', so their injuries are covered by their own personal injury protection.",
+      "quote": "a. As used in this section, “pedestrian” means any person who is not occupying, entering into, or alighting from a vehicle propelled by other than muscular power and designed primarily for use on highways, rails, and tracks. “Pedestrian” shall include any person operating a bicycle or low-speed electric bicycle, as those terms are defined in R.S.39:1-1.",
+      "url": "https://pub.njleg.state.nj.us/Bills/2024/PL25/285_.HTM",
+      "section": "P.L.2025, c.285, s.4 (C.39:6A-4.8)",
+      "start_date": "2027-01-01",
+      "start_date_quote": "This act shall take effect immediately, except that section 4 shall take effect on the first day of the 12th month next following the date of enactment and shall apply to every standard automobile insurance policy issued or renewed on or after that date.",
+      "note": "The start date is computed: enactment January 19, 2026, so the 12th month after January 2026 is January 2027, and its first day is January 1, 2027. It applies to standard auto policies issued or renewed on or after that date. The statute database already displays this section as 39:6A-4.8."
+    }
+  ],
+  "missing": [
+    "where_to_ride.ebike_class_1.bike_lanes",
+    "where_to_ride.ebike_class_1.private_land_with_permission",
+    "where_to_ride.moped.bike_lanes",
+    "where_to_ride.moped.bike_paths_and_multi_use_paths",
+    "where_to_ride.moped.private_land_with_permission",
+    "where_to_ride.motorcycle.bike_lanes",
+    "where_to_ride.motorcycle.bike_paths_and_multi_use_paths",
+    "where_to_ride.motorcycle.private_land_with_permission",
+    "categories.ebike_class_3.throttle_allowed (classification question, see note)",
+    "Whether a pedal-less, off-road-only e-moto (Sur-Ron/Talaria style) can be street-registered in New Jersey"
+  ],
+  "not_state_law_decided": [
+    "where_to_ride.moped.trails — up to land managers (39:4-14.3(a) lets the agency in charge ban motorized bicycles on public land)",
+    "where_to_ride.motorcycle.trails — up to land managers; dirt-bike registration and age rules apply on public land"
+  ],
+  "cy_rulings": {
+    "date": "2026-11-26",
+    "rulings": [
+      "1. Pedal-less e-motos are motorcycles; small ones may be low-speed motorcycles (category added from the MVC page).",
+      "2. Motorcycle permit age: 'over 17' read as 17 and over.",
+      "3. Rental exception: show the MVC version.",
+      "4. Category mappings confirmed: class 1 -> low-speed electric bicycle; class 2, class 3 and moped -> motorized bicycle.",
+      "5. Class 1 helmet: under-17 rule applies through 39:4-14.16(g).",
+      "6. Motorcycle license age: MVC's 18 for an unrestricted license.",
+      "7. Motorized bicycle helmet: 'everyone' kept.",
+      "8. Class 3 throttle_allowed: not decided (open).",
+      "9. Expired six-month grace period removed.",
+      "10. Motorcycle 'streets' keeps its combined value.",
+      "11. Safety-course note left as is.",
+      "12. Stray spaces removed from quotes in 39:4-14.3i, 39:4-14.3e, 39:6B-1, 39:3C-16(a) and 39:3-13(b).",
+      "13. Gaps with no source sentence: left as is."
+    ],
+    "status": "Not yet verified: ruling 8 is open, and the facts changed or added today (class_1 rental note, motorcycle.minimum_age_license, motorcycle.low_speed_motorcycle, where_to_ride.motorcycle.streets note) need an independent check in a fresh session."
+  }
+}

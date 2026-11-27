@@ -1,0 +1,1675 @@
+{
+  "state": "Colorado",
+  "state_code": "CO",
+  "law_as_of": "2026-11-26",
+  "drafted_on": "2026-11-26",
+  "drafting_notes": [
+    "The request was cut off after 'set null and write \"not'. This draft reads it as: set the value to null and begin the note with \"Not decided by state law.\" Those fields are listed under not_decided_by_state_law, not under missing.",
+    "Statute quotes come from the Colorado Revised Statutes on LexisNexis's free public-access site, which leg.colorado.gov links to. Before showing any statute, that site requires accepting its terms, and it may show a CAPTCHA. Once that's done, the direct links below open each section (checked 2026-11-26).",
+    "Bill summaries come from leg.colorado.gov bill pages. Two facts use dmv.colorado.gov pages; those quotes are kept under 15 words. One is flagged quote_is_excerpt because it is the start of a longer sentence.",
+    "On 2026-11-26 every distinct quote in this file was found word for word on the page at its url. The comparison ignored line breaks and repeated spaces. Each direct link opened the cited section.",
+    "Notes give the reading behind each value. Where a value rests on a reading rather than one sentence (throttle, no-rule facts, private land), the note says so."
+  ],
+  "statute_source": {
+    "name": "Colorado Revised Statutes Annotated, free public access (LexisNexis), linked from leg.colorado.gov",
+    "entry_url": "https://leg.colorado.gov/laws/colorado-revised-statutes",
+    "direct_link_format": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/<document-id>?context=1000516",
+    "current_through": "Current through all legislation enacted by the Seventy-fifth General Assembly at its Second Regular Session in 2026"
+  },
+  "value_legend": {
+    "where_allowed.allowed": "State law lets this vehicle be ridden there; conditions are in the note.",
+    "where_allowed.allowed_unless_locally_prohibited": "Allowed by state law, but the local authority over that place may ban it.",
+    "where_allowed.prohibited_unless_locally_permitted": "Banned by state law unless an exception in the note applies.",
+    "null": "Either the note begins \"Not decided by state law.\" (listed in not_decided_by_state_law) or the fact was not found (listed in missing).",
+    "min_rider_age = 0": "State law sets no minimum age for that class; the note quotes the sentence that shows it."
+  },
+  "category_mapping": {
+    "ebike_class_1": "Class 1 electrical assisted bicycle — C.R.S. 42-1-102(28.5)(a)(I)",
+    "ebike_class_2": "Class 2 electrical assisted bicycle — C.R.S. 42-1-102(28.5)(a)(II)",
+    "ebike_class_3": "Class 3 electrical assisted bicycle — C.R.S. 42-1-102(28.5)(a)(III)",
+    "moped": "Low-power scooter — C.R.S. 42-1-102(48.5)",
+    "motorcycle": "Motorcycle — C.R.S. 42-1-102(55)",
+    "state_categories_not_mapped": [
+      {
+        "state_category": "Off-highway vehicle (C.R.S. 33-14.5-101(3))",
+        "why_it_matters": "Where an off-road-only electric dirt bike is likely to land (see emoto_classification_notes).",
+        "sources": [
+          {
+            "quote": "“Off-highway vehicle” means any self-propelled vehicle that is designed to travel on wheels or tracks in contact with the ground, designed primarily for use off of the public highways, and generally and commonly used to transport persons for recreational purposes.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-WXH1-DYDC-J134-00008-00?context=1000516",
+            "section": "C.R.S. 33-14.5-101(3)"
+          },
+          {
+            "quote": "Vehicles registered pursuant to article 3 of title 42; or",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-WXH1-DYDC-J134-00008-00?context=1000516",
+            "section": "C.R.S. 33-14.5-101(3)(g)"
+          },
+          {
+            "quote": "Does not include a farm tractor or an off-highway vehicle, except for the purposes of the offenses described in sections 42-2-128, 42-4-1301, 42-4-1301.1, and 42-4-1401, when operated on streets and highways.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(58)(c)"
+          }
+        ]
+      },
+      {
+        "state_category": "Toy vehicle (C.R.S. 42-1-102(103.5))",
+        "why_it_matters": "Covers mini bikes and pocket bikes that aren't designed for highway or off-road use; these may not go on a roadway except to cross in a crosswalk.",
+        "sources": [
+          {
+            "quote": "“Toy vehicle” means any vehicle that has wheels and is not designed for use on public highways or for off-road use.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(103.5)(a)"
+          },
+          {
+            "quote": "“Toy vehicle” includes, but is not limited to, gas-powered or electric-powered vehicles commonly known as mini bikes, “pocket” bikes, kamikaze boards, go-peds, and stand-up scooters.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(103.5)(b)"
+          },
+          {
+            "quote": "It is also unlawful for any person upon roller skates or riding in or by means of any coaster, toy vehicle, or similar device to go upon any roadway except while crossing a highway in a crosswalk, and when so crossing such person shall be granted all of the rights and shall be subject to all of the duties applicable to pedestrians.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6573-0M03-GXF6-81R3-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-109(9)"
+          },
+          {
+            "quote": "“Toy vehicle” does not include electric scooters, off-highway vehicles, or snowmobiles.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(103.5)(c)"
+          }
+        ]
+      },
+      {
+        "state_category": "Electric scooter (C.R.S. 42-1-102(28.8))",
+        "why_it_matters": "Any device under 100 lb with handlebars and an electric motor and a top speed of 20 mph on motor power alone, seated or standing. A light e-moto that meets all four parts lands here rather than in toy vehicle, low-power scooter or motorcycle. Not a low-power scooter (C.R.S. 42-1-102(48.5)(b)), so it isn't Frameline's moped, and toy vehicles exclude it (C.R.S. 42-1-102(103.5)(c)).",
+        "sources": [
+          {
+            "quote": "Weighing less than one hundred pounds;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.8)(a)(I)"
+          },
+          {
+            "quote": "With handlebars and an electric motor;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.8)(a)(II)"
+          },
+          {
+            "quote": "That is powered by an electric motor; and",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.8)(a)(III)"
+          },
+          {
+            "quote": "That has a maximum speed of twenty miles per hour on a paved level surface when powered solely by the electric motor.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.8)(a)(IV)"
+          },
+          {
+            "quote": "“Low-power scooter” does not include a toy vehicle, bicycle, electrical assisted bicycle, electric scooter, wheelchair, or any device designed to assist people with mobility impairments who use pedestrian rights-of-way.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(b)"
+          },
+          {
+            "quote": "“Electric scooter” does not include an electrical assisted bicycle, EPAMD, motorcycle, or low-power scooter.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.8)(b)"
+          }
+        ]
+      }
+    ]
+  },
+  "categories": {
+    "ebike_class_1": {
+      "state_name": {
+        "value": "Class 1 electrical assisted bicycle",
+        "sources": [
+          {
+            "quote": "“Class 1 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance only when the rider is pedaling and that ceases to provide assistance when the bicycle reaches a speed of twenty miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(I)"
+          },
+          {
+            "quote": "“Multiple mode electrical assisted bicycle” means an electrical assisted bicycle equipped with switchable or programmable modes that provide for operation as two or more of a class 1, class 2, or class 3 electrical assisted bicycle in conformance with the definition under this section for each respective class.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(60.2)"
+          },
+          {
+            "quote": "A multiple mode electrical assisted bicycle must meet all the requirements in this article 4 applicable to each respective class of electrical assisted bicycle for which the multiple mode electrical assisted bicycle provides for operation.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-221(10)(d)"
+          }
+        ],
+        "note": "Colorado's umbrella term is “electrical assisted bicycle” (C.R.S. 42-1-102(28.5)(a)). A “multiple mode” e-bike that can switch between classes must meet the rules of every class it can run as (C.R.S. 42-4-221(10)(d))."
+      },
+      "max_motor_watts": {
+        "value": 750,
+        "sources": [
+          {
+            "quote": "“Electrical assisted bicycle” means a vehicle having two or three wheels, fully operable pedals, and an electric motor not exceeding seven hundred fifty watts of power.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)"
+          },
+          {
+            "quote": "A vehicle that is modified so that it no longer meets the requirements for any class of electrical assisted bicycle; or",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(b)(I)"
+          },
+          {
+            "quote": "A vehicle that is designed, manufactured, or intended by the manufacturer or seller to be easily configured so as not to meet the requirements of an electrical assisted bicycle, whether by a mechanical switch or button, by changing a setting in software controlling the drive system, by use of an online application, or through other means intended by the manufacturer or seller.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(b)(II)"
+          }
+        ],
+        "note": "The cap is written as “seven hundred fifty watts of power”; the statute does not say whether that means rated or peak output. A vehicle modified out of every class, or built to be easily switched out of the e-bike limits (switch, button, software setting or app), is not an electrical assisted bicycle at all."
+      },
+      "max_assisted_speed_mph": {
+        "value": 20,
+        "sources": [
+          {
+            "quote": "“Class 1 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance only when the rider is pedaling and that ceases to provide assistance when the bicycle reaches a speed of twenty miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(I)"
+          }
+        ]
+      },
+      "throttle_allowed": {
+        "value": false,
+        "sources": [
+          {
+            "quote": "“Class 1 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance only when the rider is pedaling and that ceases to provide assistance when the bicycle reaches a speed of twenty miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(I)"
+          },
+          {
+            "quote": "Class 1 and class 3 electrical assisted bicycles must be equipped with a mechanism or circuit that cannot be bypassed and that causes the electric motor to disengage or cease to function when the rider stops pedaling.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-221(10)(b)"
+          }
+        ],
+        "note": "The statute doesn't use the word “throttle”. Class 1 assistance works “only when the rider is pedaling”, and the motor must cut out when pedaling stops, so motor-only (throttle) riding is outside class 1."
+      },
+      "min_rider_age": {
+        "value": 0,
+        "sources": [
+          {
+            "quote": "A person under sixteen years of age shall not ride a class 3 electrical assisted bicycle upon any street, highway, or bike or pedestrian path; except that a person under sixteen years of age may ride as a passenger on a class 3 electrical assisted bicycle that is designed to accommodate passengers.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(a)"
+          }
+        ],
+        "note": "No state minimum age for class 1. The only e-bike age limit in the sections read is this under-16 rule, which is written for class 3 only. Local authorities may regulate e-bike operation on their streets (C.R.S. 42-4-111(1)(h)), so a city or county rule could differ."
+      },
+      "registration_required": {
+        "value": false,
+        "sources": [
+          {
+            "quote": "Within sixty days after purchase, every owner of a motor vehicle, trailer, semitrailer, or vehicle that is primarily designed to be operated or drawn upon any highway of this state or any owner of a trailer coach or of special mobile machinery whether or not it is operated on the highways, shall register such vehicle with the department.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(a)"
+          },
+          {
+            "quote": "This subsection (1) does not apply to the following:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(b)"
+          },
+          {
+            "quote": "A bicycle, electrical assisted bicycle, electric scooter, or other human-powered vehicle;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(b)(I)"
+          },
+          {
+            "quote": "Except as otherwise provided in subsection (2) of this section, this article 4 does not prevent local authorities, with respect to streets and highways under their jurisdiction and within the reasonable exercise of the police power, from:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)"
+          },
+          {
+            "quote": "Regulating the operation of bicycles or electrical assisted bicycles and requiring the registration and licensing of same, including the requirement of a registration fee, consistent with the provisions of this article;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)(h)"
+          }
+        ],
+        "note": "No state registration: e-bikes are exempt from the registration requirement. Condition: a local authority may require registration and licensing of e-bikes on streets and highways under its jurisdiction (C.R.S. 42-4-111(1)(h))."
+      },
+      "license_required": {
+        "value": false,
+        "sources": [
+          {
+            "quote": "Except as otherwise provided in part 4 of this article for commercial drivers, no person shall drive any motor vehicle upon a highway in this state unless such person has been issued a currently valid driver’s or minor driver’s license or an instruction permit by the department under this article.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J206-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-101(1)"
+          },
+          {
+            "quote": "Means any self-propelled vehicle that is designed primarily for travel on the public highways and that is generally and commonly used to transport persons and property over the public highways, a low-speed electric vehicle, or an autocycle; except that the term does not include electrical assisted bicycles, electric scooters, low-power scooters except as provided in subsection (58)(b) of this section, wheelchairs, or vehicles moved solely by human power;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(58)(a) (version effective until July 1, 2027)"
+          },
+          {
+            "quote": "Regulating the operation of bicycles or electrical assisted bicycles and requiring the registration and licensing of same, including the requirement of a registration fee, consistent with the provisions of this article;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)(h)"
+          }
+        ],
+        "note": "The driver's license requirement covers “motor vehicle[s]”, and that definition excludes electrical assisted bicycles. Condition: a local authority may require e-bike licensing (C.R.S. 42-4-111(1)(h))."
+      },
+      "helmet_required_for": {
+        "value": "not required",
+        "sources": [
+          {
+            "quote": "A person shall not operate or ride as a passenger on a class 3 electrical assisted bicycle unless:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(b)"
+          },
+          {
+            "quote": "Each person under eighteen years of age is wearing a protective helmet of a type and design manufactured for use by operators of bicycles;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(b)(I)"
+          }
+        ],
+        "note": "No state helmet rule for class 1. The only e-bike helmet rule in the sections read is this one, written for class 3 only."
+      },
+      "where_allowed": {
+        "streets": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "A person riding a bicycle, electrical assisted bicycle, or electric scooter has all of the rights and duties applicable to the driver of any other vehicle under this article 4, except as to special regulations in this article 4, except as provided in section 42-4-1412.5, and except as to those provisions that by their nature can have no application.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(1)"
+            },
+            {
+              "quote": "Bicycle, electrical assisted bicycle, or electric scooter riders shall comply with the rules set forth in this section and section 42-4-221, and, when using streets and highways within incorporated cities and towns, are subject to local ordinances regulating the operation of bicycles, electrical assisted bicycles, and electric scooters as provided in section 42-4-111.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(1)"
+            },
+            {
+              "quote": "The department of transportation may by resolution or order entered in its minutes and local authorities may by ordinance consistent with the provisions of section 43-2-135 (1)(g), C.R.S., with respect to any controlled-access highway under their respective jurisdictions, prohibit the use of any such highway by any class or kind of traffic which is found to be incompatible with the normal and safe movement of traffic.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2G1-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1010(3)"
+            },
+            {
+              "quote": "Where suitable bike paths, horseback trails, or other trails have been established on the right-of-way or parallel to and within one-fourth mile of the right-of-way of heavily traveled streets and highways, the department of transportation may, subject to the provisions of section 43-2-135, by resolution or order entered in its minutes, and local authorities may, where suitable bike paths, horseback trails, or other trails have been established on the right-of-way or parallel to it within four hundred fifty feet of the right-of-way of heavily traveled streets, by ordinance, determine and designate, upon the basis of an engineering and traffic investigation, those heavily traveled streets and highways upon which shall be prohibited any bicycle, electrical assisted bicycle, electric scooter, animal rider, animal-drawn conveyance, or other class or kind of nonmotorized traffic that is found to be incompatible with the normal and safe movement of traffic, and, upon such a determination, the department of transportation or local authority shall erect appropriate official signs giving notice of the prohibition; except that, with respect to controlled access highways, section 42-4-1010 (3) applies.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6573-0M03-GXF6-81R3-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-109(11)"
+            }
+          ],
+          "note": "Riders have the rights and duties of drivers. Conditions: local ordinances can regulate e-bikes on local streets (C.R.S. 42-4-1412(1), 42-4-111(1)(h)). CDOT or a local authority may bar any class of traffic it finds incompatible, which could include e-bikes, from a controlled-access highway, with signs posted (C.R.S. 42-4-1010(3)). They may also bar e-bikes from certain heavily traveled streets where a suitable bike path or trail runs alongside, after an engineering and traffic study and with signs posted (C.R.S. 42-4-109(11))."
+        },
+        "bike_lanes": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "“Bicycle lane” means a portion of the roadway that has been designated by striping, signage, or pavement markings for the exclusive use of bicyclists and other authorized users of bicycle lanes.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+              "section": "C.R.S. 42-1-102(10.3)"
+            },
+            {
+              "quote": "Persons riding bicycles, electrical assisted bicycles, or electric scooters upon a roadway shall not ride more than two abreast except on paths or parts of roadways set aside for the exclusive use of bicycles and electric scooters.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(6)(a)"
+            }
+          ],
+          "note": "Not found. No sentence read says e-bikes may or may not use bicycle lanes. Bike lanes are reserved for “bicyclists and other authorized users of bicycle lanes”, and C.R.S. 42-1-102 does not define “bicyclist”. C.R.S. 42-4-1412(6)(a) refers to e-bike riders on “parts of roadways set aside for the exclusive use of bicycles”, which suggests, but does not state, that they may ride there."
+        },
+        "bike_paths_multi_use_paths": {
+          "value": "allowed_unless_locally_prohibited",
+          "sources": [
+            {
+              "quote": "A person may ride a class 1 or class 2 electrical assisted bicycle on a bike or pedestrian path where bicycles are authorized to travel.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(a)(I)"
+            },
+            {
+              "quote": "A local authority may prohibit the operation of a class 1 or class 2 electrical assisted bicycle on a bike or pedestrian path under its jurisdiction.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(a)(II)"
+            },
+            {
+              "quote": "Authorizing or prohibiting the use of an electrical assisted bicycle or electric scooter on a bike or pedestrian path in accordance with section 42-4-1412;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-111(1)(dd)"
+            },
+            {
+              "quote": "A person shall not ride a bicycle, electrical assisted bicycle, or electric scooter upon and along a sidewalk or pathway or across a roadway upon and along a crosswalk where the use of bicycles, electrical assisted bicycles, or electric scooters is prohibited by official traffic control devices or local ordinances.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(10)(b)"
+            }
+          ],
+          "note": "Class 1 e-bikes may use a bike or pedestrian path where bicycles are allowed; the local authority over the path may ban them. Sidewalks and pathways can also be closed to e-bikes by signs or local ordinance (C.R.S. 42-4-1412(10)(b)). The statute's term is “bike or pedestrian path”; it is not defined."
+        },
+        "trails": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "A person may ride a class 1 or class 2 electrical assisted bicycle on a bike or pedestrian path where bicycles are authorized to travel.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(a)(I)"
+            }
+          ],
+          "note": "Not decided by state law. No statute read sets e-bike access to natural-surface trails. C.R.S. 42-4-1412(14) covers “bike or pedestrian path[s]” but doesn't define the term or mention trails. Trail rules come from whoever manages the land and aren't covered by this entry's sources. Natural-surface trails are not treated as “bike or pedestrian path[s]” here."
+        },
+        "private_land_with_permission": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "The provisions of this article relating to the operation of vehicles and the movement of pedestrians refer exclusively to the use of streets and highways except:",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)"
+            },
+            {
+              "quote": "Where a different place is specifically referred to in a given section;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(a)"
+            },
+            {
+              "quote": "For provisions of sections 42-2-128, 42-4-1301 to 42-4-1303, 42-4-1401, 42-4-1402, and 42-4-1413 and part 16 of this article which shall apply upon streets and highways and elsewhere throughout the state.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(b)"
+            }
+          ],
+          "note": "Article 4's rules on operating vehicles apply only on streets and highways, except where a section names another place and except the listed offenses (impaired driving, reckless and careless driving, eluding police, crash duties), which apply everywhere. Trespass and the owner's permission are outside this entry."
+        }
+      }
+    },
+    "ebike_class_2": {
+      "state_name": {
+        "value": "Class 2 electrical assisted bicycle",
+        "sources": [
+          {
+            "quote": "“Class 2 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance regardless of whether the rider is pedaling but ceases to provide assistance when the bicycle reaches a speed of twenty miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(II)"
+          },
+          {
+            "quote": "“Multiple mode electrical assisted bicycle” means an electrical assisted bicycle equipped with switchable or programmable modes that provide for operation as two or more of a class 1, class 2, or class 3 electrical assisted bicycle in conformance with the definition under this section for each respective class.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(60.2)"
+          },
+          {
+            "quote": "A multiple mode electrical assisted bicycle must meet all the requirements in this article 4 applicable to each respective class of electrical assisted bicycle for which the multiple mode electrical assisted bicycle provides for operation.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-221(10)(d)"
+          }
+        ],
+        "note": "Colorado's umbrella term is “electrical assisted bicycle” (C.R.S. 42-1-102(28.5)(a)). A “multiple mode” e-bike that can switch between classes must meet the rules of every class it can run as (C.R.S. 42-4-221(10)(d))."
+      },
+      "max_motor_watts": {
+        "value": 750,
+        "sources": [
+          {
+            "quote": "“Electrical assisted bicycle” means a vehicle having two or three wheels, fully operable pedals, and an electric motor not exceeding seven hundred fifty watts of power.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)"
+          },
+          {
+            "quote": "A vehicle that is modified so that it no longer meets the requirements for any class of electrical assisted bicycle; or",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(b)(I)"
+          },
+          {
+            "quote": "A vehicle that is designed, manufactured, or intended by the manufacturer or seller to be easily configured so as not to meet the requirements of an electrical assisted bicycle, whether by a mechanical switch or button, by changing a setting in software controlling the drive system, by use of an online application, or through other means intended by the manufacturer or seller.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(b)(II)"
+          }
+        ],
+        "note": "The cap is written as “seven hundred fifty watts of power”; the statute does not say whether that means rated or peak output. A vehicle modified out of every class, or built to be easily switched out of the e-bike limits (switch, button, software setting or app), is not an electrical assisted bicycle at all."
+      },
+      "max_assisted_speed_mph": {
+        "value": 20,
+        "sources": [
+          {
+            "quote": "“Class 2 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance regardless of whether the rider is pedaling but ceases to provide assistance when the bicycle reaches a speed of twenty miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(II)"
+          }
+        ]
+      },
+      "throttle_allowed": {
+        "value": true,
+        "sources": [
+          {
+            "quote": "“Class 2 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance regardless of whether the rider is pedaling but ceases to provide assistance when the bicycle reaches a speed of twenty miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(II)"
+          },
+          {
+            "quote": "A class 2 electrical assisted bicycle must operate in a manner so that the electric motor is disengaged or ceases to function when the brakes are applied.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-221(10)(b)"
+          }
+        ],
+        "note": "The statute doesn't use the word “throttle”. Class 2 assistance works “regardless of whether the rider is pedaling”, which is what a throttle does. The motor must cut out when the brakes are applied."
+      },
+      "min_rider_age": {
+        "value": 0,
+        "sources": [
+          {
+            "quote": "A person under sixteen years of age shall not ride a class 3 electrical assisted bicycle upon any street, highway, or bike or pedestrian path; except that a person under sixteen years of age may ride as a passenger on a class 3 electrical assisted bicycle that is designed to accommodate passengers.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(a)"
+          }
+        ],
+        "note": "No state minimum age for class 2. The only e-bike age limit in the sections read is this under-16 rule, which is written for class 3 only. Local authorities may regulate e-bike operation on their streets (C.R.S. 42-4-111(1)(h)), so a city or county rule could differ."
+      },
+      "registration_required": {
+        "value": false,
+        "sources": [
+          {
+            "quote": "Within sixty days after purchase, every owner of a motor vehicle, trailer, semitrailer, or vehicle that is primarily designed to be operated or drawn upon any highway of this state or any owner of a trailer coach or of special mobile machinery whether or not it is operated on the highways, shall register such vehicle with the department.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(a)"
+          },
+          {
+            "quote": "This subsection (1) does not apply to the following:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(b)"
+          },
+          {
+            "quote": "A bicycle, electrical assisted bicycle, electric scooter, or other human-powered vehicle;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(b)(I)"
+          },
+          {
+            "quote": "Except as otherwise provided in subsection (2) of this section, this article 4 does not prevent local authorities, with respect to streets and highways under their jurisdiction and within the reasonable exercise of the police power, from:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)"
+          },
+          {
+            "quote": "Regulating the operation of bicycles or electrical assisted bicycles and requiring the registration and licensing of same, including the requirement of a registration fee, consistent with the provisions of this article;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)(h)"
+          }
+        ],
+        "note": "No state registration: e-bikes are exempt from the registration requirement. Condition: a local authority may require registration and licensing of e-bikes on streets and highways under its jurisdiction (C.R.S. 42-4-111(1)(h))."
+      },
+      "license_required": {
+        "value": false,
+        "sources": [
+          {
+            "quote": "Except as otherwise provided in part 4 of this article for commercial drivers, no person shall drive any motor vehicle upon a highway in this state unless such person has been issued a currently valid driver’s or minor driver’s license or an instruction permit by the department under this article.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J206-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-101(1)"
+          },
+          {
+            "quote": "Means any self-propelled vehicle that is designed primarily for travel on the public highways and that is generally and commonly used to transport persons and property over the public highways, a low-speed electric vehicle, or an autocycle; except that the term does not include electrical assisted bicycles, electric scooters, low-power scooters except as provided in subsection (58)(b) of this section, wheelchairs, or vehicles moved solely by human power;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(58)(a) (version effective until July 1, 2027)"
+          },
+          {
+            "quote": "Regulating the operation of bicycles or electrical assisted bicycles and requiring the registration and licensing of same, including the requirement of a registration fee, consistent with the provisions of this article;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)(h)"
+          }
+        ],
+        "note": "The driver's license requirement covers “motor vehicle[s]”, and that definition excludes electrical assisted bicycles. Condition: a local authority may require e-bike licensing (C.R.S. 42-4-111(1)(h))."
+      },
+      "helmet_required_for": {
+        "value": "not required",
+        "sources": [
+          {
+            "quote": "A person shall not operate or ride as a passenger on a class 3 electrical assisted bicycle unless:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(b)"
+          },
+          {
+            "quote": "Each person under eighteen years of age is wearing a protective helmet of a type and design manufactured for use by operators of bicycles;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(b)(I)"
+          }
+        ],
+        "note": "No state helmet rule for class 2. The only e-bike helmet rule in the sections read is this one, written for class 3 only."
+      },
+      "where_allowed": {
+        "streets": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "A person riding a bicycle, electrical assisted bicycle, or electric scooter has all of the rights and duties applicable to the driver of any other vehicle under this article 4, except as to special regulations in this article 4, except as provided in section 42-4-1412.5, and except as to those provisions that by their nature can have no application.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(1)"
+            },
+            {
+              "quote": "Bicycle, electrical assisted bicycle, or electric scooter riders shall comply with the rules set forth in this section and section 42-4-221, and, when using streets and highways within incorporated cities and towns, are subject to local ordinances regulating the operation of bicycles, electrical assisted bicycles, and electric scooters as provided in section 42-4-111.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(1)"
+            },
+            {
+              "quote": "The department of transportation may by resolution or order entered in its minutes and local authorities may by ordinance consistent with the provisions of section 43-2-135 (1)(g), C.R.S., with respect to any controlled-access highway under their respective jurisdictions, prohibit the use of any such highway by any class or kind of traffic which is found to be incompatible with the normal and safe movement of traffic.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2G1-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1010(3)"
+            },
+            {
+              "quote": "Where suitable bike paths, horseback trails, or other trails have been established on the right-of-way or parallel to and within one-fourth mile of the right-of-way of heavily traveled streets and highways, the department of transportation may, subject to the provisions of section 43-2-135, by resolution or order entered in its minutes, and local authorities may, where suitable bike paths, horseback trails, or other trails have been established on the right-of-way or parallel to it within four hundred fifty feet of the right-of-way of heavily traveled streets, by ordinance, determine and designate, upon the basis of an engineering and traffic investigation, those heavily traveled streets and highways upon which shall be prohibited any bicycle, electrical assisted bicycle, electric scooter, animal rider, animal-drawn conveyance, or other class or kind of nonmotorized traffic that is found to be incompatible with the normal and safe movement of traffic, and, upon such a determination, the department of transportation or local authority shall erect appropriate official signs giving notice of the prohibition; except that, with respect to controlled access highways, section 42-4-1010 (3) applies.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6573-0M03-GXF6-81R3-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-109(11)"
+            }
+          ],
+          "note": "Riders have the rights and duties of drivers. Conditions: local ordinances can regulate e-bikes on local streets (C.R.S. 42-4-1412(1), 42-4-111(1)(h)). CDOT or a local authority may bar any class of traffic it finds incompatible, which could include e-bikes, from a controlled-access highway, with signs posted (C.R.S. 42-4-1010(3)). They may also bar e-bikes from certain heavily traveled streets where a suitable bike path or trail runs alongside, after an engineering and traffic study and with signs posted (C.R.S. 42-4-109(11))."
+        },
+        "bike_lanes": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "“Bicycle lane” means a portion of the roadway that has been designated by striping, signage, or pavement markings for the exclusive use of bicyclists and other authorized users of bicycle lanes.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+              "section": "C.R.S. 42-1-102(10.3)"
+            },
+            {
+              "quote": "Persons riding bicycles, electrical assisted bicycles, or electric scooters upon a roadway shall not ride more than two abreast except on paths or parts of roadways set aside for the exclusive use of bicycles and electric scooters.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(6)(a)"
+            }
+          ],
+          "note": "Not found. No sentence read says e-bikes may or may not use bicycle lanes. Bike lanes are reserved for “bicyclists and other authorized users of bicycle lanes”, and C.R.S. 42-1-102 does not define “bicyclist”. C.R.S. 42-4-1412(6)(a) refers to e-bike riders on “parts of roadways set aside for the exclusive use of bicycles”, which suggests, but does not state, that they may ride there."
+        },
+        "bike_paths_multi_use_paths": {
+          "value": "allowed_unless_locally_prohibited",
+          "sources": [
+            {
+              "quote": "A person may ride a class 1 or class 2 electrical assisted bicycle on a bike or pedestrian path where bicycles are authorized to travel.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(a)(I)"
+            },
+            {
+              "quote": "A local authority may prohibit the operation of a class 1 or class 2 electrical assisted bicycle on a bike or pedestrian path under its jurisdiction.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(a)(II)"
+            },
+            {
+              "quote": "Authorizing or prohibiting the use of an electrical assisted bicycle or electric scooter on a bike or pedestrian path in accordance with section 42-4-1412;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-111(1)(dd)"
+            },
+            {
+              "quote": "A person shall not ride a bicycle, electrical assisted bicycle, or electric scooter upon and along a sidewalk or pathway or across a roadway upon and along a crosswalk where the use of bicycles, electrical assisted bicycles, or electric scooters is prohibited by official traffic control devices or local ordinances.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(10)(b)"
+            }
+          ],
+          "note": "Class 2 e-bikes may use a bike or pedestrian path where bicycles are allowed; the local authority over the path may ban them. Sidewalks and pathways can also be closed to e-bikes by signs or local ordinance (C.R.S. 42-4-1412(10)(b)). The statute's term is “bike or pedestrian path”; it is not defined."
+        },
+        "trails": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "A person may ride a class 1 or class 2 electrical assisted bicycle on a bike or pedestrian path where bicycles are authorized to travel.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(a)(I)"
+            }
+          ],
+          "note": "Not decided by state law. No statute read sets e-bike access to natural-surface trails. C.R.S. 42-4-1412(14) covers “bike or pedestrian path[s]” but doesn't define the term or mention trails. Trail rules come from whoever manages the land and aren't covered by this entry's sources. Natural-surface trails are not treated as “bike or pedestrian path[s]” here."
+        },
+        "private_land_with_permission": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "The provisions of this article relating to the operation of vehicles and the movement of pedestrians refer exclusively to the use of streets and highways except:",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)"
+            },
+            {
+              "quote": "Where a different place is specifically referred to in a given section;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(a)"
+            },
+            {
+              "quote": "For provisions of sections 42-2-128, 42-4-1301 to 42-4-1303, 42-4-1401, 42-4-1402, and 42-4-1413 and part 16 of this article which shall apply upon streets and highways and elsewhere throughout the state.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(b)"
+            }
+          ],
+          "note": "Article 4's rules on operating vehicles apply only on streets and highways, except where a section names another place and except the listed offenses (impaired driving, reckless and careless driving, eluding police, crash duties), which apply everywhere. Trespass and the owner's permission are outside this entry."
+        }
+      }
+    },
+    "ebike_class_3": {
+      "state_name": {
+        "value": "Class 3 electrical assisted bicycle",
+        "sources": [
+          {
+            "quote": "“Class 3 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance only when the rider is pedaling and that ceases to provide assistance when the bicycle reaches a speed of twenty-eight miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(III)"
+          },
+          {
+            "quote": "“Multiple mode electrical assisted bicycle” means an electrical assisted bicycle equipped with switchable or programmable modes that provide for operation as two or more of a class 1, class 2, or class 3 electrical assisted bicycle in conformance with the definition under this section for each respective class.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(60.2)"
+          },
+          {
+            "quote": "A multiple mode electrical assisted bicycle must meet all the requirements in this article 4 applicable to each respective class of electrical assisted bicycle for which the multiple mode electrical assisted bicycle provides for operation.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-221(10)(d)"
+          }
+        ],
+        "note": "Colorado's umbrella term is “electrical assisted bicycle” (C.R.S. 42-1-102(28.5)(a)). A “multiple mode” e-bike that can switch between classes must meet the rules of every class it can run as (C.R.S. 42-4-221(10)(d))."
+      },
+      "max_motor_watts": {
+        "value": 750,
+        "sources": [
+          {
+            "quote": "“Electrical assisted bicycle” means a vehicle having two or three wheels, fully operable pedals, and an electric motor not exceeding seven hundred fifty watts of power.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)"
+          },
+          {
+            "quote": "A vehicle that is modified so that it no longer meets the requirements for any class of electrical assisted bicycle; or",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(b)(I)"
+          },
+          {
+            "quote": "A vehicle that is designed, manufactured, or intended by the manufacturer or seller to be easily configured so as not to meet the requirements of an electrical assisted bicycle, whether by a mechanical switch or button, by changing a setting in software controlling the drive system, by use of an online application, or through other means intended by the manufacturer or seller.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(b)(II)"
+          }
+        ],
+        "note": "The cap is written as “seven hundred fifty watts of power”; the statute does not say whether that means rated or peak output. A vehicle modified out of every class, or built to be easily switched out of the e-bike limits (switch, button, software setting or app), is not an electrical assisted bicycle at all."
+      },
+      "max_assisted_speed_mph": {
+        "value": 28,
+        "sources": [
+          {
+            "quote": "“Class 3 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance only when the rider is pedaling and that ceases to provide assistance when the bicycle reaches a speed of twenty-eight miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(III)"
+          }
+        ]
+      },
+      "throttle_allowed": {
+        "value": false,
+        "sources": [
+          {
+            "quote": "“Class 3 electrical assisted bicycle” means an electrical assisted bicycle equipped with a motor that provides assistance only when the rider is pedaling and that ceases to provide assistance when the bicycle reaches a speed of twenty-eight miles per hour.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(28.5)(a)(III)"
+          },
+          {
+            "quote": "Class 1 and class 3 electrical assisted bicycles must be equipped with a mechanism or circuit that cannot be bypassed and that causes the electric motor to disengage or cease to function when the rider stops pedaling.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-221(10)(b)"
+          }
+        ],
+        "note": "The statute doesn't use the word “throttle”. Class 3 assistance works “only when the rider is pedaling”, and the motor must cut out when pedaling stops, so motor-only (throttle) riding is outside class 3."
+      },
+      "min_rider_age": {
+        "value": 16,
+        "sources": [
+          {
+            "quote": "A person under sixteen years of age shall not ride a class 3 electrical assisted bicycle upon any street, highway, or bike or pedestrian path; except that a person under sixteen years of age may ride as a passenger on a class 3 electrical assisted bicycle that is designed to accommodate passengers.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(a)"
+          },
+          {
+            "quote": "For a class 3 electrical assisted bicycle or multiple mode electrical assisted bicycle that is capable of operating as a class 3 electrical assisted bicycle, a statement that it is unlawful for an individual who is under sixteen years of age to operate a class 3 electrical assisted bicycle in Colorado.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-221(13)(d)"
+          }
+        ],
+        "note": "Applies on any street, highway, or bike or pedestrian path. Under-16s may ride only as a passenger on a class 3 e-bike designed for passengers. Sellers must tell buyers about this rule (C.R.S. 42-4-221(13)(d))."
+      },
+      "registration_required": {
+        "value": false,
+        "sources": [
+          {
+            "quote": "Within sixty days after purchase, every owner of a motor vehicle, trailer, semitrailer, or vehicle that is primarily designed to be operated or drawn upon any highway of this state or any owner of a trailer coach or of special mobile machinery whether or not it is operated on the highways, shall register such vehicle with the department.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(a)"
+          },
+          {
+            "quote": "This subsection (1) does not apply to the following:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(b)"
+          },
+          {
+            "quote": "A bicycle, electrical assisted bicycle, electric scooter, or other human-powered vehicle;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(b)(I)"
+          },
+          {
+            "quote": "Except as otherwise provided in subsection (2) of this section, this article 4 does not prevent local authorities, with respect to streets and highways under their jurisdiction and within the reasonable exercise of the police power, from:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)"
+          },
+          {
+            "quote": "Regulating the operation of bicycles or electrical assisted bicycles and requiring the registration and licensing of same, including the requirement of a registration fee, consistent with the provisions of this article;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)(h)"
+          }
+        ],
+        "note": "No state registration: e-bikes are exempt from the registration requirement. Condition: a local authority may require registration and licensing of e-bikes on streets and highways under its jurisdiction (C.R.S. 42-4-111(1)(h))."
+      },
+      "license_required": {
+        "value": false,
+        "sources": [
+          {
+            "quote": "Except as otherwise provided in part 4 of this article for commercial drivers, no person shall drive any motor vehicle upon a highway in this state unless such person has been issued a currently valid driver’s or minor driver’s license or an instruction permit by the department under this article.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J206-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-101(1)"
+          },
+          {
+            "quote": "Means any self-propelled vehicle that is designed primarily for travel on the public highways and that is generally and commonly used to transport persons and property over the public highways, a low-speed electric vehicle, or an autocycle; except that the term does not include electrical assisted bicycles, electric scooters, low-power scooters except as provided in subsection (58)(b) of this section, wheelchairs, or vehicles moved solely by human power;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(58)(a) (version effective until July 1, 2027)"
+          },
+          {
+            "quote": "Regulating the operation of bicycles or electrical assisted bicycles and requiring the registration and licensing of same, including the requirement of a registration fee, consistent with the provisions of this article;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)(h)"
+          }
+        ],
+        "note": "The driver's license requirement covers “motor vehicle[s]”, and that definition excludes electrical assisted bicycles. Condition: a local authority may require e-bike licensing (C.R.S. 42-4-111(1)(h))."
+      },
+      "helmet_required_for": {
+        "value": "under 18",
+        "sources": [
+          {
+            "quote": "A person shall not operate or ride as a passenger on a class 3 electrical assisted bicycle unless:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(b)"
+          },
+          {
+            "quote": "Each person under eighteen years of age is wearing a protective helmet of a type and design manufactured for use by operators of bicycles;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1412(15)(b)(I)"
+          }
+        ],
+        "note": "Covers riders and passengers under 18. The helmet must be a bicycle helmet meeting CPSC or ASTM specifications, secured with a chin strap while moving (C.R.S. 42-4-1412(15)(b)(II)-(III))."
+      },
+      "where_allowed": {
+        "streets": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "A person riding a bicycle, electrical assisted bicycle, or electric scooter has all of the rights and duties applicable to the driver of any other vehicle under this article 4, except as to special regulations in this article 4, except as provided in section 42-4-1412.5, and except as to those provisions that by their nature can have no application.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(1)"
+            },
+            {
+              "quote": "Bicycle, electrical assisted bicycle, or electric scooter riders shall comply with the rules set forth in this section and section 42-4-221, and, when using streets and highways within incorporated cities and towns, are subject to local ordinances regulating the operation of bicycles, electrical assisted bicycles, and electric scooters as provided in section 42-4-111.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(1)"
+            },
+            {
+              "quote": "The department of transportation may by resolution or order entered in its minutes and local authorities may by ordinance consistent with the provisions of section 43-2-135 (1)(g), C.R.S., with respect to any controlled-access highway under their respective jurisdictions, prohibit the use of any such highway by any class or kind of traffic which is found to be incompatible with the normal and safe movement of traffic.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2G1-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1010(3)"
+            },
+            {
+              "quote": "Where suitable bike paths, horseback trails, or other trails have been established on the right-of-way or parallel to and within one-fourth mile of the right-of-way of heavily traveled streets and highways, the department of transportation may, subject to the provisions of section 43-2-135, by resolution or order entered in its minutes, and local authorities may, where suitable bike paths, horseback trails, or other trails have been established on the right-of-way or parallel to it within four hundred fifty feet of the right-of-way of heavily traveled streets, by ordinance, determine and designate, upon the basis of an engineering and traffic investigation, those heavily traveled streets and highways upon which shall be prohibited any bicycle, electrical assisted bicycle, electric scooter, animal rider, animal-drawn conveyance, or other class or kind of nonmotorized traffic that is found to be incompatible with the normal and safe movement of traffic, and, upon such a determination, the department of transportation or local authority shall erect appropriate official signs giving notice of the prohibition; except that, with respect to controlled access highways, section 42-4-1010 (3) applies.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6573-0M03-GXF6-81R3-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-109(11)"
+            }
+          ],
+          "note": "Riders have the rights and duties of drivers. Conditions: local ordinances can regulate e-bikes on local streets (C.R.S. 42-4-1412(1), 42-4-111(1)(h)). CDOT or a local authority may bar any class of traffic it finds incompatible, which could include e-bikes, from a controlled-access highway, with signs posted (C.R.S. 42-4-1010(3)). They may also bar e-bikes from certain heavily traveled streets where a suitable bike path or trail runs alongside, after an engineering and traffic study and with signs posted (C.R.S. 42-4-109(11)). Riders must be 16 or older (see min_rider_age)."
+        },
+        "bike_lanes": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "“Bicycle lane” means a portion of the roadway that has been designated by striping, signage, or pavement markings for the exclusive use of bicyclists and other authorized users of bicycle lanes.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+              "section": "C.R.S. 42-1-102(10.3)"
+            },
+            {
+              "quote": "Persons riding bicycles, electrical assisted bicycles, or electric scooters upon a roadway shall not ride more than two abreast except on paths or parts of roadways set aside for the exclusive use of bicycles and electric scooters.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(6)(a)"
+            }
+          ],
+          "note": "Not found. No sentence read says e-bikes may or may not use bicycle lanes. Bike lanes are reserved for “bicyclists and other authorized users of bicycle lanes”, and C.R.S. 42-1-102 does not define “bicyclist”. C.R.S. 42-4-1412(6)(a) refers to e-bike riders on “parts of roadways set aside for the exclusive use of bicycles”, which suggests, but does not state, that they may ride there."
+        },
+        "bike_paths_multi_use_paths": {
+          "value": "prohibited_unless_locally_permitted",
+          "sources": [
+            {
+              "quote": "A person shall not ride a class 3 electrical assisted bicycle on a bike or pedestrian path unless:",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(b)"
+            },
+            {
+              "quote": "The path is within a street or highway; or",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(b)(I)"
+            },
+            {
+              "quote": "The local authority permits the operation of a class 3 electrical assisted bicycle on a path under its jurisdiction.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(b)(II)"
+            },
+            {
+              "quote": "Authorizing or prohibiting the use of an electrical assisted bicycle or electric scooter on a bike or pedestrian path in accordance with section 42-4-1412;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-111(1)(dd)"
+            }
+          ],
+          "note": "Class 3 e-bikes may not use a bike or pedestrian path unless the path is within a street or highway, or the local authority over the path allows class 3 there. The statute's term is “bike or pedestrian path”; it is not defined."
+        },
+        "trails": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "A person shall not ride a class 3 electrical assisted bicycle on a bike or pedestrian path unless:",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6576-8FT3-CGX8-01T0-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1412(14)(b)"
+            }
+          ],
+          "note": "Not decided by state law. No statute read sets e-bike access to natural-surface trails. C.R.S. 42-4-1412(14) covers “bike or pedestrian path[s]” but doesn't define the term or mention trails. Trail rules come from whoever manages the land and aren't covered by this entry's sources. Natural-surface trails are not treated as “bike or pedestrian path[s]” here."
+        },
+        "private_land_with_permission": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "The provisions of this article relating to the operation of vehicles and the movement of pedestrians refer exclusively to the use of streets and highways except:",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)"
+            },
+            {
+              "quote": "Where a different place is specifically referred to in a given section;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(a)"
+            },
+            {
+              "quote": "For provisions of sections 42-2-128, 42-4-1301 to 42-4-1303, 42-4-1401, 42-4-1402, and 42-4-1413 and part 16 of this article which shall apply upon streets and highways and elsewhere throughout the state.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(b)"
+            }
+          ],
+          "note": "Article 4's rules on operating vehicles apply only on streets and highways, except where a section names another place and except the listed offenses (impaired driving, reckless and careless driving, eluding police, crash duties), which apply everywhere. Neither class 3 rule reaches private land: the age rule names only streets, highways and bike or pedestrian paths, and the helmet rule names no place, so C.R.S. 42-4-103(2) limits it to streets and highways. Trespass and the owner's permission are outside this entry. The seller disclosure in C.R.S. 42-4-221(13)(d) says under-16 operation of a class 3 is unlawful “in Colorado”; the operating rule in C.R.S. 42-4-1412(15)(a) controls, and it names only streets, highways and bike or pedestrian paths."
+        }
+      }
+    },
+    "moped": {
+      "state_name": {
+        "value": "Low-power scooter",
+        "sources": [
+          {
+            "quote": "“Low-power scooter” means a self-propelled vehicle designed primarily for use on the roadways with not more than three wheels in contact with the ground, no manual clutch, and either of the following:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(a)"
+          },
+          {
+            "quote": "A cylinder capacity not exceeding fifty cubic centimeters if powered by internal combustion; or",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(a)(I)"
+          },
+          {
+            "quote": "A wattage not exceeding four thousand four hundred seventy-six if powered by electricity.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(a)(II)"
+          },
+          {
+            "quote": "“Low-power scooter” does not include a toy vehicle, bicycle, electrical assisted bicycle, electric scooter, wheelchair, or any device designed to assist people with mobility impairments who use pedestrian rights-of-way.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(b)"
+          },
+          {
+            "quote": "“Motorcycle” does not include a farm tractor, low-speed electric vehicle, or low-power scooter.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(55)(b)"
+          }
+        ],
+        "note": "Colorado's in-between category. It must be designed primarily for roadways, have no manual clutch and no more than three wheels. It is not a “motorcycle” (C.R.S. 42-1-102(55)(b)) and is excluded from “motor vehicle” except for listed sections (C.R.S. 42-1-102(58))."
+      },
+      "top_speed_cap_mph": {
+        "value": "none",
+        "sources": [
+          {
+            "quote": "“Low-power scooter” means a self-propelled vehicle designed primarily for use on the roadways with not more than three wheels in contact with the ground, no manual clutch, and either of the following:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(a)"
+          },
+          {
+            "quote": "A cylinder capacity not exceeding fifty cubic centimeters if powered by internal combustion; or",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(a)(I)"
+          },
+          {
+            "quote": "A wattage not exceeding four thousand four hundred seventy-six if powered by electricity.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(a)(II)"
+          }
+        ],
+        "note": "The definition caps engine size or motor wattage only; it sets no top speed."
+      },
+      "power_cap": {
+        "value": "50 cc (combustion) or 4,476 watts (electric)",
+        "sources": [
+          {
+            "quote": "A cylinder capacity not exceeding fifty cubic centimeters if powered by internal combustion; or",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(a)(I)"
+          },
+          {
+            "quote": "A wattage not exceeding four thousand four hundred seventy-six if powered by electricity.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(48.5)(a)(II)"
+          }
+        ],
+        "note": "Written as “fifty cubic centimeters” and “four thousand four hundred seventy-six” watts."
+      },
+      "registration_required": {
+        "value": true,
+        "sources": [
+          {
+            "quote": "A low-power scooter shall be registered with the department, which registration shall be evidenced by a number decal that is securely affixed to the low-power scooter frame in a conspicuous place.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J27N-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-311(1)"
+          },
+          {
+            "quote": "Regulating the operation of low-power scooters, consistent with the provisions of this article; except that local authorities shall be prohibited from establishing any requirements for the registration and licensing of low-power scooters;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-111(1)(z)"
+          }
+        ],
+        "note": "Registered with the state and shown by a frame decal. Local authorities may not add registration or licensing requirements for low-power scooters (C.R.S. 42-4-111(1)(z))."
+      },
+      "license_required": {
+        "value": "driver's license or minor driver's license",
+        "sources": [
+          {
+            "quote": "An operator of a low-power scooter shall possess a valid driver’s license or minor driver’s license.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-103(2)(a)"
+          },
+          {
+            "quote": "Except as provided in paragraph (e) of this subsection (1), a person shall not drive a two-wheel motorcycle on a roadway without a general motorcycle endorsement, but a person who possesses a general motorcycle endorsement may drive any motorcycle on the roadway.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-103(1)(c)"
+          },
+          {
+            "quote": "“Motorcycle” does not include a farm tractor, low-speed electric vehicle, or low-power scooter.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(55)(b)"
+          }
+        ],
+        "note": "No motorcycle endorsement: the endorsement rule covers motorcycles, and low-power scooters are excluded from “motorcycle”. An instruction permit is not among the credentials listed in C.R.S. 42-2-103(2)(a)."
+      },
+      "insurance_required": {
+        "value": true,
+        "sources": [
+          {
+            "quote": "No person shall operate a motor vehicle or low-power scooter on the public highways of this state without a complying policy or certificate of self-insurance in full force and effect as required by law.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2HT-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1409(2)"
+          }
+        ],
+        "note": "Required to operate on public highways."
+      },
+      "min_rider_age": {
+        "value": 16,
+        "sources": [
+          {
+            "quote": "An operator of a low-power scooter shall possess a valid driver’s license or minor driver’s license.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-103(2)(a)"
+          },
+          {
+            "quote": "In no event shall the department issue a minor driver’s license to anyone under sixteen years of age.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/631J-2WF3-GXJ9-343V-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-104(4)(b)"
+          }
+        ],
+        "note": "Follows from the license requirement: a minor driver's license can't be issued to anyone under 16. No separate age rule for low-power scooters was found. The C.R.S. 42-2-104 page shows the version that applies from January 1, 2027; the under-16 bar in (4)(b) is taken as unchanged today."
+      },
+      "helmet_required_for": {
+        "value": "under 18",
+        "sources": [
+          {
+            "quote": "A person under the age of eighteen years may not operate or carry a passenger who is under eighteen years of age on a low-power scooter unless the person and the passenger are wearing protective helmets in accordance with the provisions of section 42-4-1502 (4.5).",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6573-0M03-GXF6-81R3-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-109(6.5)"
+          },
+          {
+            "quote": "Except as provided in subsection (4.5)(c) of this section, a person shall not drive or ride as a passenger on a motorcycle, autocycle, or low-power scooter on a roadway unless:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2J7-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1502(4.5)(a)"
+          },
+          {
+            "quote": "Each person under eighteen years of age is wearing a protective helmet of a type and design manufactured for use by operators of motorcycles;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2J7-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1502(4.5)(a)(I)"
+          },
+          {
+            "quote": "The parent of any child or guardian of any ward shall not authorize or knowingly permit any child or ward to violate any provision of this section.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6573-0M03-GXF6-81R3-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-109(12)"
+          }
+        ],
+        "note": "Covers riders and passengers under 18, on a roadway. It must be a motorcycle-type helmet (C.R.S. 42-4-1502(4.5)). A parent may not authorize or knowingly permit a child to break the rules in C.R.S. 42-4-109, including this one."
+      },
+      "where_allowed": {
+        "streets": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "A person riding a low-power scooter upon a roadway where low-power scooter travel is permitted shall be granted all of the rights and shall be subject to all of the duties and penalties applicable to the driver of a vehicle as set forth in this article except those provisions of this article that, by their very nature, can have no application.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6573-0M03-GXF6-81R3-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-109(1)"
+            },
+            {
+              "quote": "No low-power scooter shall be operated on any interstate system as described in section 43-2-101 (2), C.R.S., except where a bicycle may be operated on such interstate system, on any limited-access road of the state highway system as described in section 43-2-101 (1), C.R.S., or on any sidewalk, unless such operation is specifically designated.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+              "section": "C.R.S. 42-2-103(2)(b)"
+            },
+            {
+              "quote": "Low-power scooters may be operated upon roadways, except as provided in this section, and in bicycle lanes included within such roadways.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+              "section": "C.R.S. 42-2-103(2)(b)"
+            },
+            {
+              "quote": "Regulating the operation of low-power scooters, consistent with the provisions of this article; except that local authorities shall be prohibited from establishing any requirements for the registration and licensing of low-power scooters;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J28C-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-111(1)(z)"
+            }
+          ],
+          "note": "Allowed on roadways. Not allowed on interstates (except where bicycles may use them), limited-access state highways or sidewalks, unless specifically designated. Local authorities may regulate low-power scooter operation (C.R.S. 42-4-111(1)(z))."
+        },
+        "bike_lanes": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "Low-power scooters may be operated upon roadways, except as provided in this section, and in bicycle lanes included within such roadways.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+              "section": "C.R.S. 42-2-103(2)(b)"
+            }
+          ],
+          "note": "Bike lanes within roadways."
+        },
+        "bike_paths_multi_use_paths": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "Low-power scooters may be operated upon roadways, except as provided in this section, and in bicycle lanes included within such roadways.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+              "section": "C.R.S. 42-2-103(2)(b)"
+            },
+            {
+              "quote": "“Roadway” means that portion of a highway improved, designed, or ordinarily used for vehicular travel, exclusive of the sidewalk, berm, or shoulder even though such sidewalk, berm, or shoulder is used by persons riding bicycles or other human-powered vehicles and exclusive of that portion of a highway designated for exclusive use as a bicycle path or reserved for the exclusive use of bicycles, human-powered vehicles, or pedestrians.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+              "section": "C.R.S. 42-1-102(85)"
+            }
+          ],
+          "note": "Not found. C.R.S. 42-2-103(2)(b) allows roadways and bike lanes within them, and “roadway” excludes a part of a highway set aside as a bicycle path. No sentence read expressly allows or bans low-power scooters on separate bike or multi-use paths."
+        },
+        "trails": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "“Low-power scooter” means a self-propelled vehicle designed primarily for use on the roadways with not more than three wheels in contact with the ground, no manual clutch, and either of the following:",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+              "section": "C.R.S. 42-1-102(48.5)(a)"
+            },
+            {
+              "quote": "Except as otherwise provided in paragraph (d) of this subsection (3), it is unlawful for a person to operate a motor vehicle on any federal public land, trail, or road unless the federal public land, trail, or road is signed or otherwise authorized for such use.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/62RW-JM73-GXJ9-350F-00008-00?context=1000516",
+              "section": "C.R.S. 33-14.5-108(3)(a)"
+            }
+          ],
+          "note": "Not decided by state law. No statute read addresses low-power scooters on trails; the category is defined as designed primarily for roadways. On federal land, C.R.S. 33-14.5-108(3)(a) bars a “motor vehicle” from any land, trail or road not signed or otherwise authorized for that use; Article 14.5 does not define “motor vehicle”, so whether it reaches low-power scooters is unsettled. Treat federal trails as closed unless signed open."
+        },
+        "private_land_with_permission": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "The provisions of this article relating to the operation of vehicles and the movement of pedestrians refer exclusively to the use of streets and highways except:",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)"
+            },
+            {
+              "quote": "Where a different place is specifically referred to in a given section;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(a)"
+            },
+            {
+              "quote": "For provisions of sections 42-2-128, 42-4-1301 to 42-4-1303, 42-4-1401, 42-4-1402, and 42-4-1413 and part 16 of this article which shall apply upon streets and highways and elsewhere throughout the state.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(b)"
+            },
+            {
+              "quote": "A low-power scooter shall be registered with the department, which registration shall be evidenced by a number decal that is securely affixed to the low-power scooter frame in a conspicuous place.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J27N-00008-00?context=1000516",
+              "section": "C.R.S. 42-3-311(1)"
+            }
+          ],
+          "note": "Article 4's operating rules, including the helmet rule (which applies “on a roadway”), don't apply off streets and highways, apart from the listed offenses. The registration sentence in C.R.S. 42-3-311(1) is not worded as limited to public roads. Trespass and the owner's permission are outside this entry. The license sentence in C.R.S. 42-2-103(2)(a) is also not worded as limited to public roads. Ruled “allowed” on 2026-11-27 despite that (see rulings)."
+        }
+      }
+    },
+    "motorcycle": {
+      "state_name": {
+        "value": "Motorcycle",
+        "sources": [
+          {
+            "quote": "“Motorcycle” means a motor vehicle that:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(55)(a)"
+          },
+          {
+            "quote": "Uses handlebars connected to the front wheel or wheels to steer;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(55)(a)(I)"
+          },
+          {
+            "quote": "Has a seat the rider sits astride; and",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(55)(a)(II)"
+          },
+          {
+            "quote": "Is designed to travel on not more than three wheels in contact with the ground.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(55)(a)(III)"
+          },
+          {
+            "quote": "“Motorcycle” does not include a farm tractor, low-speed electric vehicle, or low-power scooter.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(55)(b)"
+          },
+          {
+            "quote": "Means any self-propelled vehicle that is designed primarily for travel on the public highways and that is generally and commonly used to transport persons and property over the public highways, a low-speed electric vehicle, or an autocycle; except that the term does not include electrical assisted bicycles, electric scooters, low-power scooters except as provided in subsection (58)(b) of this section, wheelchairs, or vehicles moved solely by human power;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+            "section": "C.R.S. 42-1-102(58)(a) (version effective until July 1, 2027)"
+          }
+        ],
+        "note": "A motorcycle must be a “motor vehicle”, i.e. designed primarily for travel on public highways. A dirt bike designed primarily for off-highway recreation fits “off-highway vehicle” instead (see emoto_classification_notes)."
+      },
+      "registration_required": {
+        "value": true,
+        "sources": [
+          {
+            "quote": "Within sixty days after purchase, every owner of a motor vehicle, trailer, semitrailer, or vehicle that is primarily designed to be operated or drawn upon any highway of this state or any owner of a trailer coach or of special mobile machinery whether or not it is operated on the highways, shall register such vehicle with the department.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J249-00008-00?context=1000516",
+            "section": "C.R.S. 42-3-103(1)(a)"
+          }
+        ],
+        "note": "Within sixty days after purchase."
+      },
+      "license_required": {
+        "value": "driver's license or minor driver's license with a motorcycle endorsement",
+        "sources": [
+          {
+            "quote": "Except as otherwise provided in part 4 of this article for commercial drivers, no person shall drive any motor vehicle upon a highway in this state unless such person has been issued a currently valid driver’s or minor driver’s license or an instruction permit by the department under this article.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J206-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-101(1)"
+          },
+          {
+            "quote": "Except as provided in paragraph (e) of this subsection (1), a person shall not drive a two-wheel motorcycle on a roadway without a general motorcycle endorsement, but a person who possesses a general motorcycle endorsement may drive any motorcycle on the roadway.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-103(1)(c)"
+          }
+        ],
+        "note": "Learners ride on a motorcycle instruction permit (see min_age_learner_permit)."
+      },
+      "insurance_required": {
+        "value": true,
+        "sources": [
+          {
+            "quote": "No person shall operate a motor vehicle or low-power scooter on the public highways of this state without a complying policy or certificate of self-insurance in full force and effect as required by law.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2HT-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1409(2)"
+          }
+        ],
+        "note": "Required to operate on public highways."
+      },
+      "min_age_license": {
+        "value": 16,
+        "sources": [
+          {
+            "quote": "In no event shall the department issue a minor driver’s license to anyone under sixteen years of age.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/631J-2WF3-GXJ9-343V-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-104(4)(b)"
+          },
+          {
+            "quote": "Any person sixteen years of age or older who has not reached his or her twenty-first birthday, as a minor driver.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/631J-2WF3-GXJ9-343V-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-104(1)(c)"
+          },
+          {
+            "quote": "The department shall establish a motorcycle endorsement program for driver’s licenses, minor driver’s licenses, and instruction permits issued pursuant to this article.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-103(1)(a)"
+          },
+          {
+            "quote": "Except as provided in paragraph (e) of this subsection (1), a person shall not drive a two-wheel motorcycle on a roadway without a general motorcycle endorsement, but a person who possesses a general motorcycle endorsement may drive any motorcycle on the roadway.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J208-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-103(1)(c)"
+          }
+        ],
+        "note": "The endorsement goes on a driver's license or minor driver's license, and a minor driver's license can't be issued under 16. DMV's motorcycle page (https://dmv.colorado.gov/drivers/im-motorcycle-driver) also says minors under 18 must hold a motorcycle instruction permit for 12 months before the endorsement is added (paraphrased, not quoted). The C.R.S. 42-2-104 page shows the version that applies from January 1, 2027; the under-16 bar in (4)(b) is taken as unchanged today."
+      },
+      "min_age_learner_permit": {
+        "value": 15,
+        "sources": [
+          {
+            "quote": "You must be at least 15 years old to get a Colorado learner’s permit",
+            "url": "https://dmv.colorado.gov/permits-first-time-driver-license",
+            "section": "DMV page “Get Your Colorado Permit and Driver License (Under 21)”, section “Get Your Colorado Permit”"
+          },
+          {
+            "quote": "Minors under 16 must successfully complete a motorcycle safety training program",
+            "url": "https://dmv.colorado.gov/drivers/im-motorcycle-driver",
+            "section": "DMV page “I'm a Motorcycle Driver”, section “Minors”",
+            "quote_is_excerpt": true
+          },
+          {
+            "quote": "Notwithstanding subsection (1)(a) of this section, the department shall not issue an instruction permit to a minor who is under eighteen years old to drive a motorcycle unless the minor has written permission of the minor’s parent or legal guardian to drive a motorcycle.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-106(1)(f)"
+          },
+          {
+            "quote": "Section 4(2) of chapter 149 (HB 26-1079), Session Laws of Colorado 2026, provides that the act changing this section applies to applications for instruction permits submitted on or after August 12, 2026.",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+            "section": "C.R.S. 42-2-106, Editor’s note (5)"
+          },
+          {
+            "quote": "The act requires a minor who is under 18 years old to have written permission of the minor's parent or legal guardian to obtain an instruction permit to drive a motorcycle.",
+            "url": "https://leg.colorado.gov/bills/hb26-1079",
+            "section": "HB26-1079 bill summary (as enacted); codified as C.R.S. 42-2-106(1)(f)"
+          }
+        ],
+        "note": "Today: 15. DMV's general permit page sets 15 as the minimum age for a learner's permit, and its motorcycle page says under-16s must finish a motorcycle safety course approved by the Colorado State Patrol before getting a permit, so a 15-year-old can get one after the course (the quoted excerpt is the start of that sentence). Under-18s need a parent's or guardian's written permission (C.R.S. 42-2-106(1)(f), for applications on or after August 12, 2026). For applications on or after January 1, 2027 the minimum stays 15 but more conditions apply (see pending_changes). The 15 comes from the DMV's general learner's-permit sentence plus its motorcycle page; the statute page shows only the version that applies from January 1, 2027, which also sets 15. Either way the floor is 15; only the conditions change."
+      },
+      "helmet_required_for": {
+        "value": "under 18",
+        "sources": [
+          {
+            "quote": "Except as provided in subsection (4.5)(c) of this section, a person shall not drive or ride as a passenger on a motorcycle, autocycle, or low-power scooter on a roadway unless:",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2J7-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1502(4.5)(a)"
+          },
+          {
+            "quote": "Each person under eighteen years of age is wearing a protective helmet of a type and design manufactured for use by operators of motorcycles;",
+            "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2J7-00008-00?context=1000516",
+            "section": "C.R.S. 42-4-1502(4.5)(a)(I)"
+          }
+        ],
+        "note": "Covers riders and passengers under 18, on a roadway."
+      },
+      "where_allowed": {
+        "streets": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "Every person operating a motorcycle or autocycle shall be granted all of the rights and is subject to all of the duties applicable to the driver of any other vehicle under this article 4, except as to special regulations in this article 4 and except as to those provisions of this article 4 that by their nature are not applicable.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J2J6-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-1501(1)"
+            }
+          ],
+          "note": "Rider needs the endorsement or a permit; the bike must be registered and insured."
+        },
+        "bike_lanes": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "“Bicycle lane” means a portion of the roadway that has been designated by striping, signage, or pavement markings for the exclusive use of bicyclists and other authorized users of bicycle lanes.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+              "section": "C.R.S. 42-1-102(10.3)"
+            }
+          ],
+          "note": "Not found. Bike lanes are for “bicyclists and other authorized users of bicycle lanes”; no sentence read authorizes or bans motorcycles there."
+        },
+        "bike_paths_multi_use_paths": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "“Roadway” means that portion of a highway improved, designed, or ordinarily used for vehicular travel, exclusive of the sidewalk, berm, or shoulder even though such sidewalk, berm, or shoulder is used by persons riding bicycles or other human-powered vehicles and exclusive of that portion of a highway designated for exclusive use as a bicycle path or reserved for the exclusive use of bicycles, human-powered vehicles, or pedestrians.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+              "section": "C.R.S. 42-1-102(85)"
+            }
+          ],
+          "note": "Not found. No sentence read addresses motorcycles on bike or multi-use paths; “roadway” excludes a part of a highway set aside as a bicycle path."
+        },
+        "trails": {
+          "value": null,
+          "sources": [
+            {
+              "quote": "Except as otherwise provided in paragraph (d) of this subsection (3), it is unlawful for a person to operate a motor vehicle on any federal public land, trail, or road unless the federal public land, trail, or road is signed or otherwise authorized for such use.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/62RW-JM73-GXJ9-350F-00008-00?context=1000516",
+              "section": "C.R.S. 33-14.5-108(3)(a)"
+            }
+          ],
+          "note": "Not decided by state law, except on federal land: there, a motor vehicle may be operated only where the land, trail or road is signed or otherwise authorized for that use (C.R.S. 33-14.5-108(3)(a)). Other trails are up to whoever manages the land."
+        },
+        "private_land_with_permission": {
+          "value": "allowed",
+          "sources": [
+            {
+              "quote": "The provisions of this article relating to the operation of vehicles and the movement of pedestrians refer exclusively to the use of streets and highways except:",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)"
+            },
+            {
+              "quote": "Where a different place is specifically referred to in a given section;",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(a)"
+            },
+            {
+              "quote": "For provisions of sections 42-2-128, 42-4-1301 to 42-4-1303, 42-4-1401, 42-4-1402, and 42-4-1413 and part 16 of this article which shall apply upon streets and highways and elsewhere throughout the state.",
+              "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J280-00008-00?context=1000516",
+              "section": "C.R.S. 42-4-103(2)(b)"
+            }
+          ],
+          "note": "Article 4's operating rules, including the helmet rule, apply only on streets and highways, apart from the listed offenses. This field doesn't decide whether registration applies to a motorcycle used only off-road (not checked). Trespass and the owner's permission are outside this entry. Registration under C.R.S. 42-3-103(1)(a) is a duty of the owner and is not tied to where the bike is ridden."
+        }
+      }
+    }
+  },
+  "emoto_classification_notes": {
+    "summary": "No “e-moto” or “electric motorcycle” definition appears in C.R.S. 42-1-102. HB26-1125, a 2026 bill whose title covers electric motorcycles, was lost. A Sur-Ron or Talaria-style bike is an e-bike only if it meets the e-bike definition, including the 750-watt motor cap, and isn't built to be easily switched out of the e-bike limits. Otherwise, depending on how the model is designed, it may be: an electric scooter (under 100 lb, handlebars, electric motor, top speed of 20 mph on motor power alone); a low-power scooter (designed primarily for roadways, no manual clutch, electric motor up to 4,476 watts); a motorcycle (a motor vehicle designed primarily for public highways); an off-highway vehicle (designed primarily for off-highway recreation); or, for a mini or pocket bike not designed for highway or off-road use, a toy vehicle, which may not go on a roadway except to cross it in a crosswalk. An off-highway vehicle must be registered with the state to operate in Colorado unless it is used strictly on private property, and it may not be ridden on public streets, roads or highways except in listed cases. Sellers that call a non-e-bike an “e-bike” must give a written disclosure, part of which is quoted below. This entry doesn't classify specific models; that depends on each model's design and specs. The seller disclosure calls a non-e-bike “a type of motor vehicle”; that is the seller's required wording, and the statutory definitions above decide the category.",
+    "sources": [
+      {
+        "quote": "“Electrical assisted bicycle” means a vehicle having two or three wheels, fully operable pedals, and an electric motor not exceeding seven hundred fifty watts of power.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(28.5)(a)"
+      },
+      {
+        "quote": "A vehicle that is designed, manufactured, or intended by the manufacturer or seller to be easily configured so as not to meet the requirements of an electrical assisted bicycle, whether by a mechanical switch or button, by changing a setting in software controlling the drive system, by use of an online application, or through other means intended by the manufacturer or seller.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(28.5)(b)(II)"
+      },
+      {
+        "quote": "Weighing less than one hundred pounds;",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(28.8)(a)(I)"
+      },
+      {
+        "quote": "With handlebars and an electric motor;",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(28.8)(a)(II)"
+      },
+      {
+        "quote": "That is powered by an electric motor; and",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(28.8)(a)(III)"
+      },
+      {
+        "quote": "That has a maximum speed of twenty miles per hour on a paved level surface when powered solely by the electric motor.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(28.8)(a)(IV)"
+      },
+      {
+        "quote": "“Electric scooter” does not include an electrical assisted bicycle, EPAMD, motorcycle, or low-power scooter.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(28.8)(b)"
+      },
+      {
+        "quote": "“Low-power scooter” means a self-propelled vehicle designed primarily for use on the roadways with not more than three wheels in contact with the ground, no manual clutch, and either of the following:",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(48.5)(a)"
+      },
+      {
+        "quote": "A wattage not exceeding four thousand four hundred seventy-six if powered by electricity.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(48.5)(a)(II)"
+      },
+      {
+        "quote": "“Motorcycle” means a motor vehicle that:",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(55)(a)"
+      },
+      {
+        "quote": "Means any self-propelled vehicle that is designed primarily for travel on the public highways and that is generally and commonly used to transport persons and property over the public highways, a low-speed electric vehicle, or an autocycle; except that the term does not include electrical assisted bicycles, electric scooters, low-power scooters except as provided in subsection (58)(b) of this section, wheelchairs, or vehicles moved solely by human power;",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(58)(a) (version effective until July 1, 2027)"
+      },
+      {
+        "quote": "“Off-highway vehicle” means any self-propelled vehicle that is designed to travel on wheels or tracks in contact with the ground, designed primarily for use off of the public highways, and generally and commonly used to transport persons for recreational purposes.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-WXH1-DYDC-J134-00008-00?context=1000516",
+        "section": "C.R.S. 33-14.5-101(3)"
+      },
+      {
+        "quote": "Does not include a farm tractor or an off-highway vehicle, except for the purposes of the offenses described in sections 42-2-128, 42-4-1301, 42-4-1301.1, and 42-4-1401, when operated on streets and highways.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(58)(c)"
+      },
+      {
+        "quote": "Except as provided in subsection (6) of this section, and except as provided for nonresident-owned and -operated off-highway vehicles in subsection (9) of this section, no person shall operate, nor have in his or her possession at any staging area, any off-highway vehicle within the state unless such off-highway vehicle has been registered and numbered in accordance with the provisions of this article.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-WXH1-DYDC-J135-00008-00?context=1000516",
+        "section": "C.R.S. 33-14.5-102(1)(a)"
+      },
+      {
+        "quote": "No registration under this article is required for any:",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-WXH1-DYDC-J135-00008-00?context=1000516",
+        "section": "C.R.S. 33-14.5-102(6)"
+      },
+      {
+        "quote": "Off-highway vehicle used strictly on private property;",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-WXH1-DYDC-J135-00008-00?context=1000516",
+        "section": "C.R.S. 33-14.5-102(6)(d)"
+      },
+      {
+        "quote": "It is unlawful to operate an off-highway vehicle on the public streets, roads, or highways of this state, regardless of the state or other jurisdiction in which the off-highway vehicle is registered or titled, except in the following cases:",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/62RW-JM73-GXJ9-350F-00008-00?context=1000516",
+        "section": "C.R.S. 33-14.5-108(1)"
+      },
+      {
+        "quote": "“Toy vehicle” means any vehicle that has wheels and is not designed for use on public highways or for off-road use.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(103.5)(a)"
+      },
+      {
+        "quote": "“Toy vehicle” includes, but is not limited to, gas-powered or electric-powered vehicles commonly known as mini bikes, “pocket” bikes, kamikaze boards, go-peds, and stand-up scooters.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(103.5)(b)"
+      },
+      {
+        "quote": "It is also unlawful for any person upon roller skates or riding in or by means of any coaster, toy vehicle, or similar device to go upon any roadway except while crossing a highway in a crosswalk, and when so crossing such person shall be granted all of the rights and shall be subject to all of the duties applicable to pedestrians.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6573-0M03-GXF6-81R3-00008-00?context=1000516",
+        "section": "C.R.S. 42-4-109(9)"
+      },
+      {
+        "quote": "A person shall not sell or offer to sell, in a store or online, a vehicle that is not an electrical assisted bicycle if the vehicle is falsely labeled as a class 1, class 2, class 3, or multiple mode electrical assisted bicycle.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+        "section": "C.R.S. 42-4-221(12)(a)"
+      },
+      {
+        "quote": "It is instead a type of motor vehicle and subject to applicable motor vehicle laws if used on public roads or public lands.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+        "section": "C.R.S. 42-4-221(12)(b)(II)(A) (text of the disclosure sellers must give)"
+      },
+      {
+        "quote": "“Toy vehicle” does not include electric scooters, off-highway vehicles, or snowmobiles.",
+        "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+        "section": "C.R.S. 42-1-102(103.5)(c)"
+      }
+    ]
+  },
+  "pending_changes": [
+    {
+      "change": "New instruction-permit rules from HB24-1021 apply to applications submitted on or after January 1, 2027. 15- to 17-year-olds will need a 30-hour driver education course for any instruction permit, and anyone under 21 will need a Colorado State Patrol–approved motorcycle safety course before a motorcycle instruction permit or endorsement. The minimum permit age stays 15.",
+      "start_date": "2027-01-01",
+      "affects": [
+        "motorcycle.min_age_learner_permit (conditions only)"
+      ],
+      "sources": [
+        {
+          "quote": "[Editor’s note: For the applicability of this section on or after January 1, 2027, see the editor’s note following this section.]",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+          "section": "C.R.S. 42-2-106 (editor’s note at the start of the section)"
+        },
+        {
+          "quote": "Section 5(2) of chapter 174 (HB 24-1021), Session Laws of Colorado 2024, provides that the act changing this section applies to applications for instruction permits and driver’s licenses submitted on or after January 1, 2027.",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+          "section": "C.R.S. 42-2-106, Editor’s note (4)"
+        },
+        {
+          "quote": "The department shall issue an instruction permit to a minor who is fifteen years of age or older and under eighteen years of age and who:",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+          "section": "C.R.S. 42-2-106(1)(a)"
+        },
+        {
+          "quote": "Has successfully completed within the last six months a thirty-hour driver education course that is approved by the department, which course may be completed online; and",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+          "section": "C.R.S. 42-2-106(1)(a)(I)"
+        },
+        {
+          "quote": "The department shall not issue an instruction permit or endorsement to a minor who is under twenty-one years old to drive a motorcycle unless the applicant has successfully completed an instruction program in motorcycle safety that is approved by the Colorado state patrol.",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+          "section": "C.R.S. 42-2-106(1)(e)"
+        },
+        {
+          "quote": "(1)(e) amended,(HB 26-1076), ch. 265, p. 1468, § 5, effective August 12;",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+          "section": "C.R.S. 42-2-106, History (L. 2026)"
+        },
+        {
+          "quote": "The act changed the requirements to be issued an instruction permit by requiring, on or after January 1, 2027:",
+          "url": "https://leg.colorado.gov/bills/hb24-1021",
+          "section": "HB24-1021 bill summary (as enacted)"
+        },
+        {
+          "quote": "The act requires a minor who is under 21 years of age to successfully complete an instruction program in motorcycle safety that is approved by the Colorado state patrol before being issued an instruction permit to drive a motorcycle.",
+          "url": "https://leg.colorado.gov/bills/hb24-1021",
+          "section": "HB24-1021 bill summary (as enacted)"
+        }
+      ],
+      "note": "LexisNexis shows the HB24-1021 text as the current section. Its History says the section was repealed and reenacted effective April 1, 2026, and its editor's note says that act applies to applications submitted on or after January 1, 2027. HB26-1076 amended (1)(e) effective August 12, 2026; because (1)(e) sits inside the reenacted section, the under-21 course rule is read as applying to applications from January 1, 2027. Until then the DMV motorcycle page's under-16 course rule describes current practice."
+    },
+    {
+      "change": "From January 1, 2027, the manufacturer label on a multiple-mode e-bike must also show the highest class, or each class, it can run as. Labeling only; no change to rider rules.",
+      "start_date": "2027-01-01",
+      "affects": [
+        "ebike_class_1",
+        "ebike_class_2",
+        "ebike_class_3"
+      ],
+      "sources": [
+        {
+          "quote": "On or after January 1, 2027, the label required by subsection (9)(a) of this section must, for a multiple mode electrical assisted bicycle, also identify the highest class or each of the classes in which the electrical assisted bicycle is capable of operation.",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+          "section": "C.R.S. 42-4-221(9)(c)"
+        }
+      ]
+    },
+    {
+      "change": "A new version of the “motor vehicle” definition (HB25-1281) adds kei vehicles. The exclusions for e-bikes, electric scooters and low-power scooters are unchanged, so none of the five categories change.",
+      "start_date": "2027-07-01",
+      "affects": [],
+      "sources": [
+        {
+          "quote": "Means a self-propelled vehicle that is designed primarily for travel on the public highways and that is generally and commonly used to transport persons and property over the public highways, a low-speed electric vehicle, a kei vehicle, or an autocycle; except that the term does not include electrical assisted bicycles, electric scooters, low-power scooters except as provided in subsection (58)(b) of this section, wheelchairs, or vehicles moved solely by human power;",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+          "section": "C.R.S. 42-1-102(58)(a) (version effective July 1, 2027)"
+        }
+      ],
+      "note": "The page also points to an editor's note on how this version applies on or after January 1, 2028; not needed here because the e-bike, electric scooter and low-power scooter exclusions don't change."
+    }
+  ],
+  "recent_changes_already_in_force": [
+    {
+      "change": "HB25-1197: the e-bike definition now excludes vehicles modified out of every class or built to be easily switched out of the e-bike limits. The bill also defined multiple-mode e-bikes and added seller disclosure, false-labeling and battery-certification rules.",
+      "in_force_since": "2025-08-06",
+      "sources": [
+        {
+          "quote": "(1.5), (47.7), (60.2), and (88.7) added and (28.5) amended,(HB 25-1197), ch. 279, p. 1450, § 2, effective August 6;",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6G00-6D03-RRKN-206C-00008-00?context=1000516",
+          "section": "C.R.S. 42-1-102, History (L. 2025)"
+        },
+        {
+          "quote": "(9)(c), (10)(d), (12), (13), and (14) added and (11) amended,(HB 25-1197), ch. 279, p. 1448, § 1, effective August 6.",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+          "section": "C.R.S. 42-4-221, History (L. 2025)"
+        }
+      ]
+    },
+    {
+      "change": "HB26-1079: under-18s need a parent's or guardian's written permission for a motorcycle instruction permit (applications on or after August 12, 2026). The bill summary says it does not apply to emancipated minors.",
+      "in_force_since": "2026-08-12",
+      "sources": [
+        {
+          "quote": "(1)(f) added,(HB 26-1079), ch. 149, p. 833, § 3, effective August 12.",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+          "section": "C.R.S. 42-2-106, History (L. 2026)"
+        },
+        {
+          "quote": "Section 4(2) of chapter 149 (HB 26-1079), Session Laws of Colorado 2026, provides that the act changing this section applies to applications for instruction permits submitted on or after August 12, 2026.",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/6GKX-BRT3-RRS9-C513-00008-00?context=1000516",
+          "section": "C.R.S. 42-2-106, Editor’s note (5)"
+        },
+        {
+          "quote": "The act requires a minor who is under 18 years old to have written permission of the minor's parent or legal guardian to obtain an instruction permit to drive a motorcycle.",
+          "url": "https://leg.colorado.gov/bills/hb26-1079",
+          "section": "HB26-1079 bill summary (as enacted); codified as C.R.S. 42-2-106(1)(f)"
+        },
+        {
+          "quote": "The act does not apply to emancipated minors.",
+          "url": "https://leg.colorado.gov/bills/hb26-1079",
+          "section": "HB26-1079 bill summary (as enacted)"
+        }
+      ]
+    },
+    {
+      "change": "HB26-1237 amended the seller disclosure text for non-e-bikes marketed with e-bike terms.",
+      "in_force_since": "2026-08-12",
+      "sources": [
+        {
+          "quote": "(12)(b)(II)(A) amended,(HB 26-1237), ch. 117, p. 478, § 46, effective August 12;",
+          "url": "https://advance.lexis.com/api/document/collection/statutes-legislation/id/61P5-X061-DYDC-J29F-00008-00?context=1000516",
+          "section": "C.R.S. 42-4-221, History (L. 2026)"
+        }
+      ]
+    }
+  ],
+  "bills_checked_not_enacted": [
+    {
+      "bill": "HB26-1125, Parent Penalties Minor Using Electric Bicycle (2026 Regular Session)",
+      "status_shown": "Lost",
+      "url": "https://leg.colorado.gov/bills/hb26-1125",
+      "note": "Would have penalized parents for minors' unlawful use of e-bikes, electric motorcycles, electric scooters and electric skateboards. Not law."
+    }
+  ],
+  "not_decided_by_state_law": [
+    "ebike_class_1.where_allowed.trails",
+    "ebike_class_2.where_allowed.trails",
+    "ebike_class_3.where_allowed.trails",
+    "moped.where_allowed.trails",
+    "motorcycle.where_allowed.trails"
+  ],
+  "missing": [
+    {
+      "field": "ebike_class_1.where_allowed.bike_lanes",
+      "reason": "No sentence found that says whether e-bikes may use bicycle lanes (see the note on the field)."
+    },
+    {
+      "field": "ebike_class_2.where_allowed.bike_lanes",
+      "reason": "Same as class 1."
+    },
+    {
+      "field": "ebike_class_3.where_allowed.bike_lanes",
+      "reason": "Same as class 1."
+    },
+    {
+      "field": "moped.where_allowed.bike_paths_multi_use_paths",
+      "reason": "No sentence found that allows or bans low-power scooters on separate bike or multi-use paths."
+    },
+    {
+      "field": "motorcycle.where_allowed.bike_lanes",
+      "reason": "No sentence found that authorizes or bans motorcycles in bicycle lanes."
+    },
+    {
+      "field": "motorcycle.where_allowed.bike_paths_multi_use_paths",
+      "reason": "No sentence found on motorcycles on bike or multi-use paths."
+    }
+  ],
+  "rulings": {
+    "independent_check": "2026-11-26, separate Claude in Chrome session; all 97 quote citations found word for word; 31 rows flagged",
+    "ruled_on": "2026-11-27",
+    "by_cy": [
+      "1. LexisNexis free-access C.R.S. (linked from leg.colorado.gov) counts as the official statute source.",
+      "2. Electric scooter: use the plain statutory definition (C.R.S. 42-1-102(28.8)); drop “stand-up”; list it as a possible landing for light e-motos.",
+      "3. Low-power scooter on private land with permission: allowed.",
+      "4. Class 3 under 16 on private land: the operating rule (C.R.S. 42-4-1412(15)(a)) controls over the seller disclosure wording.",
+      "5. Class 1/2 minimum age 0 and helmet “not required” accepted as written."
+    ],
+    "delegated_by_cy_to_claude": [
+      "6. Trails: natural-surface trails are not “bike or pedestrian paths”; e-bike trails stay not decided by state law. Motorcycle and low-power scooter trail notes now state the federal-land rule (C.R.S. 33-14.5-108(3)(a)).",
+      "7. Motorcycle learner permit age stays 15; conditions per the DMV today, HB24-1021 conditions from 2027-01-01.",
+      "8. C.R.S. 42-2-104(4)(b) (no minor license under 16) accepted as in force today.",
+      "9. Motorcycle on private land stays allowed, consistent with ruling 3; registration note added.",
+      "10. Statutory definitions decide categories; the seller disclosure is treated as required wording, not a classification.",
+      "11. E-bike bike lanes stay null (missing).",
+      "12. Throttle false for class 1 and 3 accepted (assist only while pedaling).",
+      "13. Low-power scooter bike paths and motorcycle bike lanes/paths stay null (missing).",
+      "14. All five category mappings confirmed, including low-power scooter as Frameline's moped.",
+      "15. Added: HB24-1021 reenactment date, HB26-1079 emancipated-minor exception, kei-vehicle 2028 applicability note."
+    ],
+    "needs_recheck": [
+      "Five new quotes added in this revision: C.R.S. 42-1-102(28.8)(a)(II), (28.8)(a)(III), (28.8)(b), (103.5)(c), and the HB26-1079 summary line. All five were read on their pages during the check, but not run through the quote checker."
+    ]
+  }
+}

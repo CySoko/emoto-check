@@ -1,0 +1,1118 @@
+{
+  "state": "California",
+  "state_code": "CA",
+  "law_as_of": "2026-11-26",
+  "statute_current_through": {
+    "value": null,
+    "note": "leginfo.legislature.ca.gov does not display a 'current through' date on the code pages checked (section pages, California Law page, Vehicle Code table of contents). Each section shows its last amending statute and effective date instead; those are recorded in the section citations where relevant (e.g. § 312.5 last amended by Stats. 2024, Ch. 791 (SB 1271), effective Jan. 1, 2025; § 24016 by Stats. 2025, Ch. 37 (AB 545), effective Jan. 1, 2026)."
+  },
+  "sources_used": [
+    "leginfo.legislature.ca.gov (Vehicle Code sections; 2025–2026 bill text, digests and status pages)",
+    "dmv.ca.gov"
+  ],
+  "category_mapping": {
+    "ebike_class_1": {
+      "state_name": "class 1 electric bicycle (also “low-speed pedal-assisted electric bicycle”)",
+      "evidence": [
+        {
+          "quote": "(a) An “electric bicycle” is a bicycle equipped with fully operable pedals and an electric motor that does not exceed 750 watts of power.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)"
+        },
+        {
+          "quote": "(1) A “class 1 electric bicycle,” or “low-speed pedal-assisted electric bicycle,” is a bicycle equipped with a motor that provides assistance only when the rider is pedaling, that is not capable of exclusively propelling the bicycle, except as provided in paragraph (4), that ceases to provide assistance when the bicycle reaches the speed of 20 miles per hour, and that is not capable of providing assistance to reach speeds greater than 20 miles per hour.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(1)"
+        }
+      ],
+      "confirmed": true
+    },
+    "ebike_class_2": {
+      "state_name": "class 2 electric bicycle (also “low-speed throttle-assisted electric bicycle”)",
+      "evidence": [
+        {
+          "quote": "(a) An “electric bicycle” is a bicycle equipped with fully operable pedals and an electric motor that does not exceed 750 watts of power.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)"
+        },
+        {
+          "quote": "(2) A “class 2 electric bicycle,” or “low-speed throttle-assisted electric bicycle,” is a bicycle equipped with a motor that may be used exclusively to propel the bicycle, and that is not capable of providing assistance when the bicycle reaches the speed of 20 miles per hour.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(2)"
+        }
+      ],
+      "confirmed": true
+    },
+    "ebike_class_3": {
+      "state_name": "class 3 electric bicycle (also “speed pedal-assisted electric bicycle”)",
+      "evidence": [
+        {
+          "quote": "(a) An “electric bicycle” is a bicycle equipped with fully operable pedals and an electric motor that does not exceed 750 watts of power.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)"
+        },
+        {
+          "quote": "(3) A “class 3 electric bicycle,” or “speed pedal-assisted electric bicycle,” is a bicycle equipped with a motor that provides assistance only when the rider is pedaling, that is not capable of exclusively propelling the bicycle, except as provided in paragraph (4), and that ceases to provide assistance when the bicycle reaches the speed of 28 miles per hour, and equipped with a speedometer.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(3)"
+        }
+      ],
+      "confirmed": true
+    },
+    "moped": {
+      "state_name": "motorized bicycle or moped",
+      "evidence": [
+        {
+          "quote": "(a) A “motorized bicycle” or “moped” is a two-wheeled or three-wheeled device having fully operative pedals for propulsion by human power, or having no pedals if powered solely by electrical energy, and an automatic transmission and a motor that produces less than 4 gross brake horsepower and is capable of propelling the device at a maximum speed of not more than 30 miles per hour on level ground.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=406",
+          "section": "Cal. Veh. Code § 406(a)"
+        }
+      ],
+      "note": "California's in-between category. Pending change: SB 1167 (2026) renames it 'moped' and narrows the definition to highway-designed, FMVSS-compliant devices with a 17-digit VIN (see pending_changes).",
+      "confirmed": true
+    },
+    "motorcycle": {
+      "state_name": "motorcycle; includes motor-driven cycle (<150 cc) and off-highway electric motorcycle (“eMoto”)",
+      "evidence": [
+        {
+          "quote": "(a) A “motorcycle” is a motor vehicle having a seat or saddle for the use of the rider, designed to travel on not more than three wheels in contact with the ground.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=400",
+          "section": "Cal. Veh. Code § 400(a)"
+        },
+        {
+          "quote": "A “motor-driven cycle” is any motorcycle with a motor that displaces less than 150 cubic centimeters. A motor-driven cycle does not include a motorized bicycle, as defined in Section 406.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=405",
+          "section": "Cal. Veh. Code § 405"
+        },
+        {
+          "quote": "An “off-highway electric motorcycle,” commonly referred to as an eMoto, is an off-highway motorcycle subject to identification under this code that meets all of the following requirements:(a) Is designed by the manufacturer for operation primarily off the highway.(b) Is powered by an electric motor for which a motor number is not required.(c) Has handlebars for steering control.(d) Has a straddle seat provided by the manufacturer.(e) Has two wheels.(f) Is not equipped with pedals from the manufacturer.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=436.1",
+          "section": "Cal. Veh. Code § 436.1 (added by SB 586, Stats. 2025, Ch. 588, effective Jan. 1, 2026)"
+        },
+        {
+          "quote": "Electric Motorcylces (eMotos) are off-highway electric vehicles that are subject to off-highway vehicle registration and must display an OHV permit or plate.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Miniature Motorcycles, Electric Motorcycles & Motorized Scooters) [typo 'Motorcylces' is on the DMV page]"
+        }
+      ],
+      "note": "Sur-Ron / Talaria-style electric dirt bikes match the § 436.1 'off-highway electric motorcycle (eMoto)' definition if they have no pedals from the manufacturer; DMV treats eMotos as off-highway vehicles that need an OHV ID plate. They are motorcycles under § 400(a), so the motorcycle rows apply; on public roads a motorcycle must be registered under § 4000, which an OHV ID plate does not satisfy (the OHV exception in § 4000(a)(1) covers only offstreet public parking facilities). Whether a particular model can be street-registered was not checked. Ruling (2026-11-27): pedal-less Sur-Ron/Talaria types are eMotos: off-highway only, with an OHV ID plate.",
+      "confirmed": true
+    },
+    "not_electric_bicycles": {
+      "state_name": "vehicles excluded from the electric bicycle definition",
+      "evidence": [
+        {
+          "quote": "(d) The following vehicles are not electric bicycles under this code and shall not be advertised, sold, offered for sale, or labeled as electric bicycles:(1) A vehicle with two or three wheels powered by an electric motor that is intended by the manufacturer to be modifiable to attain a speed greater than 20 miles per hour on motor power alone or to attain more than 750 watts of power.(2) A vehicle that is modified to attain a speed greater than 20 miles per hour on motor power alone or to have motor power of more than 750 watts.(3) A vehicle that is modified to have its operable pedals removed.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(d)"
+        }
+      ],
+      "note": "Ruling (2026-11-27): a bike with pedals that is over 750 W, or built or modified to go past 20 mph on motor alone, is not an e-bike. If it is under 4 gross brake horsepower and tops out at 30 mph or less, it is mapped to moped (§ 406(a)); otherwise to motorcycle. Applying this to a given product is an interpretation."
+    },
+    "pocket_bike": {
+      "state_name": "miniature motorcycle (mini chopper / pocket bike)",
+      "evidence": [
+        {
+          "quote": "Please note that miniature vehicles (also known as mini choppers or pocket bikes) cannot be registered or operated on public streets because they do not meet Federal Safety Standards.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Miniature Motorcycles, Electric Motorcycles & Motorized Scooters)"
+        }
+      ],
+      "note": "Ruling (2026-11-27): not street-legal anywhere."
+    },
+    "motorized_scooter": {
+      "state_name": "motorized scooter (stand-up)",
+      "note": "Ruling (2026-11-27): out of Frameline's scope; not mapped."
+    }
+  },
+  "ebike_class_1": {
+    "state_name": "class 1 electric bicycle / low-speed pedal-assisted electric bicycle",
+    "max_motor_watts": {
+      "value": 750,
+      "evidence": [
+        {
+          "quote": "(a) An “electric bicycle” is a bicycle equipped with fully operable pedals and an electric motor that does not exceed 750 watts of power.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)"
+        }
+      ],
+      "note": "Statute says the motor 'does not exceed 750 watts'."
+    },
+    "max_assisted_speed_mph": {
+      "value": 20,
+      "evidence": [
+        {
+          "quote": "(1) A “class 1 electric bicycle,” or “low-speed pedal-assisted electric bicycle,” is a bicycle equipped with a motor that provides assistance only when the rider is pedaling, that is not capable of exclusively propelling the bicycle, except as provided in paragraph (4), that ceases to provide assistance when the bicycle reaches the speed of 20 miles per hour, and that is not capable of providing assistance to reach speeds greater than 20 miles per hour.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(1)"
+        }
+      ]
+    },
+    "throttle_allowed": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(1) A “class 1 electric bicycle,” or “low-speed pedal-assisted electric bicycle,” is a bicycle equipped with a motor that provides assistance only when the rider is pedaling, that is not capable of exclusively propelling the bicycle, except as provided in paragraph (4), that ceases to provide assistance when the bicycle reaches the speed of 20 miles per hour, and that is not capable of providing assistance to reach speeds greater than 20 miles per hour.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(1)"
+        },
+        {
+          "quote": "(4) A class 1 or class 3 electric bicycle may have start assistance or a walk mode that propels the electric bicycle on motor power alone, up to a maximum speed of 3.7 miles per hour.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(4)"
+        }
+      ],
+      "note": "Assist only while pedaling; exception: start assistance / walk mode on motor alone up to 3.7 mph."
+    },
+    "minimum_age": {
+      "value": 0,
+      "evidence": [
+        {
+          "quote": "(a) A person under 16 years of age shall not operate a class 3 electric bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21213",
+          "section": "Cal. Veh. Code § 21213(a)"
+        },
+        {
+          "quote": "(b) A local authority within the County of San Diego, or the County of San Diego in unincorporated areas, may, by ordinance or resolution, prohibit a person under 12 years of age from operating a class 1 or 2 electric bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21214.7",
+          "section": "Cal. Veh. Code § 21214.7(b)"
+        },
+        {
+          "quote": "(f) This section shall remain in effect only until January 1, 2029, and as of that date is repealed.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21214.7",
+          "section": "Cal. Veh. Code § 21214.7(f)"
+        }
+      ],
+      "note": "No statewide minimum age: the only state age limit (§ 21213(a)) is written for class 3 alone. Condition: in San Diego County, a local authority may ban riders under 12 under the pilot program in § 21214.7 (in effect until Jan. 1, 2029). Pending: San Mateo County gets the same option (AB 2595, see pending_changes). Ruling (2026-11-27): show 'none statewide' with the local-option caveat.",
+      "display": "None statewide; some local governments may set one (see note)."
+    },
+    "registration_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        },
+        {
+          "quote": "This chapter does not prevent local authorities, by ordinance, from regulating the registration of bicycles and the parking and operation of bicycles on pedestrian or bicycle facilities, provided such regulation is not in conflict with the provisions of this code.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21206",
+          "section": "Cal. Veh. Code § 21206"
+        }
+      ],
+      "note": "No state registration. Condition: VC 21206 lets a local authority regulate registration of bicycles by ordinance, and an e-bike is a bicycle (VC 231), so a city/county may have its own registration rule."
+    },
+    "license_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        }
+      ]
+    },
+    "helmet": {
+      "value": "under 18",
+      "evidence": [
+        {
+          "quote": "An electric bicycle is a bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=231",
+          "section": "Cal. Veh. Code § 231"
+        },
+        {
+          "quote": "(a) A person under 18 years of age shall not operate a bicycle, a nonmotorized scooter, or a skateboard, wear in-line or roller skates, or ride upon a bicycle, nonmotorized scooter, or skateboard as a passenger upon a street, bikeway, as defined in Section 890.4 of the Streets and Highways Code, or any other public bicycle path or trail unless they are wearing a properly fitted and fastened bicycle helmet that meets the standards of either the American Society for Testing and Materials (ASTM) or the United States Consumer Product Safety Commission (CPSC), or a standard subsequently established by those entities.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21212",
+          "section": "Cal. Veh. Code § 21212(a)"
+        }
+      ],
+      "note": "§ 21212(a) covers any 'bicycle', and § 231 says an electric bicycle is a bicycle. Applies on a street, bikeway, or public bicycle path or trail."
+    },
+    "insurance_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        }
+      ],
+      "note": "Added per ruling (2026-11-27)."
+    }
+  },
+  "ebike_class_2": {
+    "state_name": "class 2 electric bicycle / low-speed throttle-assisted electric bicycle",
+    "max_motor_watts": {
+      "value": 750,
+      "evidence": [
+        {
+          "quote": "(a) An “electric bicycle” is a bicycle equipped with fully operable pedals and an electric motor that does not exceed 750 watts of power.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)"
+        }
+      ]
+    },
+    "max_assisted_speed_mph": {
+      "value": 20,
+      "evidence": [
+        {
+          "quote": "(2) A “class 2 electric bicycle,” or “low-speed throttle-assisted electric bicycle,” is a bicycle equipped with a motor that may be used exclusively to propel the bicycle, and that is not capable of providing assistance when the bicycle reaches the speed of 20 miles per hour.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(2)"
+        }
+      ]
+    },
+    "throttle_allowed": {
+      "value": true,
+      "evidence": [
+        {
+          "quote": "(2) A “class 2 electric bicycle,” or “low-speed throttle-assisted electric bicycle,” is a bicycle equipped with a motor that may be used exclusively to propel the bicycle, and that is not capable of providing assistance when the bicycle reaches the speed of 20 miles per hour.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(2)"
+        }
+      ],
+      "note": "Motor 'may be used exclusively to propel the bicycle', i.e. throttle allowed up to 20 mph."
+    },
+    "minimum_age": {
+      "value": 0,
+      "evidence": [
+        {
+          "quote": "(a) A person under 16 years of age shall not operate a class 3 electric bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21213",
+          "section": "Cal. Veh. Code § 21213(a)"
+        },
+        {
+          "quote": "(b) A local authority within the County of Marin, or the County of Marin in unincorporated areas, may, by ordinance or resolution, prohibit a person under 16 years of age from operating a class 2 electric bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21214.5",
+          "section": "Cal. Veh. Code § 21214.5(b)"
+        },
+        {
+          "quote": "(g) This section shall become inoperative on January 1, 2029, and as of that date is repealed.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21214.5",
+          "section": "Cal. Veh. Code § 21214.5(g)"
+        },
+        {
+          "quote": "(b) A local authority within the County of San Diego, or the County of San Diego in unincorporated areas, may, by ordinance or resolution, prohibit a person under 12 years of age from operating a class 1 or 2 electric bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21214.7",
+          "section": "Cal. Veh. Code § 21214.7(b)"
+        }
+      ],
+      "note": "No statewide minimum age (§ 21213(a) covers class 3 only). Conditions: in Marin County a local authority may ban riders under 16 (§ 21214.5, until Jan. 1, 2029); in San Diego County, riders under 12 (§ 21214.7, until Jan. 1, 2029). Pending: San Mateo County under-12 option (AB 2595). Ruling (2026-11-27): show 'none statewide' with the local-option caveat.",
+      "display": "None statewide; some local governments may set one (see note)."
+    },
+    "registration_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        },
+        {
+          "quote": "This chapter does not prevent local authorities, by ordinance, from regulating the registration of bicycles and the parking and operation of bicycles on pedestrian or bicycle facilities, provided such regulation is not in conflict with the provisions of this code.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21206",
+          "section": "Cal. Veh. Code § 21206"
+        }
+      ],
+      "note": "No state registration. Condition: VC 21206 lets a local authority regulate registration of bicycles by ordinance, and an e-bike is a bicycle (VC 231), so a city/county may have its own registration rule."
+    },
+    "license_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        }
+      ]
+    },
+    "helmet": {
+      "value": "under 18",
+      "evidence": [
+        {
+          "quote": "An electric bicycle is a bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=231",
+          "section": "Cal. Veh. Code § 231"
+        },
+        {
+          "quote": "(a) A person under 18 years of age shall not operate a bicycle, a nonmotorized scooter, or a skateboard, wear in-line or roller skates, or ride upon a bicycle, nonmotorized scooter, or skateboard as a passenger upon a street, bikeway, as defined in Section 890.4 of the Streets and Highways Code, or any other public bicycle path or trail unless they are wearing a properly fitted and fastened bicycle helmet that meets the standards of either the American Society for Testing and Materials (ASTM) or the United States Consumer Product Safety Commission (CPSC), or a standard subsequently established by those entities.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21212",
+          "section": "Cal. Veh. Code § 21212(a)"
+        },
+        {
+          "quote": "(c) A local authority within the County of Marin, or the County of Marin in unincorporated areas, may, by ordinance or resolution, require a person operating a class 2 electric bicycle to wear a bicycle helmet, as described in subdivision (b) of Section 21213.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21214.5",
+          "section": "Cal. Veh. Code § 21214.5(c)"
+        }
+      ],
+      "note": "Statewide under 18 via § 21212(a). Condition: in Marin County a local authority may require helmets for all class 2 riders (§ 21214.5(c))."
+    },
+    "insurance_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        }
+      ],
+      "note": "Added per ruling (2026-11-27)."
+    }
+  },
+  "ebike_class_3": {
+    "state_name": "class 3 electric bicycle / speed pedal-assisted electric bicycle",
+    "max_motor_watts": {
+      "value": 750,
+      "evidence": [
+        {
+          "quote": "(a) An “electric bicycle” is a bicycle equipped with fully operable pedals and an electric motor that does not exceed 750 watts of power.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)"
+        }
+      ]
+    },
+    "max_assisted_speed_mph": {
+      "value": 28,
+      "evidence": [
+        {
+          "quote": "(3) A “class 3 electric bicycle,” or “speed pedal-assisted electric bicycle,” is a bicycle equipped with a motor that provides assistance only when the rider is pedaling, that is not capable of exclusively propelling the bicycle, except as provided in paragraph (4), and that ceases to provide assistance when the bicycle reaches the speed of 28 miles per hour, and equipped with a speedometer.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(3)"
+        }
+      ],
+      "note": "Must also have a speedometer."
+    },
+    "throttle_allowed": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(3) A “class 3 electric bicycle,” or “speed pedal-assisted electric bicycle,” is a bicycle equipped with a motor that provides assistance only when the rider is pedaling, that is not capable of exclusively propelling the bicycle, except as provided in paragraph (4), and that ceases to provide assistance when the bicycle reaches the speed of 28 miles per hour, and equipped with a speedometer.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(3)"
+        },
+        {
+          "quote": "(4) A class 1 or class 3 electric bicycle may have start assistance or a walk mode that propels the electric bicycle on motor power alone, up to a maximum speed of 3.7 miles per hour.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+          "section": "Cal. Veh. Code § 312.5(a)(4)"
+        }
+      ],
+      "note": "Assist only while pedaling; walk mode up to 3.7 mph allowed."
+    },
+    "minimum_age": {
+      "value": 16,
+      "evidence": [
+        {
+          "quote": "(a) A person under 16 years of age shall not operate a class 3 electric bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21213",
+          "section": "Cal. Veh. Code § 21213(a)"
+        }
+      ]
+    },
+    "registration_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        },
+        {
+          "quote": "This chapter does not prevent local authorities, by ordinance, from regulating the registration of bicycles and the parking and operation of bicycles on pedestrian or bicycle facilities, provided such regulation is not in conflict with the provisions of this code.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21206",
+          "section": "Cal. Veh. Code § 21206"
+        }
+      ],
+      "note": "No state registration. Condition: VC 21206 lets a local authority regulate registration of bicycles by ordinance, and an e-bike is a bicycle (VC 231), so a city/county may have its own registration rule."
+    },
+    "license_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        }
+      ]
+    },
+    "helmet": {
+      "value": "everyone (riders and passengers)",
+      "evidence": [
+        {
+          "quote": "(b) A person shall not operate a class 3 electric bicycle, or ride upon a class 3 electric bicycle as a passenger, upon a street, bikeway, as defined in Section 890.4 of the Streets and Highways Code, or any other public bicycle path or trail, unless that person is wearing a properly fitted and fastened bicycle helmet that meets the standards of either the American Society for Testing and Materials (ASTM) or the United States Consumer Product Safety Commission (CPSC), or standards subsequently established by those entities.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21213",
+          "section": "Cal. Veh. Code § 21213(b)"
+        }
+      ],
+      "note": "On a street, bikeway, or public bicycle path or trail."
+    },
+    "insurance_required": {
+      "value": false,
+      "evidence": [
+        {
+          "quote": "(b) A person operating an electric bicycle is not subject to the provisions of this code relating to financial responsibility, driver’s licenses, registration, and license plate requirements, and an electric bicycle is not a motor vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(b)"
+        }
+      ],
+      "note": "Added per ruling (2026-11-27)."
+    }
+  },
+  "moped": {
+    "state_name": "motorized bicycle or moped",
+    "top_speed_cap_mph": {
+      "value": 30,
+      "evidence": [
+        {
+          "quote": "(a) A “motorized bicycle” or “moped” is a two-wheeled or three-wheeled device having fully operative pedals for propulsion by human power, or having no pedals if powered solely by electrical energy, and an automatic transmission and a motor that produces less than 4 gross brake horsepower and is capable of propelling the device at a maximum speed of not more than 30 miles per hour on level ground.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=406",
+          "section": "Cal. Veh. Code § 406(a)"
+        }
+      ],
+      "note": "'maximum speed of not more than 30 miles per hour on level ground'."
+    },
+    "power_cap_as_written": {
+      "value": "less than 4 gross brake horsepower",
+      "evidence": [
+        {
+          "quote": "(a) A “motorized bicycle” or “moped” is a two-wheeled or three-wheeled device having fully operative pedals for propulsion by human power, or having no pedals if powered solely by electrical energy, and an automatic transmission and a motor that produces less than 4 gross brake horsepower and is capable of propelling the device at a maximum speed of not more than 30 miles per hour on level ground.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=406",
+          "section": "Cal. Veh. Code § 406(a)"
+        }
+      ],
+      "note": "Also requires an automatic transmission, and pedals unless powered solely by electricity."
+    },
+    "registration_required": {
+      "value": true,
+      "evidence": [
+        {
+          "quote": "A motorized bicycle, as defined in Section 406, is required to display a special license plate issued by the department.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=5030",
+          "section": "Cal. Veh. Code § 5030"
+        },
+        {
+          "quote": "Motorized bicycles (mopeds) must be licensed before they are operated or moved upon a highway.",
+          "url": "https://www.dmv.ca.gov/portal/handbook/vehicle-industry-registration-procedures-manual-2/special-plates/motorized-bicycles-moped-license-plates/",
+          "section": "DMV Vehicle Industry Registration Procedures Manual § 21.160 (VC §§5030-5039)"
+        },
+        {
+          "quote": "You do not need insurance to register a moped, but you do need special license plates and an identification card, along with a one-time $23 registration fee.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Mopeds)"
+        }
+      ],
+      "note": "One-time special moped plate and ID card; DMV says no annual renewal."
+    },
+    "license_required": {
+      "value": "M1 or M2",
+      "evidence": [
+        {
+          "quote": "(5) (A) Class M2 includes a motorized bicycle or moped, or a bicycle with an attached motor, except an electric bicycle as described in subdivision (a) of Section 312.5.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12804.9",
+          "section": "Cal. Veh. Code § 12804.9 (version amended by Stats. 2025, Ch. 16, Sec. 3, in effect until Jan. 1, 2029), license class paragraph (5)(A)"
+        },
+        {
+          "quote": "Persons holding a class M1 license or endorsement may operate vehicles included in class M2 without further examination.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12804.9",
+          "section": "Cal. Veh. Code § 12804.9, paragraph (5)(B) (same version)"
+        },
+        {
+          "quote": "You must have a motorcycle license (M1 or M2) to drive a moped.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Mopeds)"
+        }
+      ]
+    },
+    "insurance_required": {
+      "value": true,
+      "evidence": [
+        {
+          "quote": "You do not need insurance to register a moped, but you do need special license plates and an identification card, along with a one-time $23 registration fee.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Mopeds)"
+        },
+        {
+          "quote": "(a) All drivers and all owners of a motor vehicle shall at all times be able to establish financial responsibility pursuant to Section 16021, and shall at all times carry in the vehicle evidence of the form of financial responsibility in effect for the vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=16020",
+          "section": "Cal. Veh. Code § 16020(a)"
+        },
+        {
+          "quote": "(a) A “motor vehicle” is a vehicle that is self-propelled.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=415",
+          "section": "Cal. Veh. Code § 415(a)"
+        }
+      ],
+      "note": "Ruling (2026-11-27): shown as required to ride. Insurance is not needed to register (DMV), but § 16020(a) covers all drivers of a 'motor vehicle', and a moped is self-propelled (§ 415(a)). This is the cautious reading; no sentence states it directly."
+    },
+    "minimum_age": {
+      "value": 16,
+      "evidence": [
+        {
+          "quote": "You must be at least 16 years old or older to drive a moped, and you must wear a helmet while you ride.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Mopeds)"
+        },
+        {
+          "quote": "(a) A person shall obtain an instruction permit issued pursuant to this section before operating, or being issued a class M1 or M2 driver’s license to operate, a two-wheel motorcycle, motor-driven cycle, motorized bicycle, moped, or bicycle with an attached motor.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12509.5",
+          "section": "Cal. Veh. Code § 12509.5(a)"
+        },
+        {
+          "quote": "(1) If age 15 years and 6 months or older, but under the age of 18 years, the applicant shall meet all of the following requirements:(A) Have a valid class C license or complete driver education and training pursuant to paragraph (3) of subdivision (a) of Section 12814.6.(B) Successfully complete a motorcyclist safety program that is operated pursuant to Article 2 (commencing with Section 2930) of Chapter 5 of Division 2.(C) Pass the motorcycle driver’s written exam.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12509.5",
+          "section": "Cal. Veh. Code § 12509.5(a)(1)"
+        },
+        {
+          "quote": "(c) A person issued an instruction permit pursuant to this section shall not operate a two-wheel motorcycle, motor-driven cycle, motorized bicycle, moped, or bicycle with an attached motor during the hours of darkness, shall stay off any freeways that have full control of access and have no crossings at grade, and shall not carry any passenger except an instructor licensed under Chapter 1 (commencing with Section 11100) of Division 5 or a qualified instructor as defined in Section 41907 of the Education Code.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12509.5",
+          "section": "Cal. Veh. Code § 12509.5(c)"
+        }
+      ],
+      "note": "16 to hold the M2/M1 license (DMV; provisional licenses start at 16 under § 12814.6(a)). Condition: under § 12509.5 a person 15 years 6 months or older can get a motorcycle/moped instruction permit (requires driver ed or a class C license, a motorcyclist safety course, and the written exam), and a permit holder may not ride in darkness, on full-access-controlled freeways, or with passengers other than an instructor. Cy's ruling (2026-11-27): show the DMV's age of 16. § 12509.5 permit riding from 15 years 6 months is noted here but not shown as the minimum age."
+    },
+    "helmet": {
+      "value": "everyone (driver and passengers)",
+      "evidence": [
+        {
+          "quote": "(a) A driver and any passenger shall wear a safety helmet meeting requirements established pursuant to Section 27802 when riding on a motorcycle, motor-driven cycle, or motorized bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=27803",
+          "section": "Cal. Veh. Code § 27803(a)"
+        },
+        {
+          "quote": "(d) This section applies to persons who are riding on motorcycles, motor-driven cycles, or motorized bicycles operated on the highways.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=27803",
+          "section": "Cal. Veh. Code § 27803(d)"
+        },
+        {
+          "quote": "You must be at least 16 years old or older to drive a moped, and you must wear a helmet while you ride.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Mopeds)"
+        }
+      ],
+      "note": "§ 27803 applies on highways."
+    }
+  },
+  "motorcycle": {
+    "registration_required": {
+      "value": true,
+      "evidence": [
+        {
+          "quote": "(a) (1) A person shall not drive, move, or leave standing upon a highway, or in an offstreet public parking facility, any motor vehicle, trailer, semitrailer, pole or pipe dolly, or logging dolly, unless it is registered and the appropriate fees have been paid under this code or registered under the permanent trailer identification program, except that an off-highway motor vehicle which displays an identification plate or device issued by the department pursuant to Section 38010 may be driven, moved, or left standing in an offstreet public parking facility without being registered or paying registration fees.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=4000",
+          "section": "Cal. Veh. Code § 4000(a)(1)"
+        },
+        {
+          "quote": "(a) Except as otherwise provided in subdivision (b), a motor vehicle specified in subdivision (b) of Section 38012 that is not registered under this code because it is to be operated or used exclusively off the highways, except as provided in this division, shall display an identification plate or device issued by the department.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38010",
+          "section": "Cal. Veh. Code § 38010(a)"
+        },
+        {
+          "quote": "OHVs such as all-terrain vehicles, trail bikes, racing motorcycles, electric motorcycles (eMoto), dune buggies, and snowmobiles do not require regular vehicle registration, but they must display an ID plate or placard issued by DMV.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/register-an-off-highway-vehicle-ohv/",
+          "section": "DMV: Off-Highway Vehicle Registration"
+        },
+        {
+          "quote": "Electric Motorcylces (eMotos) are off-highway electric vehicles that are subject to off-highway vehicle registration and must display an OHV permit or plate.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Miniature Motorcycles, Electric Motorcycles & Motorized Scooters) [typo 'Motorcylces' is on the DMV page]"
+        }
+      ],
+      "note": "Required for use on highways (§ 4000). A motorcycle used exclusively off highway, including an eMoto, instead needs a DMV off-highway identification plate (§ 38010(a), § 38012(b)(1),(6))."
+    },
+    "license_required": {
+      "value": "M1",
+      "evidence": [
+        {
+          "quote": "(4) Class M1. A two-wheel motorcycle or a motor-driven cycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12804.9",
+          "section": "Cal. Veh. Code § 12804.9 (version amended by Stats. 2025, Ch. 16, Sec. 3, in effect until Jan. 1, 2029), license class paragraph (4)"
+        },
+        {
+          "quote": "(i) A person under 21 years of age shall not be issued a class M1 or M2 license or endorsement unless the person provides evidence satisfactory to the department of completion of a novice motorcycle safety training program that is operated pursuant to Article 2 (commencing with Section 2930) of Chapter 5 of Division 2.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12804.9",
+          "section": "Cal. Veh. Code § 12804.9(i) (same version)"
+        }
+      ],
+      "note": "Under 21 must also complete a CHP-run novice motorcycle safety training program."
+    },
+    "insurance_required": {
+      "value": true,
+      "evidence": [
+        {
+          "quote": "(a) A “motorcycle” is a motor vehicle having a seat or saddle for the use of the rider, designed to travel on not more than three wheels in contact with the ground.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=400",
+          "section": "Cal. Veh. Code § 400(a)"
+        },
+        {
+          "quote": "(a) All drivers and all owners of a motor vehicle shall at all times be able to establish financial responsibility pursuant to Section 16021, and shall at all times carry in the vehicle evidence of the form of financial responsibility in effect for the vehicle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=16020",
+          "section": "Cal. Veh. Code § 16020(a)"
+        }
+      ],
+      "note": "A motorcycle is a 'motor vehicle' (§ 400(a)); § 16020(a) requires all drivers and owners of a motor vehicle to be able to establish financial responsibility."
+    },
+    "minimum_age_license": {
+      "value": 16,
+      "evidence": [
+        {
+          "quote": "(a) Except as provided in Section 12814.7, a driver’s license issued to a person at least 16 years of age but under 18 years of age shall be issued pursuant to the provisional licensing program contained in this section.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12814.6",
+          "section": "Cal. Veh. Code § 12814.6(a)"
+        },
+        {
+          "quote": "(b) A person described in paragraph (1) or (2) of subdivision (a) shall hold an instruction permit issued pursuant to this section for a minimum of six months before being issued a class M1 or M2 license.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12509.5",
+          "section": "Cal. Veh. Code § 12509.5(b)"
+        },
+        {
+          "quote": "If you are under 21 years of age, you need to hold a motorcycle instruction permit for at least six months AND complete a California Motorcyclist Training Course before you can apply for a motorcycle DL.",
+          "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/motorcycle-licenses/",
+          "section": "DMV: Motorcycle Licenses (…if You're Under 21 Years of Age)"
+        }
+      ],
+      "note": "Ruling (2026-11-27): 16, labeled as worked out, not stated. Provisional licenses start at 16 (§ 12814.6(a)), and an applicant under 21 must hold the motorcycle permit for six months first (§ 12509.5(b)); the permit starts at 15 years 6 months.",
+      "computed": true
+    },
+    "minimum_age_permit": {
+      "value": 15.5,
+      "evidence": [
+        {
+          "quote": "(1) If age 15 years and 6 months or older, but under the age of 18 years, the applicant shall meet all of the following requirements:(A) Have a valid class C license or complete driver education and training pursuant to paragraph (3) of subdivision (a) of Section 12814.6.(B) Successfully complete a motorcyclist safety program that is operated pursuant to Article 2 (commencing with Section 2930) of Chapter 5 of Division 2.(C) Pass the motorcycle driver’s written exam.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12509.5",
+          "section": "Cal. Veh. Code § 12509.5(a)(1)"
+        }
+      ],
+      "note": "15 years 6 months, with driver ed/training (or class C license), a motorcyclist safety program, and the written exam."
+    },
+    "helmet": {
+      "value": "everyone (driver and passengers) on highways",
+      "evidence": [
+        {
+          "quote": "(a) A driver and any passenger shall wear a safety helmet meeting requirements established pursuant to Section 27802 when riding on a motorcycle, motor-driven cycle, or motorized bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=27803",
+          "section": "Cal. Veh. Code § 27803(a)"
+        },
+        {
+          "quote": "(d) This section applies to persons who are riding on motorcycles, motor-driven cycles, or motorized bicycles operated on the highways.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=27803",
+          "section": "Cal. Veh. Code § 27803(d)"
+        }
+      ],
+      "note": "Off-highway: § 38505 helmet rule found is written for all-terrain vehicles only; no helmet rule for off-highway motorcycles found (see missing).",
+      "off_highway": {
+        "value": "unknown",
+        "note": "Ruling (2026-11-27): show 'unknown', not 'no rule'. §§ 38503–38505 must be checked before publishing."
+      }
+    },
+    "e_moto_note": {
+      "value": "Sur-Ron/Talaria-style bikes are 'off-highway electric motorcycles (eMotos)': OHV ID plate required to ride on public off-highway lands; not street-legal without regular registration",
+      "evidence": [
+        {
+          "quote": "An “off-highway electric motorcycle,” commonly referred to as an eMoto, is an off-highway motorcycle subject to identification under this code that meets all of the following requirements:(a) Is designed by the manufacturer for operation primarily off the highway.(b) Is powered by an electric motor for which a motor number is not required.(c) Has handlebars for steering control.(d) Has a straddle seat provided by the manufacturer.(e) Has two wheels.(f) Is not equipped with pedals from the manufacturer.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=436.1",
+          "section": "Cal. Veh. Code § 436.1 (added by SB 586, Stats. 2025, Ch. 588, effective Jan. 1, 2026)"
+        },
+        {
+          "quote": "(6) An off-highway electric motorcycle as defined in Section 436.1.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38012",
+          "section": "Cal. Veh. Code § 38012(b)(6)"
+        },
+        {
+          "quote": "(a) Except as otherwise provided in subdivision (b), a motor vehicle specified in subdivision (b) of Section 38012 that is not registered under this code because it is to be operated or used exclusively off the highways, except as provided in this division, shall display an identification plate or device issued by the department.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38010",
+          "section": "Cal. Veh. Code § 38010(a)"
+        },
+        {
+          "quote": "(a) (1) A person shall not drive, move, or leave standing upon a highway, or in an offstreet public parking facility, any motor vehicle, trailer, semitrailer, pole or pipe dolly, or logging dolly, unless it is registered and the appropriate fees have been paid under this code or registered under the permanent trailer identification program, except that an off-highway motor vehicle which displays an identification plate or device issued by the department pursuant to Section 38010 may be driven, moved, or left standing in an offstreet public parking facility without being registered or paying registration fees.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=4000",
+          "section": "Cal. Veh. Code § 4000(a)(1)"
+        },
+        {
+          "quote": "Electric Motorcylces (eMotos) are off-highway electric vehicles that are subject to off-highway vehicle registration and must display an OHV permit or plate.",
+          "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/motorcycles-mopeds-and-scooters/",
+          "section": "DMV: Motorcycles, Mopeds, and Scooters (Miniature Motorcycles, Electric Motorcycles & Motorized Scooters) [typo 'Motorcylces' is on the DMV page]"
+        }
+      ]
+    },
+    "minimum_age_off_highway": {
+      "value": "unknown",
+      "note": "Ruling (2026-11-27): show 'unknown', not 'no rule'. §§ 38503–38504 must be checked before publishing."
+    }
+  },
+  "where_to_ride": {
+    "ebike_class_1": {
+      "streets": {
+        "value": "allowed",
+        "evidence": [
+          {
+            "quote": "(b) A person riding an electric bicycle, as defined in this section, is subject to Article 4 (commencing with Section 21200) of Chapter 1 of Division 11.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+            "section": "Cal. Veh. Code § 312.5(b)"
+          },
+          {
+            "quote": "(a) (1) A person riding a bicycle or operating a pedicab upon a highway has all the rights and is subject to all the provisions applicable to the driver of a vehicle by this division, including, but not limited to, provisions concerning driving under the influence of alcoholic beverages or drugs, and by Division 10 (commencing with Section 20000), Section 27400, Division 16.7 (commencing with Section 39000), Division 17 (commencing with Section 40000.1), and Division 18 (commencing with Section 42000), except those provisions which by their very nature can have no application.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21200",
+            "section": "Cal. Veh. Code § 21200(a)(1)"
+          }
+        ],
+        "note": "Same rights and duties as a bicycle. Condition: Caltrans/local authorities may restrict bicycles on freeways/expressways (§ 21960)."
+      },
+      "bike_lanes": {
+        "value": "allowed",
+        "evidence": [
+          {
+            "quote": "An electric bicycle is a bicycle.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=231",
+            "section": "Cal. Veh. Code § 231"
+          },
+          {
+            "quote": "(a) Whenever a bicycle lane has been established on a roadway pursuant to Section 21207, any person operating a bicycle upon the roadway at a speed less than the normal speed of traffic moving in the same direction at that time shall ride within the bicycle lane, except that the person may move out of the lane under any of the following situations:",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21208",
+            "section": "Cal. Veh. Code § 21208(a)"
+          }
+        ],
+        "note": "An e-bike is a bicycle; bicycles slower than traffic must use an established bike lane, with listed exceptions."
+      },
+      "bike_paths_multi_use": {
+        "value": "allowed unless locally/state-park restricted",
+        "evidence": [
+          {
+            "quote": "(c) The Department of Parks and Recreation may prohibit the operation of an electric bicycle or any class of electric bicycle on any bicycle path or trail within the department’s jurisdiction.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21207.5",
+            "section": "Cal. Veh. Code § 21207.5(c)"
+          },
+          {
+            "quote": "This chapter does not prevent local authorities, by ordinance, from regulating the registration of bicycles and the parking and operation of bicycles on pedestrian or bicycle facilities, provided such regulation is not in conflict with the provisions of this code.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21206",
+            "section": "Cal. Veh. Code § 21206"
+          }
+        ],
+        "note": "No statewide ban (the § 21207.5(a) ban covers motorized bicycles only). Conditions: State Parks may ban any e-bike class on its paths; local ordinances may regulate operation on bicycle facilities."
+      },
+      "trails": {
+        "value": null,
+        "evidence": [
+          {
+            "quote": "(b) The local authority or governing body of a public agency having jurisdiction over an equestrian trail, or hiking or recreational trail, may prohibit, by ordinance, the operation of an electric bicycle or any class of electric bicycle on that trail.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21207.5",
+            "section": "Cal. Veh. Code § 21207.5(b)"
+          }
+        ],
+        "note": "not decided by state law. Local authority/agency over an equestrian, hiking or recreational trail may prohibit any class of e-bike by ordinance; otherwise access is up to the land manager."
+      },
+      "private_land_with_permission": {
+        "value": "no state rule",
+        "evidence": [
+          {
+            "quote": "The provisions of this division refer exclusively to the operation of vehicles upon the highways, unless a different place is specifically referred to.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21001",
+            "section": "Cal. Veh. Code § 21001"
+          },
+          {
+            "quote": "(a) A person under 18 years of age shall not operate a bicycle, a nonmotorized scooter, or a skateboard, wear in-line or roller skates, or ride upon a bicycle, nonmotorized scooter, or skateboard as a passenger upon a street, bikeway, as defined in Section 890.4 of the Streets and Highways Code, or any other public bicycle path or trail unless they are wearing a properly fitted and fastened bicycle helmet that meets the standards of either the American Society for Testing and Materials (ASTM) or the United States Consumer Product Safety Commission (CPSC), or a standard subsequently established by those entities.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21212",
+            "section": "Cal. Veh. Code § 21212(a)"
+          }
+        ],
+        "note": "Rules of the road apply on highways; helmet rules apply on streets, bikeways and public paths/trails."
+      }
+    },
+    "ebike_class_2": "same as ebike_class_1",
+    "ebike_class_3": {
+      "same_as": "ebike_class_1",
+      "note": "Same places as class 1/2 (AB 1909, 2022, version of § 21207.5 has no class 3 path ban); riders must be 16+ and wear a helmet (§ 21213)."
+    },
+    "moped": {
+      "streets": {
+        "value": "allowed when plated and driver licensed",
+        "evidence": [
+          {
+            "quote": "Motorized bicycles (mopeds) must be licensed before they are operated or moved upon a highway.",
+            "url": "https://www.dmv.ca.gov/portal/handbook/vehicle-industry-registration-procedures-manual-2/special-plates/motorized-bicycles-moped-license-plates/",
+            "section": "DMV Vehicle Industry Registration Procedures Manual § 21.160 (VC §§5030-5039)"
+          },
+          {
+            "quote": "A person shall not operate a motorized bicycle wherever that prohibition or restriction is in force.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21960",
+            "section": "Cal. Veh. Code § 21960(a)"
+          }
+        ],
+        "note": "Condition: Caltrans/local authorities may prohibit mopeds on freeways/expressways; permit holders must stay off full-access-controlled freeways (§ 12509.5(c))."
+      },
+      "bike_lanes": {
+        "value": "allowed",
+        "evidence": [
+          {
+            "quote": "(b) This section does not prohibit the use of a motorized bicycle in a bicycle lane, pursuant to Section 21207.5, at a speed no greater than is reasonable or prudent, having due regard for visibility, traffic conditions, and the condition of the roadway surface of the bicycle lane, and in a manner which does not endanger the safety of bicyclists.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21209",
+            "section": "Cal. Veh. Code § 21209(b)"
+          },
+          {
+            "quote": "(a) Notwithstanding Sections 21207 and 23127 of this code, or any other law, a motorized bicycle shall not be operated on a bicycle path or trail, bikeway, bicycle lane established pursuant to Section 21207, equestrian trail, or hiking or recreational trail, unless it is within or adjacent to a roadway or unless the local authority or the governing body of a public agency having jurisdiction over the path or trail permits, by ordinance, that operation.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21207.5",
+            "section": "Cal. Veh. Code § 21207.5(a)"
+          }
+        ],
+        "note": "Bike lanes are within the roadway; ride at a reasonable/prudent speed without endangering bicyclists. Ruling (2026-11-27): 'allowed' kept; a bike lane is read as part of the roadway, which satisfies the 'within or adjacent to a roadway' exception in § 21207.5(a)."
+      },
+      "bike_paths_multi_use": {
+        "value": "prohibited unless adjacent to roadway or allowed by local ordinance",
+        "evidence": [
+          {
+            "quote": "(a) Notwithstanding Sections 21207 and 23127 of this code, or any other law, a motorized bicycle shall not be operated on a bicycle path or trail, bikeway, bicycle lane established pursuant to Section 21207, equestrian trail, or hiking or recreational trail, unless it is within or adjacent to a roadway or unless the local authority or the governing body of a public agency having jurisdiction over the path or trail permits, by ordinance, that operation.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21207.5",
+            "section": "Cal. Veh. Code § 21207.5(a)"
+          }
+        ]
+      },
+      "trails": {
+        "value": "prohibited unless allowed by local ordinance",
+        "evidence": [
+          {
+            "quote": "(a) Notwithstanding Sections 21207 and 23127 of this code, or any other law, a motorized bicycle shall not be operated on a bicycle path or trail, bikeway, bicycle lane established pursuant to Section 21207, equestrian trail, or hiking or recreational trail, unless it is within or adjacent to a roadway or unless the local authority or the governing body of a public agency having jurisdiction over the path or trail permits, by ordinance, that operation.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21207.5",
+            "section": "Cal. Veh. Code § 21207.5(a)"
+          }
+        ],
+        "note": "Covers equestrian, hiking and recreational trails."
+      },
+      "private_land_with_permission": {
+        "value": "no state rule",
+        "evidence": [
+          {
+            "quote": "The provisions of this division refer exclusively to the operation of vehicles upon the highways, unless a different place is specifically referred to.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21001",
+            "section": "Cal. Veh. Code § 21001"
+          }
+        ]
+      }
+    },
+    "motorcycle": {
+      "streets": {
+        "value": "allowed when registered and driver licensed",
+        "evidence": [
+          {
+            "quote": "(a) (1) A person shall not drive, move, or leave standing upon a highway, or in an offstreet public parking facility, any motor vehicle, trailer, semitrailer, pole or pipe dolly, or logging dolly, unless it is registered and the appropriate fees have been paid under this code or registered under the permanent trailer identification program, except that an off-highway motor vehicle which displays an identification plate or device issued by the department pursuant to Section 38010 may be driven, moved, or left standing in an offstreet public parking facility without being registered or paying registration fees.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=4000",
+            "section": "Cal. Veh. Code § 4000(a)(1)"
+          },
+          {
+            "quote": "(4) Class M1. A two-wheel motorcycle or a motor-driven cycle.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12804.9",
+            "section": "Cal. Veh. Code § 12804.9 (version amended by Stats. 2025, Ch. 16, Sec. 3, in effect until Jan. 1, 2029), license class paragraph (4)"
+          }
+        ],
+        "note": "eMotos with only an OHV ID plate are not registered for highway use."
+      },
+      "bike_lanes": {
+        "value": "prohibited (except to park, enter/leave roadway, or prepare for a turn within 200 ft)",
+        "evidence": [
+          {
+            "quote": "(a) No person shall drive a motor vehicle in a bicycle lane established on a roadway pursuant to Section 21207 except as follows:(1) To park where parking is permitted.(2) To enter or leave the roadway.(3) To prepare for a turn within a distance of 200 feet from the intersection.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21209",
+            "section": "Cal. Veh. Code § 21209(a)"
+          }
+        ]
+      },
+      "bike_paths_multi_use": {
+        "value": null,
+        "evidence": [
+          {
+            "quote": "No person shall operate an unauthorized motor vehicle on any state, county, city, private, or district hiking or horseback riding trail or bicycle path that is clearly marked by an authorized agent or owner with signs at all entrances and exits and at intervals of not more than one mile indicating no unauthorized motor vehicles are permitted on the hiking or horseback riding trail or bicycle path, except bicycle paths which are contiguous or adjacent to a roadway dedicated solely to motor vehicle use.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=23127",
+            "section": "Cal. Veh. Code § 23127"
+          }
+        ],
+        "note": "not decided by state law as a general rule. § 23127 bars unauthorized motor vehicles on bicycle paths and hiking/horseback trails only where the path is signed as required."
+      },
+      "trails": {
+        "value": null,
+        "evidence": [
+          {
+            "quote": "(a) Except as otherwise provided in subdivision (b), a motor vehicle specified in subdivision (b) of Section 38012 that is not registered under this code because it is to be operated or used exclusively off the highways, except as provided in this division, shall display an identification plate or device issued by the department.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38010",
+            "section": "Cal. Veh. Code § 38010(a)"
+          },
+          {
+            "quote": "(a) Except as otherwise provided, this division applies to off-highway motor vehicles, as defined in Section 38006, on lands, other than a highway, that are open and accessible to the public, including any land acquired, developed, operated, or maintained, in whole or in part, with money from the Off-Highway Vehicle Trust Fund, except private lands under the immediate control of the owner or his or her agent where permission is required and has been granted to operate a motor vehicle.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38001",
+            "section": "Cal. Veh. Code § 38001(a)"
+          },
+          {
+            "quote": "OHVs such as all-terrain vehicles, trail bikes, racing motorcycles, electric motorcycles (eMoto), dune buggies, and snowmobiles do not require regular vehicle registration, but they must display an ID plate or placard issued by DMV.",
+            "url": "https://www.dmv.ca.gov/portal/vehicle-registration/new-registration/register-an-off-highway-vehicle-ohv/",
+            "section": "DMV: Off-Highway Vehicle Registration"
+          }
+        ],
+        "note": "not decided by state law; trail access is up to land managers. On public off-highway lands the bike must carry a DMV OHV ID plate (or be registered)."
+      },
+      "private_land_with_permission": {
+        "value": "no state rule",
+        "evidence": [
+          {
+            "quote": "(a) Except as otherwise provided, this division applies to off-highway motor vehicles, as defined in Section 38006, on lands, other than a highway, that are open and accessible to the public, including any land acquired, developed, operated, or maintained, in whole or in part, with money from the Off-Highway Vehicle Trust Fund, except private lands under the immediate control of the owner or his or her agent where permission is required and has been granted to operate a motor vehicle.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38001",
+            "section": "Cal. Veh. Code § 38001(a)"
+          },
+          {
+            "quote": "The provisions of this division refer exclusively to the operation of vehicles upon the highways, unless a different place is specifically referred to.",
+            "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21001",
+            "section": "Cal. Veh. Code § 21001"
+          }
+        ],
+        "note": "The off-highway vehicle division excludes private land under the owner's control where permission has been granted."
+      }
+    }
+  },
+  "pending_changes": [
+    {
+      "bill": "SB 1167 (Blakespear), Stats. 2026, Ch. 846",
+      "signed": "2026-09-30",
+      "start_date": "2027-01-01",
+      "start_date_note": "Not stated in one sentence; inferred from the bill's own text conditioning sections on bills that 'become effective on or before January 1, 2027'. Some parts (e.g. Health & Safety Code § 26303) become operative Jan. 1, 2028. Verify. Ruling (2026-11-27): Jan 1, 2027 accepted: California's default start date for a bill without an urgency clause; none was found in the bill text.",
+      "summary": "Renames 'motorized bicycle' to 'moped' and redefines it as highway-designed, FMVSS-compliant, 17-digit VIN, under 4 gross bhp (3,000 W), max 30 mph; redefines motor-driven cycle to include electric motors of 5 gross bhp (3,750 W) or less; bars riding 2-/3-wheel electric devices that exceed 20 mph on motor alone on highways unless they fit a defined, authorized vehicle class.",
+      "evidence": [
+        {
+          "quote": "(a) (1) A “moped” is a two-wheeled or three-wheeled device that has an electric motor or an internal combustion engine that produces less than 4 gross brake horsepower (3,000 watts), is capable of propelling the device at a maximum speed of not more than 30 miles per hour on level ground, and is designed for highway use.",
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1167",
+          "section": "SB 1167 Sec. 10, amending Veh. Code § 406"
+        },
+        {
+          "quote": "(a) (1) A “motor-driven cycle” is any motorcycle propelled by an internal combustion engine that displaces less than 150 cubic centimeters, or by an electric motor that produces 5 gross brake horsepower (3,750 watts) or less, and is designed for highway use.",
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1167",
+          "section": "SB 1167 Sec. 9, amending Veh. Code § 405"
+        },
+        {
+          "quote": "Notwithstanding any other law, a person shall not operate a two-wheeled or three-wheeled device powered by an electric motor that is capable of propelling the device at a speed greater than 20 miles per hour on level ground on a highway or public right-of-way when powered solely by the motor unless the device meets a definition of a class of motor vehicle device that is explicitly defined in Division 1 (commencing with Section 100), complies with all applicable requirements for that motor vehicle, and is explicitly authorized for use on a highway or public right-of-way",
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1167",
+          "section": "SB 1167 Sec. 42, amending Veh. Code § 23135 [sentence continues past this point on the bill page; quote stops mid-sentence]"
+        }
+      ],
+      "status_url": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260SB1167"
+    },
+    {
+      "bill": "AB 2346 (Wilson), Stats. 2026, Ch. 842",
+      "signed": "2026-09-30",
+      "start_date": "2027-01-01",
+      "start_date_note": "Inferred; digest refers to limits 'established prior to January 1, 2027'. Equipment rules apply to e-bikes made/sold on or after Jan. 1, 2029. Ruling (2026-11-27): Jan 1, 2027 accepted: California's default start date for a bill without an urgency clause; none was found in the bill text.",
+      "summary": "Lets local authorities set 10/15/20 mph limits on bicycle paths and multiuse trails (with signs); sets 10 mph prima facie limit on sidewalks; requires speedometers on class 2 and lamps on all e-bikes made/sold from 2029; point-of-sale disclosure recommending under-16 riders stay at or below 15 mph.",
+      "evidence": [
+        {
+          "quote": "This bill would authorize a local authority to set a speed limit on a bicycle path of 10, 15, or 20 miles an hour or on a multiuse trail to 10, 15, or 20 miles per hour, as specified, subject to specified signage requirements.",
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB2346",
+          "section": "AB 2346 Legislative Counsel's Digest (2)"
+        },
+        {
+          "quote": "This bill would require all class 2 electric bicycles manufactured, sold, or offered for sale on or after January 1, 2029, to be equipped with a speedometer.",
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB2346",
+          "section": "AB 2346 Legislative Counsel's Digest (1)"
+        }
+      ],
+      "status_url": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260AB2346"
+    },
+    {
+      "bill": "AB 2595 (Papan), Stats. 2026, Ch. 843",
+      "signed": "2026-09-30",
+      "start_date": "2027-01-01",
+      "start_date_note": "Inferred default effective date for a 2026 non-urgency statute; not stated on the bill page. Verify. Ruling (2026-11-27): Jan 1, 2027 accepted: California's default start date for a bill without an urgency clause; none was found in the bill text.",
+      "summary": "San Mateo Electric Bicycle Safety Pilot Program: lets San Mateo County local authorities ban riders under 12 from class 1 and 2 e-bikes, until Jan. 1, 2031.",
+      "evidence": [
+        {
+          "quote": "This bill, the San Mateo Electric Bicycle Safety Pilot Program, would, until January 1, 2031, authorize a local authority within the County of San Mateo, or the County of San Mateo in unincorporated areas, to adopt an ordinance or resolution that would prohibit a person under 12 years of age from operating a class 1 or 2 electric bicycle.",
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB2595",
+          "section": "AB 2595 Legislative Counsel's Digest"
+        }
+      ],
+      "status_url": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260AB2595"
+    },
+    {
+      "bill": "Veh. Code § 12804.9 later version (SB 128, Stats. 2025, Ch. 16, Sec. 4)",
+      "start_date": "2029-01-01",
+      "summary": "Leginfo lists a second version of § 12804.9 operative Jan. 1, 2029. Its content was not reviewed. Ruling (2026-11-27): keep as pending; review its content before Jan 1, 2029.",
+      "evidence": [
+        {
+          "quote": "(k) This section shall remain in effect only until January 1, 2029, and as of that date is repealed.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=12804.9",
+          "section": "Cal. Veh. Code § 12804.9(k) (current version)"
+        }
+      ]
+    }
+  ],
+  "recent_changes_already_in_force": [
+    {
+      "bill": "SB 586 (Jones), Stats. 2025, Ch. 588, effective Jan. 1, 2026",
+      "summary": "Defines 'off-highway electric motorcycle' (eMoto) and makes it an off-highway motor vehicle needing an OHV ID plate.",
+      "evidence": [
+        {
+          "quote": "An “off-highway electric motorcycle,” commonly referred to as an eMoto, is an off-highway motorcycle subject to identification under this code that meets all of the following requirements:(a) Is designed by the manufacturer for operation primarily off the highway.(b) Is powered by an electric motor for which a motor number is not required.(c) Has handlebars for steering control.(d) Has a straddle seat provided by the manufacturer.(e) Has two wheels.(f) Is not equipped with pedals from the manufacturer.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=436.1",
+          "section": "Cal. Veh. Code § 436.1 (added by SB 586, Stats. 2025, Ch. 588, effective Jan. 1, 2026)"
+        },
+        {
+          "quote": "(6) An off-highway electric motorcycle as defined in Section 436.1.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=38012",
+          "section": "Cal. Veh. Code § 38012(b)(6)"
+        }
+      ]
+    },
+    {
+      "bill": "AB 545 (Davies), Stats. 2025, Ch. 37, effective Jan. 1, 2026",
+      "summary": "Bans selling a product, device, or app that modifies an e-bike's speed so it no longer meets the e-bike definition.",
+      "evidence": [
+        {
+          "quote": "(e) A person shall not sell a product, device, or application that can modify the speed capability of an electric bicycle such that it no longer meets the definition of an electric bicycle under subdivision (a) of Section 312.5.",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+          "section": "Cal. Veh. Code § 24016(e)"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "field": "statute_current_through",
+      "why": "No 'current through' date shown on leginfo code pages."
+    },
+    {
+      "field": "motorcycle.helmet (off-highway)",
+      "why": "§ 27803 applies on highways; § 38505 covers all-terrain vehicles only. No helmet rule for off-highway motorcycles/eMotos found in the sections checked. Shown as 'unknown' until checked (ruling 2026-11-27)."
+    },
+    {
+      "field": "motorcycle/e-moto minimum age for off-highway riding",
+      "why": "§§ 38503–38504 set age rules for all-terrain vehicles only; no age rule for off-highway motorcycles or eMotos found in the sections checked. Shown as 'unknown' until checked (ruling 2026-11-27)."
+    },
+    {
+      "field": "where_to_ride.motorcycle.bike_paths_multi_use",
+      "why": "Only the signed-path rule in § 23127 was found."
+    },
+    {
+      "field": "where_to_ride.*.trails",
+      "why": "Left to land managers / local ordinance; see notes."
+    }
+  ],
+  "verifier_flags": [
+    "Quotes were extracted from leginfo/dmv.ca.gov pages with whitespace collapsed; paragraph breaks between subdivisions (e.g. '(1) ...(2)') may appear run together.",
+    "§ 12804.9 has two versions on leginfo; the URL opens a chooser. Quotes are from the version amended by Stats. 2025, Ch. 16, Sec. 3 (in effect until Jan. 1, 2029).",
+    "Subdivision letters for the § 12804.9 license-class paragraphs were not confirmed; cited by paragraph number.",
+    "DMV motorcycle-license page says riders over 21 don't need an instruction permit, while § 12509.5(a) reads as requiring one for all ages (21+: written exam only). Not relevant to minors but noted.",
+    "The DMV Vehicle Industry Registration Procedures Manual quote (moped must be licensed before operated on a highway) was read via web search result, not opened in the browser.",
+    "Start dates for 2026 bills are inferred (see each start_date_note)."
+  ],
+  "rulings": {
+    "date": "2026-11-27",
+    "by": "Cy ruled on 1 and delegated 2-12 to Claude's recommendations from the check session.",
+    "rulings": [
+      "1. Moped minimum age: DMV's 16 (Cy).",
+      "2. Pedal-less Sur-Ron types are eMotos (off-highway, OHV plate). Pedal bikes over 750 W or built/modified past 20 mph on motor alone are not e-bikes (§ 312.5(d)): moped if under 4 gross bhp and 30 mph max, otherwise motorcycle. Pocket bikes: not street-legal. Motorized scooters: out of scope.",
+      "3. Mopeds in bike lanes: allowed.",
+      "4. All five category mappings confirmed.",
+      "5. Class 1 and 2 minimum age: 'none statewide' with the local-option caveat.",
+      "6. Off-highway e-moto helmet and age: 'unknown' until §§ 38503–38505 are checked.",
+      "7. Motorcycle license age: 16, labeled as worked out; § 12512 dropped.",
+      "8. Moped insurance: required to ride (cautious reading).",
+      "9. 2026 bills start Jan 1, 2027; later-operative parts of SB 1167 noted.",
+      "10. § 12804.9 2029 version: pending, review before 2029.",
+      "11. E-bike insurance: not required, all three classes (§ 24016(b)).",
+      "12. DMV motorcycle-license URL updated to the redirected page."
+    ],
+    "status": "Not yet verified. Needs, in a fresh session: (a) a check of §§ 38503–38505 for off-highway age and helmet rules; (b) an independent check of facts added or changed today: category_mapping.not_electric_bicycles, category_mapping.pocket_bike, ebike_class_1/2/3.insurance_required, moped.insurance_required, motorcycle.minimum_age_license. Rulings 2-12 were made by the session that ran the check, at Cy's direction; Cy may want to review 6 and 8."
+  }
+}
