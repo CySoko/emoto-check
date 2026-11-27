@@ -17,7 +17,7 @@
 
 ## Where work stopped
 
-Setup is finished and on `main`. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now. The first parent session is sorted. Loop 1's deliverable is being drafted with Cy in conversation; nothing is written to `3_DELIVERABLE.md` yet.
+Setup is finished and on `main`. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now. The first parent session is sorted. Loop 1's deliverable is being drafted with Cy in conversation; nothing is written to `3_DELIVERABLE.md` yet. Cy has the Claude in Chrome prompts in `docs/chrome-prompts.md` to draft and independently check Colorado, California and New Jersey from official sources, then to find test listings. Their results come back to the session or land in INBOX, and go into `data/laws.json` only once docs 3 and 4 exist.
 
 ## Next action
 
