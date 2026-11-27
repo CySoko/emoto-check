@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 26, 2026, at the end of the setup session.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 26, 2026, after the first parent session.*
 
 ## Done
 
@@ -12,14 +12,15 @@
 - [x] `CLAUDE.md` opens and closes every session through `loop/ACTIVE`.
 - [x] Setup merged into `main` on Nov 26.
 - [x] Parent session guide written (Google Doc "Parent session guide" in the Frameline folder in Cy's Drive).
+- [x] First parent session run on Nov 26: Daniel, on the live site, with a Talaria X3 Facebook listing, Colorado, age 16. Cy's source notes (transcript, handwritten notes, screenshots) are the Google Doc "Daniel Sokolov Prototype 1 Interview" in the Frameline folder. The consolidated write-up is the Google Doc "Parent session 1: Daniel (Nov 26)" in INBOX, linked under New in the INBOX notes doc.
 
 ## Where work stopped
 
-Setup is finished and on `main`. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now.
+Setup is finished and on `main`. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now. The first parent session's write-up is in INBOX and hasn't been sorted.
 
 ## Next action
 
-Cy runs the first real parent session on Nov 26 or 27, using the Parent session guide, on the live site as it is (Colorado). His notes land in INBOX: sort them into `5_LEARNINGS.md` first. Then write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, shaped by what the session showed, then its cast (`4_WHO-I-AM.md`). Loop 1 runs to the Dec 2 presentation. Still open for Cy: keep 20 states as a must (the Constitution says loop 1 covers 20) or amend that line. While writing doc 3, settle with Cy the proposed amendment in `5_LEARNINGS.md` about unattended law-table updates. Candidate checks to start from:
+Sort the INBOX write-up "Parent session 1: Daniel (Nov 26)" into `5_LEARNINGS.md` and log it under Sorted in the INBOX notes doc. It holds one listing for the listing set (the Talaria X3), so log that in `5_LEARNINGS.md` and list it here. Its "For Cy" section has questions only Cy can answer, including one that reopens a locked decision: his note asks for county rules by ZIP code, and the Constitution says state level only. Then write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, shaped by what the session showed, then its cast (`4_WHO-I-AM.md`). Loop 1 runs to the Dec 2 presentation. Still open for Cy: keep 20 states as a must (the Constitution says loop 1 covers 20) or amend that line. While writing doc 3, settle with Cy the proposed amendment in `5_LEARNINGS.md` about unattended law-table updates. Candidate checks to start from:
 
 - 20 states drafted, sourced and watched, with Colorado, New Jersey and California verified.
 - A labeled set of real listings, scored every night against the quality bars.
