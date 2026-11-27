@@ -12,15 +12,16 @@
 - [x] `CLAUDE.md` opens and closes every session through `loop/ACTIVE`.
 - [x] Setup merged into `main` on Nov 26.
 - [x] Parent session guide written (Google Doc "Parent session guide" in the Frameline folder in Cy's Drive).
-- [x] First parent session run on Nov 26: Daniel, on the live site, with a Talaria X3 Facebook listing, Colorado, age 16. Cy's source notes (transcript, handwritten notes, screenshots) are the Google Doc "Daniel Sokolov Prototype 1 Interview" in the Frameline folder. The consolidated write-up is the Google Doc "Parent session 1: Daniel (Nov 26)" in INBOX, linked under New in the INBOX notes doc.
+- [x] First parent session run on Nov 26: Daniel, on the live site, with a Talaria X3 Facebook listing, Colorado, age 16. Cy's source notes (transcript, handwritten notes, screenshots) are the Google Doc "Daniel Sokolov Prototype 1 Interview" in the Frameline folder. The consolidated write-up is the Google Doc "Parent session 1: Daniel (Nov 26)" in INBOX.
+- [x] Session 1 sorted into `5_LEARNINGS.md` (the entries marked "parent session 1") and logged under Sorted in the INBOX notes doc.
 
 ## Where work stopped
 
-Setup is finished and on `main`. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now. The first parent session's write-up is in INBOX and hasn't been sorted.
+Setup is finished and on `main`. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WHO-I-AM.md` don't exist yet. The app itself hasn't changed since Nov 4. The nightly scoring run, the law watch and the labeled listing set aren't built yet, so new listings and law links from INBOX go into `5_LEARNINGS.md` for now. The first parent session is sorted. Loop 1's deliverable is being drafted with Cy in conversation; nothing is written to `3_DELIVERABLE.md` yet.
 
 ## Next action
 
-Sort the INBOX write-up "Parent session 1: Daniel (Nov 26)" into `5_LEARNINGS.md` and log it under Sorted in the INBOX notes doc. It holds one listing for the listing set (the Talaria X3), so log that in `5_LEARNINGS.md` and list it here. Its "For Cy" section has questions only Cy can answer, including one that reopens a locked decision: his note asks for county rules by ZIP code, and the Constitution says state level only. Then write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, shaped by what the session showed, then its cast (`4_WHO-I-AM.md`). Loop 1 runs to the Dec 2 presentation. Still open for Cy: keep 20 states as a must (the Constitution says loop 1 covers 20) or amend that line. While writing doc 3, settle with Cy the proposed amendment in `5_LEARNINGS.md` about unattended law-table updates. Candidate checks to start from:
+Session 1 left questions only Cy can answer, at the end of `5_LEARNINGS.md`, including one that reopens a locked decision: his session note asks for county rules by ZIP code, and the Constitution says state level only. Write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, shaped by what the session showed, then its cast (`4_WHO-I-AM.md`). Loop 1 runs to the Dec 2 presentation. Still open for Cy: keep 20 states as a must (the Constitution says loop 1 covers 20) or amend that line. While writing doc 3, settle with Cy the proposed amendment in `5_LEARNINGS.md` about unattended law-table updates. Candidate checks to start from:
 
 - 20 states drafted, sourced and watched, with Colorado, New Jersey and California verified.
 - A labeled set of real listings, scored every night against the quality bars.
@@ -40,6 +41,12 @@ Sort the INBOX write-up "Parent session 1: Daniel (Nov 26)" into `5_LEARNINGS.md
 ## Questions for interviews
 
 - Dealers: "Would you send parents to Frameline, and why?"
+
+## Listings for the listing set
+
+Kept here and in `5_LEARNINGS.md` until the labeled listing set exists. Each needs Cy's label.
+
+- Talaria X3, Facebook Marketplace, Wheat Ridge, CO, $2,200 (screenshots only): https://www.facebook.com/marketplace/item/1682465400049344/ . Used in parent session 1. Frameline said "Legal only with registration and a license" (Colorado, age 16), top speed not found.
 
 ## Later
 
