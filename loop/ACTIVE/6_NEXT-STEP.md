@@ -11,6 +11,7 @@
 - [x] INBOX folder and INBOX notes doc set up in Cy's Google Drive.
 - [x] `CLAUDE.md` opens and closes every session through `loop/ACTIVE`.
 - [x] Setup merged into `main` on Nov 26.
+- [x] Parent session guide written (Google Doc "Parent session guide" in the Frameline folder in Cy's Drive).
 
 ## Where work stopped
 
@@ -18,7 +19,7 @@ Setup is finished and on `main`. Loop 1 isn't open: `3_DELIVERABLE.md` and `4_WH
 
 ## Next action
 
-Write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, then its cast (`4_WHO-I-AM.md`). Loop 1 runs to the Dec 2 presentation. While writing doc 3, settle with Cy the proposed amendment in `5_LEARNINGS.md` about unattended law-table updates. Candidate checks to start from:
+Cy runs the first real parent session on Nov 26 or 27, using the Parent session guide, on the live site as it is (Colorado). His notes land in INBOX: sort them into `5_LEARNINGS.md` first. Then write loop 1's deliverable (`3_DELIVERABLE.md`) with Cy as yes/no checks, shaped by what the session showed, then its cast (`4_WHO-I-AM.md`). Loop 1 runs to the Dec 2 presentation. Still open for Cy: keep 20 states as a must (the Constitution says loop 1 covers 20) or amend that line. While writing doc 3, settle with Cy the proposed amendment in `5_LEARNINGS.md` about unattended law-table updates. Candidate checks to start from:
 
 - 20 states drafted, sourced and watched, with Colorado, New Jersey and California verified.
 - A labeled set of real listings, scored every night against the quality bars.
