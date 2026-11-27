@@ -30,10 +30,12 @@ Session 1 left questions only Cy can answer, at the end of `5_LEARNINGS.md`, inc
 - Easier listing input (brainstorm the options with Cy first).
 - "The legal takeaway" and "The real read" as headings on the results page.
 - At least 3 real parent sessions, scored against the real-parent bars.
-- The class deliverables: writeup, demo video and deck.
+
+The class writeup, demo video and deck are out of loop 1: Cy does them on his own (decided Nov 26). Before any state goes to a verification check, it has to be re-drafted from the statute, legislature or DMV page with exact sentences; see the last entry in `5_LEARNINGS.md`.
 
 ## Cy's to-dos
 
+- The class writeup, demo video and deck, due with the Dec 2 presentation.
 - Authorize Google Drive in Claude Code (`/mcp`) so sessions can read INBOX.
 - For one copy only: delete the LOOP MAP and North Star Google Docs in Drive, and LOOP-MAP.md and Loop Map.pdf in the Claude Project.
 - Optional: delete the old `loop-setup` branch on GitHub. It's already merged.
