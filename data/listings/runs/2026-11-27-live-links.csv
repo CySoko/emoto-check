@@ -1,0 +1,10 @@
+id,input,app_verdict,app_category,streets,model_read,spec_source,top_speed_read_mph,watts_read,pedals_read,off_road_only_read,mod_signs,missing,template_fallback
+1,link,off_road_only,off_highway,no,Sur-Ron Light Bee X,both,50,4000,unknown,yes,0,,no
+2,link,cannot_determine,,no,Talaria XXX,page,50,,no,unknown,0,off_road_only,no
+3,link,cannot_determine,,no,79Bike Falcon Pro,both,56,,no,unknown,2,off_road_only,no
+4,link,off_road_only,off_highway,no,Sur-Ron Light Bee X,both,50,4000,no,yes,0,,no
+5,link,off_road_only,off_highway,no,E Ride Pro SS 2.0,both,62,5000,unknown,yes,3,,no
+10,link,legal_with_registration,moped,yes,Nireeka Spectrx,both,50,4000,yes,unknown,0,,no
+18,link,cannot_determine,,no,Sur-Ron Hyper Bee,catalog,40,,unknown,unknown,,off_road_only and has_pedals,no
+19,link,off_road_only,off_highway,no,E Ride Pro SS 2.0,both,62,,unknown,yes,,,no
+20,link,off_road_only,off_highway,no,Yozma IN 10,both,40,,no,yes,,,no

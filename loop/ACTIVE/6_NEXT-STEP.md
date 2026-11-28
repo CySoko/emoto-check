@@ -30,7 +30,7 @@
 
 ## Where work stopped
 
-Part 1 of the plan is live on `main` (branch `loop-1-ship`, merged), except the live check (Task 8, step 4).
+Part 1 of the plan is live on `main` (branch `loop-1-ship`, merged), and the live check passed on the link rows: wrong "legal" 0, mislabeled caught 3 of 3 (`data/listings/runs/2026-11-27-live-links.md`). Screenshot rows wait for the full after run (check 14).
 
 The catalog shipped second, the same evening:
 - 16 models in `data/catalog.json`, built by `scripts/catalog-from-clerk.ts` from the Clerk's two batches (saved verbatim in `data/catalog-clerk/`).
@@ -41,13 +41,12 @@ Replay of the before run with the catalog: wrong "legal" 0, mislabeled caught 6 
 
 ## Next action
 
-1. **Live check, with Cy's OK on API use.** Run the link rows (1–5, 10, 18–20) through the live site in Cy's Chrome, with the JavaScript `fetch` to `/api/check` that the before run used, and score them with `npx tsx scripts/score.ts <run.csv>`. If wrong "legal" isn't 0, hold the parent sessions and fix it first. Don't roll back: the version before loop 1 had 5 wrong "legal" verdicts.
-2. **Cy's rulings** (Questions for Cy below), then re-run the Clerk on what they unblock and rebuild the catalog:
+1. **Cy's rulings** (Questions for Cy below), then re-run the Clerk on what they unblock and rebuild the catalog:
    - `npx tsx scripts/catalog-from-clerk.ts data/catalog-clerk/<batch>.json ...`
    - `npm test`
    - `npx tsx scripts/replay-run.ts <out.csv>`
-3. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Use a listing whose model is in the catalog, and run the guide as written (Nov 26 learnings). A Talaria will say "can't confirm" until Cy rules on a source.
-4. Then Part 2 of the plan.
+2. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Use a listing whose model is in the catalog, and run the guide as written (Nov 26 learnings). A Talaria will say "can't confirm" until Cy rules on a source.
+3. Then Part 2 of the plan.
 
 ## Questions for Cy
 
