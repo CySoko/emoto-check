@@ -76,7 +76,7 @@ Every fact is stored as `{ "value": ..., "source": "<url>", "quotes": [{ "text",
 - `ebike_classes[].helmet`: who must wear one
 - `moped`: the definition (speed/power limits) and requirements (registration, license, insurance, minimum age, helmet)
 - `motorcycle`: requirements (registration, license, insurance, minimum age, permit age, helmet)
-- `off_highway`: the state's off-highway category: its name, whether registration is needed for public land and trails (and its plain name), and the minimum age
+- `off_highway`: the state's off-highway category: its name and defining sentences, whether registration is needed for public land and trails (and its plain name), and the minimum age
 - `where_allowed`: for each of the six categories (the five below plus `off_highway`), whether it's allowed on streets, bike lanes, bike paths, trails and private land, each with its condition
 - `pending_changes`: laws that have passed but not started: what changes, the start date, what it affects, the exact sentences
 - `enforcement_notes`: a list of `{ text, source, date }` from news and local police statements, **labeled as reporting, not law**

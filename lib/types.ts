@@ -63,6 +63,7 @@ export interface StateLaw {
   // Where a pedal-less e-moto built for off-road use lands. Its where-to-ride row is where_allowed.off_highway.
   off_highway: {
     label: string; // the state's name, e.g. "off-highway vehicle"
+    definition?: Quote[]; // the sentences that define the category
     registration_required: Fact<boolean>; // to ride on public land and trails
     registration_name: string | null; // plain words, e.g. "a Colorado off-highway vehicle (OHV) registration"
     min_age: Fact<number>; // null where the checked law gives none
