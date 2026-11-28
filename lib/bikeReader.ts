@@ -123,7 +123,11 @@ function mergeWithCatalog(page: BikeSpecs, entry: CatalogEntry): BikeSpecs {
     const cv = cat[k];
     const pv = page[k];
     if (cv == null) continue;
-    if (pv != null && pv !== cv && labels[k]) merged.mismatches.push(`The listing says ${labels[k]} ${pv}; the manufacturer spec is ${cv}.`);
+    if (k === 'off_road_only' && pv != null && pv !== cv)
+      merged.mismatches.push(
+        cv ? "The listing says it's street legal, but the maker sells it for off-road use only." : 'The listing says off-road use only, but the maker says it is street legal.',
+      );
+    else if (pv != null && pv !== cv && labels[k]) merged.mismatches.push(`The listing says ${labels[k]} ${pv}; the manufacturer spec is ${cv}.`);
     (merged as unknown as Record<string, unknown>)[k] = cv;
   }
   if (cat.peak_watts != null) merged.peak_watts = cat.peak_watts;

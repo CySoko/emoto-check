@@ -123,3 +123,19 @@ test('catalog pedals/off-road facts override the AI reading of the photos', asyn
   expect(r.specs.has_pedals).toBe(false);
   expect(r.specs.off_road_only).toBe(true);
 });
+
+// Nov 27 (outcome 2): the maker's off-road status beats the seller's "street legal", and the page says so.
+test("the listing says street legal, the maker sells it off-road only → maker wins, mismatch in plain words", async () => {
+  const d = deps(raw({ model: 'Sur-Ron Light Bee X', claimed_model: 'Sur-Ron Light Bee X', off_road_only: false }));
+  const r = await readBike({ bike: 'https://shop.example/lbx' }, d);
+  if (!r.ok) throw new Error('expected ok');
+  expect(r.specs.off_road_only).toBe(true);
+  expect(r.specs.mismatches).toContain("The listing says it's street legal, but the maker sells it for off-road use only.");
+});
+
+test("the listing says nothing about off-road use → no off-road mismatch", async () => {
+  const d = deps(raw({ model: 'Sur-Ron Light Bee X', claimed_model: 'Sur-Ron Light Bee X', off_road_only: null }));
+  const r = await readBike({ bike: 'https://shop.example/lbx' }, d);
+  if (!r.ok) throw new Error('expected ok');
+  expect(r.specs.mismatches.some((m) => /off-road/.test(m))).toBe(false);
+});
