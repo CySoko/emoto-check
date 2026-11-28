@@ -44,8 +44,10 @@ test('CA: Sur-Ron Light Bee X for a 15-year-old → off-road only (an eMoto, Veh
   expect(r.where_ride.streets).toBe(false);
 });
 
-test('CO: Super73-R with Off-Road mode is not an e-bike by capability (1200W)', async () => {
+// Nov 27: Super73's own page gives 750 W nominal and 20 mph in Class 2 mode, says other app modes exist
+// (locked for app pairings after Jan 1, 2025) and gives no speed for them. Highest speed unknown → can't confirm.
+test("CO: Super73-R → can't confirm until the maker's other modes have a top speed", async () => {
   const r = classify(await specsFor('Super73 R'), 14, law('CO'));
-  expect(r.category).toBe('moped');
-  expect(r.verdict).toBe('private_land_only');
+  expect(r.verdict).toBe('cannot_determine');
+  expect(r.missing_facts).toContain('max_speed_mph');
 });
