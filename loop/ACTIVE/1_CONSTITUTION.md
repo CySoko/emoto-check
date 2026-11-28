@@ -179,7 +179,7 @@ Why: the table has to stay current without letting an AI rewrite the law uncheck
 
 ### Coverage
 
-- State level only. Each loop’s deliverable sets how many states. Loop 1 covers 20, chosen because e-moto law has passed or is moving there, they’re big markets, or test parents live there.
+- State level only. Each loop’s deliverable sets how many states. Loop 1 covers three: Colorado, California and New Jersey. Later loops add 17 more, for 20 in all, chosen because e-moto law has passed or is moving there, they’re big markets, or test parents live there.
 - City and county rules are on the later list.
 
 Why: accuracy beats coverage, and every state costs verification time.
@@ -212,6 +212,7 @@ Why: the volume is small, so splitting work across models only pays off where a 
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-11-27 | Coverage: “Loop 1 covers 20” became three states (Colorado, California and New Jersey), with 17 more in later loops. Ruled by Cy at loop 0’s close, before loop 1 opened. | A properly sourced state takes a full draft-and-check pass, and loop 1 has to land by Dec 2 |
 | 2026-11-26 | The North Star became this Constitution. The Nov 19 suggestions were ruled on: all accepted but one, and the parent bar on verified facts became “legal takeaway vs. real read.” Added the vision, Cy’s why, the voice, outcome 11, ranked rules, what “verified” means, the beautiful edge case, the hollow win and How this project runs. Moved from Google Docs into the repo as Markdown, one copy. Quality bar numbers set. Locked by Cy. | Adopting the loop map |
 | 2026-11-09 | Marked as untested; the overnight loop stays off until parent testing | No parent interviews yet |
 | 2026-11-09 | First draft, as the North Star | Starting point for the overnight loop |
