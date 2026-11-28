@@ -24,3 +24,6 @@ test('rejects an off-road answer that calls it street legal', () =>
   expect(isConsistent(exp({ what_it_is: 'It is street legal once registered.' }), 'off_road_only')).toBe(false));
 test('accepts an off-road answer that says where it can go', () =>
   expect(isConsistent(exp({ what_it_is: 'It counts as an off-highway vehicle: trails with an OHV registration, or private land with permission.' }), 'off_road_only')).toBe(true));
+test('an off-road answer may say where it is legal to ride', () => {
+  expect(isConsistent(exp({ what_it_is: "It's legal on OHV trails with a registration, and it is legal to ride on private land with permission.", alternative: null }), 'off_road_only')).toBe(true);
+});

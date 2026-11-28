@@ -77,7 +77,12 @@ export function templateExplanation({ specs, result, law, kidAge }: WriterInput)
   const exp: Explanation = {
     why,
     what_it_is: result.reasons.map((r) => r.text).join(' '),
-    enforcement: law.enforcement_notes.length ? law.enforcement_notes.map((n) => `${n.text} (${n.date})`).join(' ') : `We don't have news or police reports for ${law.state_name} yet.`,
+    enforcement: law.enforcement_notes.length
+      ? law.enforcement_notes
+          .slice(0, 3)
+          .map((n) => `${n.text} (${n.date})`)
+          .join(' ')
+      : `We don't have news or police reports for ${law.state_name} yet.`,
     risks:
       result.verdict === 'legal'
         ? 'Within the rules above, the main risks are the usual ones for any bike: helmet, lights and riding where it is allowed.'

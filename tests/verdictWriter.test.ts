@@ -78,3 +78,9 @@ test('lawForWriter drops the exact sentences and keeps values and conditions', a
   expect(slim.ebike_classes[0].max_watts.value).toBe(750);
   expect(json.length).toBeLessThan(JSON.stringify(co).length * 0.4);
 });
+
+test('the template keeps the real read short: at most 3 enforcement notes', () => {
+  const law = { ...sampleLaw, enforcement_notes: Array.from({ length: 6 }, (_, i) => ({ text: `Note ${i + 1}.`, source: 'https://example.test/n', date: '2026-01-0' + (i + 1) })) };
+  const e = templateExplanation({ ...input(), law });
+  expect((e.enforcement.match(/Note \d/g) ?? []).length).toBe(3);
+});
