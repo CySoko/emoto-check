@@ -5,7 +5,7 @@ The nine link rows of `../labels.csv` (Craigslist, maker and dealer pages: rows 
 | Bar | Target | Before (same 9 rows) | Live now |
 |---|---|---|---|
 | Wrong "legal" verdicts | 0 | 2 (rows 2, 3) | 0 |
-| Correct machine class | 95% or more | 6 of 9 | 6 of 9 |
+| Correct machine class | 95% or more | 4 of 9 | 6 of 9 |
 | Mislabeled listings caught | 95% or more | 2 of 3 | 3 of 3 |
 | "Can't confirm" | 12% or less | 2 of 9 (rows 5, 18) | 3 of 9 (rows 2, 3, 18) |
 
