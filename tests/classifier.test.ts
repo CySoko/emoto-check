@@ -196,6 +196,7 @@ test('pedal-less e-moto, off-road status unknown → cannot_determine, never a s
   expect(r.where_ride.bike_lanes).toBe(false);
   expect(r.where_ride.private_land).toBe(true);
   expect(r.where_conditions.streets).toMatch(/built it for the road/);
+  expect(r.where_conditions.trails).toMatch(/^If it's an off-highway vehicle: [a-z]/);
 });
 
 test('pedals and off-road status both unknown at 50 mph → cannot_determine, streets not true', () => {

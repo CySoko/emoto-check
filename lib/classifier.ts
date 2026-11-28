@@ -283,7 +283,8 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
     where.bike_paths = row?.bike_paths?.value === false ? false : null;
     conds.bike_paths = lawCondition(row?.bike_paths);
     where.trails = null;
-    conds.trails = `If it's ${article(ohLabel)} ${ohLabel}: ${lawCondition(row?.trails) ?? NO_RULE_YET}`;
+    const trailRule = lawCondition(row?.trails) ?? NO_RULE_YET;
+    conds.trails = `If it's ${article(ohLabel)} ${ohLabel}: ${trailRule.charAt(0).toLowerCase()}${trailRule.slice(1)}`;
     where.private_land = row?.private_land?.value ?? null;
     conds.private_land = lawCondition(row?.private_land);
     return undetermined({ where, conds });
