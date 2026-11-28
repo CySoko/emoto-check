@@ -678,7 +678,7 @@
               "section": "C.R.S. 42-4-109(11)"
             }
           ],
-          "condition": "Yes. Towns can add rules for their own streets"
+          "condition": "Towns can add rules for their own streets"
         },
         "bike_lanes": {
           "value": null,
@@ -722,7 +722,7 @@
               "section": "C.R.S. 42-4-1412(10)(b)"
             }
           ],
-          "condition": "Yes, unless the town or land manager bans it"
+          "condition": "Unless the town or land manager bans it"
         },
         "trails": {
           "value": null,
@@ -785,7 +785,7 @@
               "section": "C.R.S. 42-4-109(11)"
             }
           ],
-          "condition": "Yes. Towns can add rules for their own streets"
+          "condition": "Towns can add rules for their own streets"
         },
         "bike_lanes": {
           "value": null,
@@ -829,7 +829,7 @@
               "section": "C.R.S. 42-4-1412(10)(b)"
             }
           ],
-          "condition": "Yes, unless the town or land manager bans it"
+          "condition": "Unless the town or land manager bans it"
         },
         "trails": {
           "value": null,
@@ -892,7 +892,7 @@
               "section": "C.R.S. 42-4-109(11)"
             }
           ],
-          "condition": "Yes. Towns can add rules for their own streets"
+          "condition": "Towns can add rules for their own streets"
         },
         "bike_lanes": {
           "value": null,
@@ -936,7 +936,7 @@
               "section": "C.R.S. 42-4-111(1)(dd)"
             }
           ],
-          "condition": "No, unless the path is part of a street or the town allows it"
+          "condition": "Unless the path is part of a street or the town allows it"
         },
         "trails": {
           "value": null,
@@ -999,7 +999,7 @@
               "section": "C.R.S. 42-4-111(1)(z)"
             }
           ],
-          "condition": "Yes, but not on interstates or limited-access highways"
+          "condition": "Not on interstates or limited-access highways"
         },
         "bike_lanes": {
           "value": true,
@@ -1011,7 +1011,7 @@
               "section": "C.R.S. 42-2-103(2)(b)"
             }
           ],
-          "condition": "Yes, in bike lanes that are part of the road"
+          "condition": "Bike lanes that are part of the road"
         },
         "bike_paths": {
           "value": null,
@@ -1086,7 +1086,7 @@
               "section": "C.R.S. 42-4-1501(1)"
             }
           ],
-          "condition": "Yes, once it's registered and insured and the rider has a motorcycle endorsement or permit"
+          "condition": "Once it's registered and insured, with a rider who has a motorcycle endorsement or permit"
         },
         "bike_lanes": {
           "value": null,
@@ -1158,7 +1158,7 @@
               "section": "C.R.S. 33-14.5-108(1)"
             }
           ],
-          "condition": "No. The law allows only a few narrow exceptions"
+          "condition": "The law allows only a few narrow exceptions"
         },
         "bike_lanes": {
           "value": false,
@@ -1175,7 +1175,7 @@
               "section": "C.R.S. 42-1-102(10.3)"
             }
           ],
-          "condition": "No. Bike lanes are part of the street"
+          "condition": "Bike lanes are part of the street"
         },
         "bike_paths": {
           "value": null,
@@ -1597,7 +1597,7 @@
               "section": "DMV: Motorcycles, Mopeds, and Scooters (Miniature Motorcycles, Electric Motorcycles & Motorized Scooters) [typo 'Motorcylces' is on the DMV page]"
             }
           ],
-          "condition": "No. An eMoto with only an off-highway ID can't be ridden on public roads"
+          "condition": "An eMoto with only an off-highway ID can't be ridden on public roads"
         },
         "bike_lanes": {
           "value": false,
@@ -1609,7 +1609,7 @@
               "section": "Cal. Veh. Code § 21209(a)"
             }
           ],
-          "condition": "No. Motor vehicles can't use bike lanes"
+          "condition": "Motor vehicles can't use bike lanes"
         },
         "bike_paths": {
           "value": null,

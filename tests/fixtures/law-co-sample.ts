@@ -47,7 +47,7 @@ export function makeSampleLaw(): StateLaw {
       label: 'off-highway vehicle',
       registration_required: f(true, 'ohvreg'),
       registration_name: 'a Testland OHV sticker',
-      min_age: f(null, 'ohvage'),
+      min_age: { value: null, source: 'https://example.test/ohvage' },
     },
     enforcement_notes: [{ text: 'Testland police ticketed riders on paths.', source: 'https://example.test/news', date: '2026-01-01' }],
   };

@@ -2,7 +2,7 @@
 // Classifies by the highest speed the bike can reach in any mode (max_speed_mph).
 import { PLACES, type BikeSpecs, type Category, type ClassifierResult, type Fact, type Place, type Reason, type StateLaw, type Verdict } from './types';
 
-const CATEGORY_LABEL: Record<Category, string> = {
+const CATEGORY_LABEL: Record<Exclude<Category, 'off_highway'>, string> = {
   ebike_class_1: 'a Class 1 e-bike',
   ebike_class_2: 'a Class 2 e-bike',
   ebike_class_3: 'a Class 3 e-bike',
@@ -10,14 +10,61 @@ const CATEGORY_LABEL: Record<Category, string> = {
   motorcycle: 'a motorcycle',
 };
 
+// Shown with a row whose law cell carries no words of its own (check 7: no bare "Yes" or "Unknown").
+const NO_RULE_YET = "Frameline hasn't found the state rule for this yet. Check with the town before riding";
+const DEPENDS = "Depends on the details we couldn't confirm (see below)";
+
 const emptyWhere = (): Record<Place, boolean | null> => ({ streets: null, bike_lanes: null, bike_paths: null, trails: null, private_land: null });
+const emptyConds = (text: string | null = null): Record<Place, string | null> => ({ streets: text, bike_lanes: text, bike_paths: text, trails: text, private_land: text });
+const article = (s: string) => (/^[aeiou]/i.test(s) ? 'an' : 'a');
 
 function unlockFlag(s: BikeSpecs): boolean {
   if (s.unlockable === true) return true;
   return s.max_speed_mph != null && s.advertised_speed_mph != null && s.max_speed_mph > s.advertised_speed_mph;
 }
 
-type MotorVerdict = { verdict: Verdict; ageOk: boolean; reason: Reason } | { missing: string[] };
+type Rules = { registration_required: Fact<boolean>; license_required: Fact<boolean>; insurance_required?: Fact<boolean> };
+
+// "Only once it's registered and insured and the rider is licensed"
+function requirementText(rules: Rules): string | null {
+  const it = [rules.registration_required.value && 'registered', rules.insurance_required?.value && 'insured'].filter(Boolean).join(' and ');
+  const parts = [it && `it's ${it}`, rules.license_required.value && 'the rider is licensed'].filter(Boolean);
+  return parts.length ? `Only once ${parts.join(' and ')}` : null;
+}
+
+// The law's own words for a cell, or what the answer depends on.
+function lawCondition(cell: Fact<boolean> | undefined): string | null {
+  if (cell?.condition) return cell.condition;
+  if (cell?.value === true) return 'Allowed by state law';
+  if (cell?.value == null) return NO_RULE_YET;
+  return null;
+}
+
+type Where = { where: Record<Place, boolean | null>; conds: Record<Place, string | null> };
+
+function whereFor(category: Category, verdict: Verdict, law: StateLaw, opts: { minAge?: number | null; rules?: Rules }): Where {
+  const where = emptyWhere();
+  const conds = emptyConds();
+  const row = law.where_allowed[category];
+  const blocked = verdict === 'private_land_only' || verdict === 'not_legal';
+  for (const p of PLACES) {
+    const cell = row?.[p];
+    if (blocked && p !== 'private_land') {
+      where[p] = false;
+      conds[p] = opts.minAge != null ? `Not until they're ${opts.minAge}` : lawCondition(cell);
+      continue;
+    }
+    where[p] = cell?.value ?? null;
+    conds[p] = lawCondition(cell);
+    if (verdict === 'legal_with_registration' && where[p] === true && p !== 'private_land' && opts.rules) {
+      const own = cell?.condition;
+      if (!(own && /register/i.test(own))) conds[p] = [requirementText(opts.rules), own].filter(Boolean).join('. ') || conds[p];
+    }
+  }
+  return { where, conds };
+}
+
+type MotorVerdict = { verdict: Verdict; ageOk: boolean; minAge: number; reason: Reason } | { missing: string[] };
 
 // Verdict for a moped or motorcycle, given the kid's age (assumes no license or permit).
 function motorVerdict(category: 'moped' | 'motorcycle', kidAge: number, law: StateLaw): MotorVerdict {
@@ -36,21 +83,13 @@ function motorVerdict(category: 'moped' | 'motorcycle', kidAge: number, law: Sta
   return {
     verdict,
     ageOk,
+    minAge: minAge as number,
     reason: {
       text: `As ${CATEGORY_LABEL[category]} it ${reqs ? `must be ${reqs}` : 'needs no registration or license'}${(minAge as number) > 0 ? `, and riders must be at least ${minAge}` : ''}. Your kid is ${kidAge}.`,
       spec: 'kid_age',
       law_source: rules.min_age.source,
     },
   };
-}
-
-function whereFor(category: Category, verdict: Verdict, law: StateLaw): Record<Place, boolean | null> {
-  const where = emptyWhere();
-  const row = law.where_allowed[category];
-  for (const p of PLACES) {
-    where[p] = (verdict === 'private_land_only' || verdict === 'not_legal') && p !== 'private_land' ? false : row?.[p]?.value ?? null;
-  }
-  return where;
 }
 
 export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): ClassifierResult {
@@ -60,12 +99,13 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
   const speed = specs.max_speed_mph;
   const watts = specs.motor_watts;
 
-  const undetermined = (): ClassifierResult => ({
+  const undetermined = (filled?: Where): ClassifierResult => ({
     category: null,
     verdict: 'cannot_determine',
     reasons,
     age_ok: null,
-    where_ride: emptyWhere(),
+    where_ride: filled?.where ?? emptyWhere(),
+    where_conditions: filled?.conds ?? emptyConds(DEPENDS),
     unlock_flag: unlock,
     missing_facts: [...new Set(missing)],
   });
@@ -158,23 +198,77 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
         spec: 'kid_age',
         law_source: (reg ? c.registration_required : c.license_required)!.source,
       });
-    return { category, verdict, reasons, age_ok: ageOk, where_ride: whereFor(category, verdict, law), unlock_flag: unlock, missing_facts: [] };
+    const off: Fact<boolean> = { value: false, source: '' };
+    const rules = reg || lic ? { registration_required: c.registration_required ?? off, license_required: c.license_required ?? off } : undefined;
+    const w = whereFor(category, verdict, law, { minAge, rules });
+    return { category, verdict, reasons, age_ok: ageOk, where_ride: w.where, where_conditions: w.conds, unlock_flag: unlock, missing_facts: [] };
   }
 
-  // 4a. Sold for off-road use only → off-highway vehicle, no road registration path.
-  if (specs.off_road_only === true) {
-    const streetLegal = need(law.off_road?.street_legal, 'off_road.street_legal');
-    if (streetLegal == null) return undetermined();
-    if (!streetLegal) {
-      reasons.unshift({
-        text: `${notEbikeWhy}. It's sold for off-road use only, so in ${law.state_name} it's treated as an off-highway vehicle: it can't be registered or ridden on public streets, bike lanes or paths, whatever the rider's age.`,
-        spec: 'off_road_only, has_pedals, max_speed_mph',
-        law_source: law.off_road.street_legal.source,
-      });
-      const where = emptyWhere();
-      for (const p of PLACES) where[p] = p === 'private_land' ? law.where_allowed.motorcycle?.private_land?.value ?? null : false;
-      return { category: 'motorcycle', verdict: 'private_land_only', reasons, age_ok: null, where_ride: where, unlock_flag: unlock, missing_facts: [] };
+  const row = law.where_allowed.off_highway;
+  const oh = law.off_highway;
+  const ohLabel = oh?.label ?? 'off-highway vehicle';
+
+  // 4a. Sold for off-road use only, without working pedals → the state's off-highway answer (check 3).
+  if (specs.off_road_only === true && specs.has_pedals !== true) {
+    if (!oh || row?.streets?.value == null) missing.push('where_allowed.off_highway.streets');
+    if (!oh || row?.private_land?.value == null) missing.push('where_allowed.off_highway.private_land');
+    if (missing.length) return undetermined();
+    const where = emptyWhere();
+    const conds = emptyConds();
+    for (const p of PLACES) {
+      where[p] = row[p]?.value ?? null;
+      conds[p] = lawCondition(row[p]);
     }
+    if (where.trails === true && !row.trails.condition && oh.registration_name) conds.trails = `Only with ${oh.registration_name}, where off-highway vehicles are allowed`;
+    const minAge = oh.min_age?.value ?? null;
+    if (minAge != null && kidAge < minAge) {
+      where.trails = false;
+      conds.trails = `Not until they're ${minAge}`;
+    } else if (minAge == null && where.trails === true && oh.min_age?.condition) conds.trails = `${conds.trails}. ${oh.min_age.condition}`;
+
+    reasons.unshift(
+      {
+        text: `${notEbikeWhy}. It's sold for off-road use only, so in ${law.state_name} it counts as ${article(ohLabel)} ${ohLabel}.`,
+        spec: 'off_road_only, has_pedals, max_speed_mph',
+        law_source: oh.definition?.[0]?.url ?? row.streets.source,
+      },
+      {
+        text: `In ${law.state_name}, that means no public streets or bike lanes, at any age.`,
+        spec: 'off_road_only',
+        law_source: row.streets.source,
+      },
+      {
+        text: `Riding it on public trails and land takes ${oh.registration_name ?? 'the state’s off-highway registration'}. On private land, it needs the owner's permission.`,
+        spec: 'off_road_only',
+        law_source: oh.registration_required.source,
+      },
+    );
+    if (minAge == null && oh.min_age?.condition) reasons.push({ text: `${oh.min_age.condition}.`, spec: 'kid_age', law_source: null });
+    return { category: 'off_highway', verdict: 'off_road_only', reasons, age_ok: minAge == null ? null : kidAge >= minAge, where_ride: where, where_conditions: conds, unlock_flag: unlock, missing_facts: [] };
+  }
+
+  // 4b. No working pedals (or unknown) and nobody says what it's built for → never a street "Yes" (rule 1).
+  if (specs.has_pedals !== true && specs.off_road_only == null) {
+    missing.push('off_road_only');
+    if (specs.has_pedals == null) missing.push('has_pedals');
+    reasons.unshift({
+      text: `${notEbikeWhy}. Whether it can ever go on public streets depends on what the maker built it for. If it's built for off-road use, ${law.state_name} treats it as ${article(ohLabel)} ${ohLabel}: no public streets at all. Only a bike built for the road, and titled, registered and insured, can be ridden there, and only by a licensed rider.`,
+      spec: 'off_road_only, has_pedals',
+      law_source: row?.streets?.source ?? oh?.definition?.[0]?.url ?? notEbikeSource,
+    });
+    const where = emptyWhere();
+    const conds = emptyConds();
+    where.streets = false;
+    conds.streets = "Not unless the maker built it for the road and it's titled, registered and insured, with a licensed rider";
+    where.bike_lanes = false;
+    conds.bike_lanes = row?.bike_lanes?.condition ?? 'Not unless it is street legal';
+    where.bike_paths = row?.bike_paths?.value === false ? false : null;
+    conds.bike_paths = lawCondition(row?.bike_paths);
+    where.trails = null;
+    conds.trails = `If it's ${article(ohLabel)} ${ohLabel}: ${lawCondition(row?.trails) ?? NO_RULE_YET}`;
+    where.private_land = row?.private_land?.value ?? null;
+    conds.private_land = lawCondition(row?.private_land);
+    return undetermined({ where, conds });
   }
 
   // 4. Not an e-bike: moped or motorcycle?
@@ -191,7 +285,7 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
   else moped = null;
 
   if (moped !== null) {
-    category = moped ? 'moped' : 'motorcycle';
+    const cat = moped ? 'moped' : 'motorcycle';
     reasons.unshift({
       text: moped
         ? `${notEbikeWhy}. It stays within ${law.state_name}'s moped / low-power scooter limits (${limits}), so it counts as one.`
@@ -199,13 +293,14 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
       spec: 'max_speed_mph, motor_watts, has_pedals',
       law_source: law.moped.max_watts.source ?? notEbikeSource,
     });
-    const mv = motorVerdict(category, kidAge, law);
+    const mv = motorVerdict(cat, kidAge, law);
     if ('missing' in mv) {
       missing.push(...mv.missing);
       return undetermined();
     }
     reasons.push(mv.reason);
-    return { category, verdict: mv.verdict, reasons, age_ok: mv.ageOk, where_ride: whereFor(category, mv.verdict, law), unlock_flag: unlock, missing_facts: [] };
+    const w = whereFor(cat, mv.verdict, law, { minAge: mv.minAge, rules: cat === 'moped' ? law.moped : law.motorcycle });
+    return { category: cat, verdict: mv.verdict, reasons, age_ok: mv.ageOk, where_ride: w.where, where_conditions: w.conds, unlock_flag: unlock, missing_facts: [] };
   }
 
   // Unknown watts or speed: decide anyway if both readings give the same answer.
@@ -229,9 +324,14 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
     law_source: law.moped.max_watts.source ?? notEbikeSource,
   });
   reasons.push(a.reason, b.reason);
-  const wa = whereFor('moped', a.verdict, law);
-  const wb = whereFor('motorcycle', b.verdict, law);
+  const wa = whereFor('moped', a.verdict, law, { minAge: a.minAge, rules: law.moped });
+  const wb = whereFor('motorcycle', b.verdict, law, { minAge: b.minAge, rules: law.motorcycle });
   const where = emptyWhere();
-  for (const p of PLACES) where[p] = wa[p] === false || wb[p] === false ? false : wa[p] === true && wb[p] === true ? true : null;
-  return { category: null, verdict: a.verdict, reasons, age_ok: a.ageOk, where_ride: where, unlock_flag: unlock, missing_facts: [] };
+  const conds = emptyConds();
+  for (const p of PLACES) {
+    where[p] = wa.where[p] === false || wb.where[p] === false ? false : wa.where[p] === true && wb.where[p] === true ? true : null;
+    // The stricter reading (motorcycle) speaks for a shared yes; a no keeps the reading that says no.
+    conds[p] = where[p] === false ? (wb.where[p] === false ? wb.conds[p] : wa.conds[p]) : (wb.conds[p] ?? wa.conds[p] ?? NO_RULE_YET);
+  }
+  return { category: null, verdict: a.verdict, reasons, age_ok: a.ageOk, where_ride: where, where_conditions: conds, unlock_flag: unlock, missing_facts: [] };
 }

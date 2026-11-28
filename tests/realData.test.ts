@@ -21,21 +21,27 @@ test('every catalog fact has a source', () => {
   for (const e of catalog as CatalogEntry[]) for (const f of Object.values(e.specs)) expect(f.source).toMatch(/^http/);
 });
 
-test('CO: Talaria Sting R MX4 for a 14-year-old → private land only, flags the 20 mph limiter', async () => {
+// Nov 27: pedal-less e-motos sold off-road only get each state's off-highway answer (check 3).
+test('CO: Talaria Sting R MX4 for a 14-year-old → off-road only, flags the 20 mph limiter', async () => {
   const r = classify(await specsFor('Talaria Sting R MX4'), 14, law('CO'));
-  expect(r.verdict).toBe('private_land_only');
-  expect(r.category).toBe('motorcycle'); // sold off-road only → off-highway vehicle, not a low-power scooter
+  expect(r.verdict).toBe('off_road_only');
+  expect(r.category).toBe('off_highway'); // an off-highway vehicle under C.R.S. 33-14.5-101(3), not a low-power scooter
   expect(r.unlock_flag).toBe(true);
 });
 
-test('CO: Sur-Ron Light Bee X for a 17-year-old → still private land only (off-road only, no road registration)', async () => {
-  expect(classify(await specsFor('surron light bee x'), 17, law('CO')).verdict).toBe('private_land_only');
+test('CO: Sur-Ron Light Bee X for a 17-year-old → off-road only: no streets, trails with an OHV registration', async () => {
+  const r = classify(await specsFor('surron light bee x'), 17, law('CO'));
+  expect(r.verdict).toBe('off_road_only');
+  expect(r.where_ride.streets).toBe(false);
+  expect(r.where_ride.trails).toBe(true);
+  expect(r.where_conditions.trails).toMatch(/OHV registration/);
 });
 
-test('CA: Sur-Ron Light Bee X for a 15-year-old → private land only (over 30 mph moped cap → motorcycle)', async () => {
+test('CA: Sur-Ron Light Bee X for a 15-year-old → off-road only (an eMoto, Veh. Code § 436.1)', async () => {
   const r = classify(await specsFor('Sur-Ron Light Bee X'), 15, law('CA'));
-  expect(r.category).toBe('motorcycle');
-  expect(r.verdict).toBe('private_land_only');
+  expect(r.category).toBe('off_highway');
+  expect(r.verdict).toBe('off_road_only');
+  expect(r.where_ride.streets).toBe(false);
 });
 
 test('CO: Super73-R with Off-Road mode is not an e-bike by capability (1200W)', async () => {

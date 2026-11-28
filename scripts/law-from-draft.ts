@@ -61,18 +61,19 @@ const CO_PLACE_KEY: Record<Place, string> = {
   trails: 'trails',
   private_land: 'private_land_with_permission',
 };
-// Conditions for cells the draft marks "allowed", from its notes.
+// Conditions for cells the draft marks "allowed", from its notes. The page shows Yes/No/Not sure
+// beside each row, so a condition never repeats it: it says what the answer depends on.
 const CO_ALLOWED: Record<string, string> = {
-  'ebike.streets': 'Yes. Towns can add rules for their own streets',
+  'ebike.streets': 'Towns can add rules for their own streets',
   'ebike.private_land': "With the owner's permission",
-  'moped.streets': 'Yes, but not on interstates or limited-access highways',
-  'moped.bike_lanes': 'Yes, in bike lanes that are part of the road',
+  'moped.streets': 'Not on interstates or limited-access highways',
+  'moped.bike_lanes': 'Bike lanes that are part of the road',
   'moped.private_land': "With the owner's permission",
-  'motorcycle.streets': "Yes, once it's registered and insured and the rider has a motorcycle endorsement or permit",
+  'motorcycle.streets': "Once it's registered and insured, with a rider who has a motorcycle endorsement or permit",
   'motorcycle.private_land': "With the owner's permission",
 };
 const CO_SPECIAL: Record<string, string> = {
-  'ebike_class_3.bike_paths': 'No, unless the path is part of a street or the town allows it',
+  'ebike_class_3.bike_paths': 'Unless the path is part of a street or the town allows it',
   'moped.trails': 'Not set by state law. On federal land, only where it is signed for motor vehicles',
   'motorcycle.trails': 'Not set by state law. On federal land, only where it is signed for motor vehicles',
 };
@@ -82,14 +83,14 @@ function coWhere(cat: string, place: Place, d: DraftFact, notDecided: Set<string
   const special = CO_SPECIAL[`${cat}.${place}`];
   switch (d.value) {
     case 'allowed':
-      return fact(d, true, fallback, special ?? CO_ALLOWED[`${group}.${place}`] ?? 'Yes, by state law');
+      return fact(d, true, fallback, special ?? CO_ALLOWED[`${group}.${place}`] ?? 'Allowed by state law');
     case 'allowed_unless_locally_prohibited':
-      return fact(d, true, fallback, special ?? 'Yes, unless the town or land manager bans it');
+      return fact(d, true, fallback, special ?? 'Unless the town or land manager bans it');
     case 'prohibited_unless_locally_permitted':
-      return fact(d, false, fallback, special ?? 'No, unless the town allows it');
+      return fact(d, false, fallback, special ?? 'Unless the town allows it');
     case null:
     case undefined:
-      return fact(d, null, fallback, special ?? (notDecided.has(`${cat}.where_allowed.${place}`) ? NOT_DECIDED : NOT_FOUND));
+      return fact<boolean>(d, null, fallback, special ?? (notDecided.has(`${cat}.where_allowed.${place}`) ? NOT_DECIDED : NOT_FOUND));
     default:
       throw new Error(`Unmapped where-to-ride value for ${cat}.${place}: ${String(d.value)}`);
   }
@@ -150,9 +151,9 @@ export function coloradoFromDraft(draftIn: unknown, loop0: StateLaw): StateLaw {
 
   // Off-highway vehicle, C.R.S. 33-14.5 (check 3). Sentences from the draft's e-moto notes.
   const off_highway_row: Record<Place, Fact<boolean>> = {
-    streets: quoted(false, [sec('C.R.S. 33-14.5-108(1)')], fallback, 'No. The law allows only a few narrow exceptions'),
-    bike_lanes: quoted(false, [sec('C.R.S. 33-14.5-108(1)'), sec('C.R.S. 42-1-102(10.3)')], fallback, 'No. Bike lanes are part of the street'),
-    bike_paths: quoted(null, [], fallback, "Not set by state law. Paths are run by towns, so don't assume yes"),
+    streets: quoted(false, [sec('C.R.S. 33-14.5-108(1)')], fallback, 'The law allows only a few narrow exceptions'),
+    bike_lanes: quoted(false, [sec('C.R.S. 33-14.5-108(1)'), sec('C.R.S. 42-1-102(10.3)')], fallback, 'Bike lanes are part of the street'),
+    bike_paths: quoted<boolean>(null, [], fallback, "Not set by state law. Paths are run by towns, so don't assume yes"),
     trails: quoted(true, [sec('C.R.S. 33-14.5-102(1)(a)'), sec('C.R.S. 33-14.5-108(3)(a)')], fallback, 'Only on trails and land open to off-highway vehicles, with an OHV registration'),
     private_land: quoted(true, [sec('C.R.S. 33-14.5-102(6)'), sec('C.R.S. 33-14.5-102(6)(d)')], fallback, "With the owner's permission. No OHV registration needed if it's only ridden on private land"),
   };
@@ -188,7 +189,7 @@ export function coloradoFromDraft(draftIn: unknown, loop0: StateLaw): StateLaw {
       definition: [sec('C.R.S. 33-14.5-101(3)'), sec('C.R.S. 33-14.5-101(3)(g)')],
       registration_required: quoted(true, [sec('C.R.S. 33-14.5-102(1)(a)')], fallback, 'For public land and trails'),
       registration_name: 'a Colorado off-highway vehicle (OHV) registration',
-      min_age: quoted(null, [], fallback, "Frameline hasn't checked Colorado's age rules for off-highway riding yet"),
+      min_age: quoted<number>(null, [], fallback, "Frameline hasn't checked Colorado's age rules for off-highway riding yet"),
     },
     pending_changes,
     enforcement_notes: loop0.enforcement_notes,
@@ -212,9 +213,9 @@ export function withCaliforniaOffHighway(ca: StateLaw, draft: unknown): StateLaw
     where_allowed: {
       ...rest.where_allowed,
       off_highway: {
-        streets: quoted(false, [bySection('Cal. Veh. Code § 4000(a)(1)'), dmvEmoto], fallback, "No. An eMoto with only an off-highway ID can't be ridden on public roads"),
-        bike_lanes: quoted(false, [bySection('Cal. Veh. Code § 21209(a)')], fallback, "No. Motor vehicles can't use bike lanes"),
-        bike_paths: quoted(null, [], fallback, "Not covered by what Frameline has checked. Don't assume yes"),
+        streets: quoted(false, [bySection('Cal. Veh. Code § 4000(a)(1)'), dmvEmoto], fallback, "An eMoto with only an off-highway ID can't be ridden on public roads"),
+        bike_lanes: quoted(false, [bySection('Cal. Veh. Code § 21209(a)')], fallback, "Motor vehicles can't use bike lanes"),
+        bike_paths: quoted<boolean>(null, [], fallback, "Not covered by what Frameline has checked. Don't assume yes"),
         trails: quoted(true, [bySection('Cal. Veh. Code § 38001(a)'), dmvOhv], fallback, 'Only on land open to off-highway vehicles, with the DMV off-highway ID'),
         private_land: quoted(true, [bySection('Cal. Veh. Code § 38001(a)')], fallback, "With the owner's permission"),
       },
@@ -224,7 +225,7 @@ export function withCaliforniaOffHighway(ca: StateLaw, draft: unknown): StateLaw
       definition: [emotoDef, dmvEmoto],
       registration_required: quoted(true, [bySection('Cal. Veh. Code § 38010(a)'), dmvOhv], fallback, 'For land open to the public'),
       registration_name: 'a DMV off-highway vehicle ID plate or sticker',
-      min_age: quoted(null, [], fallback, "Frameline hasn't checked California's off-highway age rules yet"),
+      min_age: quoted<number>(null, [], fallback, "Frameline hasn't checked California's off-highway age rules yet"),
     },
   };
 }

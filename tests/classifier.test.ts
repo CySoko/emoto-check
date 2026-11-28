@@ -53,19 +53,19 @@ test('unlockable bike classifies by max speed', () => {
 });
 
 test('motorcycle, 14-year-old → private_land_only', () => {
-  const r = classify(makeSpecs({ max_speed_mph: 50, motor_watts: 6000, has_pedals: false }), 14, sampleLaw);
+  const r = classify(makeSpecs({ max_speed_mph: 50, motor_watts: 6000, has_pedals: false, off_road_only: false }), 14, sampleLaw);
   expect(r.verdict).toBe('private_land_only');
   expect(r.where_ride.private_land).toBe(true);
   expect(r.where_ride.streets).toBe(false);
 });
 
 test('motorcycle, 17-year-old → legal_with_registration', () => {
-  const r = classify(makeSpecs({ max_speed_mph: 50, motor_watts: 6000, has_pedals: false }), 17, sampleLaw);
+  const r = classify(makeSpecs({ max_speed_mph: 50, motor_watts: 6000, has_pedals: false, off_road_only: false }), 17, sampleLaw);
   expect(r.verdict).toBe('legal_with_registration');
 });
 
 test('moped: 1500W, 28 mph, no pedals → moped', () => {
-  const r = classify(makeSpecs({ max_speed_mph: 28, motor_watts: 1500, has_pedals: false }), 17, sampleLaw);
+  const r = classify(makeSpecs({ max_speed_mph: 28, motor_watts: 1500, has_pedals: false, off_road_only: false }), 17, sampleLaw);
   expect(r.category).toBe('moped');
 });
 
@@ -84,7 +84,7 @@ test('pedals unknown on a would-be e-bike → cannot_determine', () => {
 test('null law fact → cannot_determine', () => {
   const law = makeSampleLaw();
   law.motorcycle.min_age.value = null;
-  const r = classify(makeSpecs({ max_speed_mph: 50, motor_watts: 6000, has_pedals: false }), 14, law);
+  const r = classify(makeSpecs({ max_speed_mph: 50, motor_watts: 6000, has_pedals: false, off_road_only: false }), 14, law);
   expect(r.verdict).toBe('cannot_determine');
   expect(r.missing_facts).toContain('motorcycle.min_age');
 });
@@ -102,7 +102,7 @@ test('every reason on a legal result has a law_source', () => {
 
 // Nov 4: decide without nominal watts when the answer is the same either way
 test('no pedals, watts unknown, 14-year-old → private_land_only (moped or motorcycle, same answer)', () => {
-  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, peak_watts: 6000, max_speed_mph: 25 }), 14, sampleLaw);
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, peak_watts: 6000, max_speed_mph: 25, off_road_only: false }), 14, sampleLaw);
   expect(r.verdict).toBe('private_land_only');
   expect(r.category).toBeNull();
   expect(r.where_ride.streets).toBe(false);
@@ -113,7 +113,7 @@ test('no pedals, watts unknown, answers differ → cannot_determine with motor_w
   const law = makeSampleLaw();
   law.moped.registration_required.value = false;
   law.moped.license_required.value = false;
-  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, max_speed_mph: 25 }), 17, law);
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, max_speed_mph: 25, off_road_only: false }), 17, law);
   expect(r.verdict).toBe('cannot_determine');
   expect(r.missing_facts).toContain('motor_watts');
 });
@@ -126,14 +126,14 @@ test('over every e-bike speed limit → not an e-bike even with unknown watts', 
 test('moped with no speed cap in the definition ("none")', () => {
   const law = makeSampleLaw();
   law.moped.max_speed_mph.value = 'none';
-  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 45 }), 17, law);
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 45, off_road_only: false }), 17, law);
   expect(r.category).toBe('moped');
 });
 
 test('where_ride for an undecided category is allowed only where both allow', () => {
   const law = makeSampleLaw();
   law.where_allowed.moped.bike_lanes.value = true; // motorcycle bike_lanes stays false
-  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, max_speed_mph: 25 }), 17, law);
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: null, max_speed_mph: 25, off_road_only: false }), 17, law);
   expect(r.verdict).toBe('legal_with_registration');
   expect(r.where_ride.bike_lanes).toBe(false);
   expect(r.where_ride.streets).toBe(true);
@@ -157,14 +157,79 @@ test('e-bike class with no wattage cap ("none")', () => {
   expect(r.category).toBe('ebike_class_2');
 });
 
-// Nov 4: bikes sold off-road only are off-highway vehicles, never "register it and ride"
-test('off-road-only non-e-bike, 17-year-old → private_land_only, not legal_with_registration', () => {
-  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true }), 17, sampleLaw);
-  expect(r.verdict).toBe('private_land_only');
-  expect(r.category).toBe('motorcycle');
+// Nov 27 (check 3): a pedal-less e-moto built for off-road use gets the state's off-highway answer.
+const offRoadMoto = makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true });
+
+test('off-road e-moto → off_road_only, off_highway category, no streets, trails only with the OHV registration', () => {
+  const r = classify(offRoadMoto, 17, sampleLaw);
+  expect(r.verdict).toBe('off_road_only');
+  expect(r.category).toBe('off_highway');
+  expect(r.where_ride).toEqual({ streets: false, bike_lanes: false, bike_paths: false, trails: true, private_land: true });
+  expect(r.where_conditions.trails).toMatch(/a Testland OHV sticker/);
+  expect(r.reasons.some((x) => x.law_source === sampleLaw.where_allowed.off_highway.streets.source)).toBe(true);
+  expect(r.reasons.some((x) => x.law_source === sampleLaw.off_highway.registration_required.source)).toBe(true);
+});
+
+test('off-road e-moto gets the same answer at 12 and 17 when the state sets no off-highway age', () => {
+  expect(classify(offRoadMoto, 12, sampleLaw).where_ride).toEqual(classify(offRoadMoto, 17, sampleLaw).where_ride);
+});
+
+test("off-road e-moto, kid under the state's off-highway minimum age → trails no, \"Not until they're 14\"", () => {
+  const law = makeSampleLaw();
+  law.off_highway.min_age.value = 14;
+  const r = classify(offRoadMoto, 12, law);
+  expect(r.verdict).toBe('off_road_only');
+  expect(r.where_ride.trails).toBe(false);
+  expect(r.where_conditions.trails).toMatch(/Not until they're 14/);
+});
+
+test('pedals unknown but sold off-road only, too fast for an e-bike → off_road_only', () => {
+  const r = classify(makeSpecs({ has_pedals: null, motor_watts: null, max_speed_mph: 50, off_road_only: true }), 16, sampleLaw);
+  expect(r.verdict).toBe('off_road_only');
+});
+
+test('pedal-less e-moto, off-road status unknown → cannot_determine, never a street Yes', () => {
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: null }), 16, sampleLaw);
+  expect(r.verdict).toBe('cannot_determine');
+  expect(r.missing_facts).toContain('off_road_only');
   expect(r.where_ride.streets).toBe(false);
+  expect(r.where_ride.bike_lanes).toBe(false);
   expect(r.where_ride.private_land).toBe(true);
-  expect(r.reasons.some((x) => /off-road/i.test(x.text) && x.law_source === sampleLaw.off_road.street_legal.source)).toBe(true);
+  expect(r.where_conditions.streets).toMatch(/built it for the road/);
+});
+
+test('pedals and off-road status both unknown at 50 mph → cannot_determine, streets not true', () => {
+  const r = classify(makeSpecs({ has_pedals: null, motor_watts: null, max_speed_mph: 50, off_road_only: null }), 16, sampleLaw);
+  expect(r.verdict).toBe('cannot_determine');
+  expect(r.where_ride.streets).not.toBe(true);
+});
+
+test('no pedals, street legal per the seller or maker, 17 → legal_with_registration with the condition on streets', () => {
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 6000, max_speed_mph: 50, off_road_only: false }), 17, sampleLaw);
+  expect(r.verdict).toBe('legal_with_registration');
+  expect(r.where_ride.streets).toBe(true);
+  expect(r.where_conditions.streets).toMatch(/registered/);
+  expect(r.where_conditions.streets).toMatch(/licensed/);
+});
+
+test('pedal bike over the cutoff, 16 → registration and a license, shown as the street condition (Cy, Nov 27)', () => {
+  const r = classify(makeSpecs({ has_pedals: true, motor_watts: null, max_speed_mph: 50, off_road_only: null }), 16, sampleLaw);
+  expect(r.verdict).toBe('legal_with_registration');
+  expect(r.where_conditions.streets).toMatch(/registered/);
+  expect(r.where_conditions.streets).toMatch(/licensed/);
+});
+
+test('state without off-highway facts → cannot_determine for an off-road e-moto', () => {
+  const law = makeSampleLaw();
+  law.where_allowed.off_highway.streets.value = null;
+  const r = classify(offRoadMoto, 17, law);
+  expect(r.verdict).toBe('cannot_determine');
+  expect(r.missing_facts).toContain('where_allowed.off_highway.streets');
+});
+
+test("class 3 for a 15-year-old: public places no, \"Not until they're 16\"", () => {
+  const r = classify(makeSpecs({ max_speed_mph: 28, advertised_speed_mph: 28, has_throttle: false }), 15, sampleLaw);
+  expect(r.where_conditions.streets).toMatch(/Not until they're 16/);
 });
 
 test('off-road-only flag does not affect a real e-bike', () => {
@@ -172,10 +237,20 @@ test('off-road-only flag does not affect a real e-bike', () => {
   expect(r.verdict).toBe('legal');
 });
 
-test('off-road-only with unknown street-legal law fact → cannot_determine', () => {
-  const law = makeSampleLaw();
-  law.off_road.street_legal.value = null;
-  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true }), 17, law);
-  expect(r.verdict).toBe('cannot_determine');
-  expect(r.missing_facts).toContain('off_road.street_legal');
+test('no where-to-ride cell is Yes or unknown without its condition (check 7)', () => {
+  const cases: [Partial<BikeSpecs>, number][] = [
+    [{}, 12],
+    [{ max_speed_mph: 28, advertised_speed_mph: 28, has_throttle: false }, 16],
+    [{ max_speed_mph: 50, motor_watts: 6000, has_pedals: false, off_road_only: false }, 14],
+    [{ max_speed_mph: 50, motor_watts: 6000, has_pedals: false, off_road_only: false }, 17],
+    [{ has_pedals: false, motor_watts: null, max_speed_mph: 25, off_road_only: false }, 17],
+    [{ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true }, 12],
+    [{ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: null }, 16],
+    [{ has_pedals: true, motor_watts: null, max_speed_mph: 50 }, 16],
+  ];
+  for (const [o, age] of cases) {
+    const r = classify(makeSpecs(o), age, sampleLaw);
+    for (const p of ['streets', 'bike_lanes', 'bike_paths', 'trails', 'private_land'] as const)
+      if (r.where_ride[p] !== false) expect(r.where_conditions[p], `${JSON.stringify(o)} @${age}: ${p}`).toBeTruthy();
+  }
 });
