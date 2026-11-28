@@ -49,9 +49,18 @@ const bool = (v: unknown): boolean | null => (typeof v === 'boolean' ? v : v ===
 function factOf<T>(f: ClerkF | undefined, fallback: string, coerce: (v: unknown) => T | null): Fact<T> {
   const value = f ? coerce(f.value) : null;
   const url = f?.url && /^https?:\/\//.test(f.url) ? f.url : fallback;
+  // A maker document hosted elsewhere (a manual on a CDN) names the maker page that links it, in the Clerk's note.
+  const linked = f?.note?.match(/linked (?:from|on) (https?:\/\/[^\s'"),;]+?)[.]?(?=[\s'"),;]|$)/)?.[1];
   const quotes =
     value != null && f?.quote
-      ? [{ text: f.quote, url, section: f.via === 'webfetch' ? 'maker page (read through WebFetch; not yet checked word for word)' : 'maker page' }]
+      ? [
+          {
+            text: f.quote,
+            url,
+            section: f.via === 'webfetch' ? 'maker page (read through WebFetch; not yet checked word for word)' : f.via ? `maker page (${f.via})` : 'maker page',
+            ...(linked ? { linked_from: linked } : {}),
+          },
+        ]
       : [];
   return { value, source: url, quotes };
 }
@@ -103,10 +112,16 @@ export function mergeVariants(entries: CatalogEntry[], clerkModels: string[]): C
 if (process.argv[1]?.endsWith('catalog-from-clerk.ts')) {
   const files = process.argv.slice(2);
   if (!files.length) throw new Error('Pass the Clerk batch JSON files');
-  const clerk = files.flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')) as ClerkEntry[]);
+  const all = files.flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')) as ClerkEntry[]);
+  // A model whose maker the Clerk couldn't find has nothing to record (check 12: the maker's own words).
+  const clerk = all.filter((c) => (c.maker_sites ?? []).some(Boolean));
+  for (const c of all) if (!clerk.includes(c)) console.log(`Skipped (no maker site the Clerk could verify): ${c.model}`);
   const entries = mergeVariants(clerk.map(entryFromClerk), clerk.map((c) => c.model));
+  // Older entries stay only if they meet the same bar: maker sites and exact text on every value.
   const old = JSON.parse(fs.readFileSync('data/catalog.json', 'utf8')) as CatalogEntry[];
-  const kept = old.filter((o) => !entries.some((e) => e.model === o.model));
+  const sourced = (o: CatalogEntry) => !!o.maker_sites?.length && Object.values(o.specs).every((f) => !f || f.value == null || !!f.quotes?.length);
+  const kept = old.filter((o) => !entries.some((e) => e.model === o.model) && sourced(o));
+  for (const o of old) if (!kept.includes(o) && !entries.some((e) => e.model === o.model)) console.log(`Dropped (not maker-sourced): ${o.model}`);
   fs.writeFileSync('data/catalog.json', JSON.stringify([...entries, ...kept], null, 2) + '\n');
   console.log(`Catalog: ${entries.length} from the Clerk, ${kept.length} kept: ${[...entries, ...kept].map((e) => e.model).join('; ')}`);
   for (const c of clerk) for (const q of c.questions_for_cy ?? []) console.log(`Question (${c.model}): ${q}`);

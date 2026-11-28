@@ -1,5 +1,715 @@
 [
   {
+    "model": "Sur-Ron Light Bee X",
+    "aliases": [
+      "Light Bee X NA 2026",
+      "Light Bee X NA",
+      "Light Bee X 2025",
+      "2025 Light Bee X",
+      "Light Bee X",
+      "2024 Light Bee X",
+      "Light Bee",
+      "QL4000DY-C (vehicle model in the 2026 NA owner's manual)",
+      "Surron Light Bee X",
+      "Sur Ron Light Bee X",
+      "Sur-Ron LBX",
+      "Surron LBX",
+      "Sur Ron LBX",
+      "Sur-Ron X",
+      "Surron X",
+      "Sur-Ron Light Bee",
+      "Surron Light Bee",
+      "Sur-Ron Light Bee X (current US version: Light Bee X NA 2026)"
+    ],
+    "maker_sites": [
+      "surron.com"
+    ],
+    "model_years": "2026 'NA' (North America) version is the current US Light Bee X on surron.com. Changes vs the maker's 2025 Light Bee X page (https://www.surron.com/lightbee/x): Maximum Power(Motor) 8000W -> 10kW; battery 60V/40Ah -> 72V/35Ah; top speed 46.6mph -> 50mph; curb weight 125.6lbs -> 130lb; riding modes 'Sports + Eco mode' -> 'S mode/E mode'; throttle curve 'Two-stage Adjustable' (2025) vs a 3-level throttle range setting in the 2026 manual. A 2024 Light Bee X manual is also listed (no 2024 web page). Sur-Ron also sells a separate next-generation 'Light Bee 2 X NA' (https://www.surron.com/lightbee/lightbee2: 24kW peak, 55.92mph, 143.3lb) that is NOT this model.",
+    "specs": {
+      "motor_watts": {
+        "value": 4000,
+        "source": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quotes": [
+          {
+            "text": "Rated power: 4000w",
+            "url": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))"
+          }
+        ]
+      },
+      "peak_watts": {
+        "value": 10000,
+        "source": "https://www.surron.com/lightbee/lightBeeNew",
+        "quotes": [
+          {
+            "text": "Maximum Power(Motor): 10kW",
+            "url": "https://www.surron.com/lightbee/lightBeeNew",
+            "section": "maker page"
+          }
+        ]
+      },
+      "max_speed_mph": {
+        "value": 50,
+        "source": "https://www.surron.com/lightbee/lightBeeNew",
+        "quotes": [
+          {
+            "text": "Top Speed: 50mph",
+            "url": "https://www.surron.com/lightbee/lightBeeNew",
+            "section": "maker page"
+          }
+        ]
+      },
+      "advertised_speed_mph": {
+        "value": 50,
+        "source": "https://www.surron.com/lightbee/lightBeeNew",
+        "quotes": [
+          {
+            "text": "Top Speed: 50mph",
+            "url": "https://www.surron.com/lightbee/lightBeeNew",
+            "section": "maker page"
+          }
+        ]
+      },
+      "unlockable": {
+        "value": null,
+        "source": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quotes": []
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quotes": []
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quotes": [
+          {
+            "text": "④Throttle range (F1 F2 F3). Factory default is F1(At the same speed, the throttle rotation range required progressively decreases from Level F1 to F3. Available in Sport Mode only).",
+            "url": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))"
+          }
+        ]
+      },
+      "weight_lbs": {
+        "value": 130,
+        "source": "https://www.surron.com/lightbee/lightBeeNew",
+        "quotes": [
+          {
+            "text": "Curb Weight: 130lb",
+            "url": "https://www.surron.com/lightbee/lightBeeNew",
+            "section": "maker page"
+          }
+        ]
+      },
+      "off_road_only": {
+        "value": true,
+        "source": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quotes": [
+          {
+            "text": "Please comply with local laws and regulations, the Light Bee oﬀ-road version (X version) is prohibited from driving on public roads.",
+            "url": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))",
+            "linked_from": "https://www.surron.com/manual"
+          }
+        ]
+      },
+      "class_stated": {
+        "value": null,
+        "source": "https://surron.com",
+        "quotes": []
+      }
+    }
+  },
+  {
+    "model": "79Bike Falcon Pro",
+    "aliases": [
+      "79BIKE Falcon Pro",
+      "Falcon Pro",
+      "79 bike Falcon Pro",
+      "79bike Falcon Pro",
+      "79 Bike Falcon Pro"
+    ],
+    "maker_sites": [
+      "79bike.com"
+    ],
+    "model_years": "not stated by the maker (product page title says 'Electric Dirt Bike(released)')",
+    "specs": {
+      "motor_watts": {
+        "value": null,
+        "source": "https://79bike.com/products/79bike-falcon-pro",
+        "quotes": []
+      },
+      "peak_watts": {
+        "value": 10000,
+        "source": "https://79bike.com/products/79bike-falcon-pro",
+        "quotes": [
+          {
+            "text": "MOTOR POWER: 10KW PEAK",
+            "url": "https://79bike.com/products/79bike-falcon-pro",
+            "section": "maker page"
+          }
+        ]
+      },
+      "max_speed_mph": {
+        "value": 56,
+        "source": "https://79bike.com/products/79bike-falcon-pro",
+        "quotes": [
+          {
+            "text": "TOP SPEED: 56MPH",
+            "url": "https://79bike.com/products/79bike-falcon-pro",
+            "section": "maker page"
+          }
+        ]
+      },
+      "advertised_speed_mph": {
+        "value": 56,
+        "source": "https://79bike.com/products/79bike-falcon-pro",
+        "quotes": [
+          {
+            "text": "TOP SPEED: 56MPH",
+            "url": "https://79bike.com/products/79bike-falcon-pro",
+            "section": "maker page"
+          }
+        ]
+      },
+      "unlockable": {
+        "value": null,
+        "source": "https://79bike.com/products/79bike-falcon-pro",
+        "quotes": []
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://79bike.com/products/79bike-falcon-pro",
+        "quotes": []
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://79bike.com/pages/warranty-policy",
+        "quotes": [
+          {
+            "text": "Throttle: 12 months",
+            "url": "https://79bike.com/pages/warranty-policy",
+            "section": "maker page"
+          }
+        ]
+      },
+      "weight_lbs": {
+        "value": 130,
+        "source": "https://79bike.com/products/79bike-falcon-pro",
+        "quotes": [
+          {
+            "text": "UNIT WEIGHT: 130LBS",
+            "url": "https://79bike.com/products/79bike-falcon-pro",
+            "section": "maker page"
+          }
+        ]
+      },
+      "off_road_only": {
+        "value": null,
+        "source": "https://79bike.com/",
+        "quotes": []
+      },
+      "class_stated": {
+        "value": null,
+        "source": "https://79bike.com",
+        "quotes": []
+      }
+    }
+  },
+  {
+    "model": "E Ride Pro SS 2.0",
+    "aliases": [
+      "PRO SS 2.0",
+      "Pro SS 2.0",
+      "Pro SS",
+      "Pro-SS",
+      "SS 2.0",
+      "Pro S / Pro SS 2.0 (shared owner's manual)",
+      "E Ride Pro 2.0 SS",
+      "E-Ride Pro SS",
+      "ERide Pro SS",
+      "E Ride Pro SS 2.0 (also listed as 'E Ride Pro 2.0 SS')"
+    ],
+    "maker_sites": [
+      "eridepro.com"
+    ],
+    "model_years": "not stated by the maker",
+    "specs": {
+      "motor_watts": {
+        "value": 5000,
+        "source": "https://www.eridepro.com/products/pro-ss-2-0",
+        "quotes": [
+          {
+            "text": "MOTOR POWER: 5 KW Rated/12 KW Peak",
+            "url": "https://www.eridepro.com/products/pro-ss-2-0",
+            "section": "maker page"
+          }
+        ]
+      },
+      "peak_watts": {
+        "value": 12000,
+        "source": "https://www.eridepro.com/products/pro-ss-2-0",
+        "quotes": [
+          {
+            "text": "MOTOR POWER: 5 KW Rated/12 KW Peak",
+            "url": "https://www.eridepro.com/products/pro-ss-2-0",
+            "section": "maker page"
+          }
+        ]
+      },
+      "max_speed_mph": {
+        "value": 62,
+        "source": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+        "quotes": [
+          {
+            "text": "TOP SPEED: 62MPH (100KM/H)",
+            "url": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))",
+            "linked_from": "https://www.eridepro.com/pages/user-manual"
+          }
+        ]
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "source": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+        "quotes": []
+      },
+      "unlockable": {
+        "value": true,
+        "source": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+        "quotes": [
+          {
+            "text": "When you choose \"SPORT\" mode, the power output, speed acceleration, and top speed are increased, this is more suitable for the experienced rider.",
+            "url": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))"
+          }
+        ]
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://www.eridepro.com/pages/support",
+        "quotes": []
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://www.eridepro.com/pages/support",
+        "quotes": [
+          {
+            "text": "To troubleshoot a wiring issue, start by inspecting all connections, especially near the battery, motor, and throttle.",
+            "url": "https://www.eridepro.com/pages/support",
+            "section": "maker page"
+          }
+        ]
+      },
+      "weight_lbs": {
+        "value": 152,
+        "source": "https://www.eridepro.com/products/pro-ss-2-0",
+        "quotes": [
+          {
+            "text": "UNIT WEIGHT: 152 lbs",
+            "url": "https://www.eridepro.com/products/pro-ss-2-0",
+            "section": "maker page"
+          }
+        ]
+      },
+      "off_road_only": {
+        "value": true,
+        "source": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+        "quotes": [
+          {
+            "text": "This product is for off-road use only.",
+            "url": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))",
+            "linked_from": "https://www.eridepro.com/pages/user-manual"
+          }
+        ]
+      },
+      "class_stated": {
+        "value": null,
+        "source": "https://eridepro.com",
+        "quotes": []
+      }
+    }
+  },
+  {
+    "model": "MotoTec 72v Pro Electric Dirt Bike",
+    "aliases": [
+      "MotoTec 72v 5000w Pro Electric Dirt Bike Lithium Blue",
+      "MotoTec 72v 5000w Pro Electric Dirt Bike Lithium Grey",
+      "MotoTec 72v 5000w Pro Electric Dirt Bike Lithium Red",
+      "MotoTec 72v Pro Electric Dirt Bike 5000w Lithium Blue",
+      "MotoTec Pro 72v 5000w",
+      "HP117E (on the owner's manual cover)",
+      "MT-Dirt-Pro-5000_Blue (part number)",
+      "Mototec 72v 5000w",
+      "MotoTec 72v Pro",
+      "Mototec 72v electric dirt bike",
+      "MotoTec 72v 5000w Pro Electric Dirt Bike (sellers' '72v Pro')"
+    ],
+    "maker_sites": [
+      "mototecusa.com"
+    ],
+    "model_years": "not stated by the maker",
+    "specs": {
+      "motor_watts": {
+        "value": 3000,
+        "source": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+        "quotes": [
+          {
+            "text": "Power: Nominal 3000W Peak 5000W - 72V",
+            "url": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))"
+          }
+        ]
+      },
+      "peak_watts": {
+        "value": 5000,
+        "source": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+        "quotes": [
+          {
+            "text": "Power: Nominal 3000W Peak 5000W - 72V",
+            "url": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))"
+          }
+        ]
+      },
+      "max_speed_mph": {
+        "value": 50,
+        "source": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quotes": [
+          {
+            "text": "Top Speed: 50 MPH (rider weight and terrain dependent)",
+            "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+            "section": "maker page"
+          }
+        ]
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "source": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quotes": []
+      },
+      "unlockable": {
+        "value": null,
+        "source": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quotes": []
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quotes": []
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quotes": [
+          {
+            "text": "Throttle: Variable twist-grip",
+            "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+            "section": "maker page"
+          }
+        ]
+      },
+      "weight_lbs": {
+        "value": 182,
+        "source": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quotes": [
+          {
+            "text": "Product Weight: 182 lbs",
+            "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+            "section": "maker page"
+          }
+        ]
+      },
+      "off_road_only": {
+        "value": true,
+        "source": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+        "quotes": [
+          {
+            "text": "Never use the vehicle on public road. OFF ROAD use only.",
+            "url": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+            "section": "maker page (pdf-text-layer read in browser (not get_page_text))"
+          }
+        ]
+      },
+      "class_stated": {
+        "value": null,
+        "source": "https://mototecusa.com",
+        "quotes": []
+      }
+    }
+  },
+  {
+    "model": "Segway Dirt eBike X260",
+    "aliases": [
+      "Segway Dirt eBike X260 (name from the old store URL; current Xaber 300 page title says 'The Evolution of X260')",
+      "Segway X260",
+      "Sur-Ron X260",
+      "Surron X260"
+    ],
+    "maker_sites": [
+      "segway.com",
+      "store.segway.com"
+    ],
+    "model_years": "unknown (the X260 pages are no longer on Segway's US sites)",
+    "specs": {
+      "motor_watts": {
+        "value": null,
+        "source": "https://store.segway.com/segway-dirt-ebike-x260",
+        "quotes": []
+      },
+      "peak_watts": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      },
+      "max_speed_mph": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      },
+      "unlockable": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      },
+      "has_throttle": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      },
+      "weight_lbs": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      },
+      "off_road_only": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      },
+      "class_stated": {
+        "value": null,
+        "source": "https://segway.com",
+        "quotes": []
+      }
+    }
+  },
+  {
+    "model": "Sur-Ron Hyper Bee",
+    "aliases": [
+      "Hyper Bee",
+      "Hyper Bee X",
+      "Hyper Bee X 2026",
+      "Hyper Bee 2025",
+      "Hyper Bee 2026",
+      "Surron Hyper Bee",
+      "Sur Ron Hyper Bee",
+      "Sur-Ron Hyper Bee (youth model)"
+    ],
+    "maker_sites": [
+      "surron.com"
+    ],
+    "model_years": "Menu card names it 'Hyper Bee X 2026'; the manual page lists 'Hyper Bee 2025' and 'Hyper Bee 2026' owner's manuals. The spec page itself names no year, so I can't say what changed between years.",
+    "specs": {
+      "motor_watts": {
+        "value": null,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": []
+      },
+      "peak_watts": {
+        "value": 8000,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": [
+          {
+            "text": "Maximum Power(Motor): 8kW",
+            "url": "https://www.surron.com/hyperbee",
+            "section": "maker page"
+          }
+        ]
+      },
+      "max_speed_mph": {
+        "value": 40,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": [
+          {
+            "text": "Top Speed: 40mph",
+            "url": "https://www.surron.com/hyperbee",
+            "section": "maker page"
+          }
+        ]
+      },
+      "advertised_speed_mph": {
+        "value": 40,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": [
+          {
+            "text": "Top Speed: 40mph",
+            "url": "https://www.surron.com/hyperbee",
+            "section": "maker page"
+          }
+        ]
+      },
+      "unlockable": {
+        "value": null,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": []
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": []
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": [
+          {
+            "text": "Throttle Curve: Three-stage Adjustable",
+            "url": "https://www.surron.com/hyperbee",
+            "section": "maker page"
+          }
+        ]
+      },
+      "weight_lbs": {
+        "value": 85.98,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": [
+          {
+            "text": "Curb Weight: 85.98lbs",
+            "url": "https://www.surron.com/hyperbee",
+            "section": "maker page"
+          }
+        ]
+      },
+      "off_road_only": {
+        "value": null,
+        "source": "https://www.surron.com/hyperbee",
+        "quotes": []
+      },
+      "class_stated": {
+        "value": null,
+        "source": "https://surron.com",
+        "quotes": []
+      }
+    }
+  },
+  {
+    "model": "Yozma IN 10",
+    "aliases": [
+      "IN 10",
+      "IN10",
+      "Yozma IN 10 Off-Road Electric Mini Dirt Bike For Teens & Adults",
+      "Yozma IN 10 Electric Mini Dirt Bike",
+      "IN 10 Red",
+      "IN 10 Black",
+      "Yozma IN10"
+    ],
+    "maker_sites": [
+      "yozmasport.com"
+    ],
+    "model_years": "not stated by the maker",
+    "specs": {
+      "motor_watts": {
+        "value": 1200,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": [
+          {
+            "text": "The IN 10 features a 1200W rated / 2600W peak direct drive brushless motor, offering strong acceleration and climbing power.",
+            "url": "https://yozmasport.com/products/in-10",
+            "section": "maker page (page FAQ data read in browser with JavaScript (not get_page_text))"
+          }
+        ]
+      },
+      "peak_watts": {
+        "value": 2600,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": [
+          {
+            "text": "Motor: 2600W Peak, Brushless Motor",
+            "url": "https://yozmasport.com/products/in-10",
+            "section": "maker page"
+          }
+        ]
+      },
+      "max_speed_mph": {
+        "value": 40,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": [
+          {
+            "text": "Top Speed: 40MPH",
+            "url": "https://yozmasport.com/products/in-10",
+            "section": "maker page"
+          }
+        ]
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": []
+      },
+      "unlockable": {
+        "value": null,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": []
+      },
+      "has_pedals": {
+        "value": null,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": []
+      },
+      "has_throttle": {
+        "value": true,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": [
+          {
+            "text": "Twist the throttle and experience true dirt bike performance—pure adrenaline, total confidence.",
+            "url": "https://yozmasport.com/products/in-10",
+            "section": "maker page"
+          }
+        ]
+      },
+      "weight_lbs": {
+        "value": 121,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": [
+          {
+            "text": "Bike Weight: 121lbs（55kg)",
+            "url": "https://yozmasport.com/products/in-10",
+            "section": "maker page"
+          }
+        ]
+      },
+      "off_road_only": {
+        "value": true,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": [
+          {
+            "text": "Road: Off-Road Only",
+            "url": "https://yozmasport.com/products/in-10",
+            "section": "maker page"
+          }
+        ]
+      },
+      "class_stated": {
+        "value": null,
+        "source": "https://yozmasport.com/products/in-10",
+        "quotes": []
+      }
+    }
+  },
+  {
     "model": "Nireeka Spectrx",
     "aliases": [
       "Spectrx",
@@ -121,7 +831,7 @@
           {
             "text": "At its core lies Bosch's Performance CX motor, delivering up to 120Nm of torque and 750W peak output that translates smoothly into controlled, reliable power across every trail condition.",
             "url": "https://www.scott-sports.com/us/en/product/scott-strike-20-bike?article=4276368535012",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -147,7 +857,7 @@
           {
             "text": "Engineered for power, precision, and confidence across all trails, this 150mm full-suspension alloy 29er combines substantial ride capacity with handling that inspires trust from the first pedal stroke.",
             "url": "https://www.scott-sports.com/us/en/product/scott-strike-20-bike?article=4276368535012",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -163,7 +873,7 @@
           {
             "text": "Approx weight in LBS\n54.67",
             "url": "https://www.scott-sports.com/us/en/product/scott-strike-20-bike?article=4276368535012",
-            "section": "maker page"
+            "section": "maker page (read_page)"
           }
         ]
       },
@@ -209,7 +919,7 @@
           {
             "text": "Confident climbing across switchbacks and long fire roads comes naturally by Bosch's Performance CX motor delivering up to 120Nm of torque and 750W peak output.",
             "url": "https://www.scott-sports.com/us/en/product/scott-strike-30-bike?article=4276370001010",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -245,7 +955,7 @@
           {
             "text": "Approx weight in LBS\n56.66",
             "url": "https://www.scott-sports.com/us/en/product/scott-strike-30-bike?article=4276370001010",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -293,7 +1003,7 @@
           {
             "text": "Bosch Performance CX 250W System, w/500Wh int. Battery / Kiox Display / 4A Charger, EU: 25kmh / US: 20mph",
             "url": "https://www.scott-sports.com/us/en/product/scott-strike-eride-910-bike",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -304,7 +1014,7 @@
           {
             "text": "Bosch Performance CX 250W System, w/500Wh int. Battery / Kiox Display / 4A Charger, EU: 25kmh / US: 20mph",
             "url": "https://www.scott-sports.com/us/en/product/scott-strike-eride-910-bike",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -664,7 +1374,7 @@
           {
             "text": "Motor | 500w nominal",
             "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -685,7 +1395,7 @@
           {
             "text": "Top Speed | 20 MPH",
             "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -706,7 +1416,7 @@
           {
             "text": "Throttle | Thumb Throttle",
             "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -717,7 +1427,7 @@
           {
             "text": "Vehicle Weight | 73 lbs",
             "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -733,7 +1443,7 @@
           {
             "text": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.",
             "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       }
@@ -765,7 +1475,7 @@
           {
             "text": "Motor | 750w nominal",
             "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -786,7 +1496,7 @@
           {
             "text": "Top Speed | 20 MPH",
             "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -807,7 +1517,7 @@
           {
             "text": "Throttle | Thumb Throttle",
             "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -818,7 +1528,7 @@
           {
             "text": "Vehicle Weight | 83 lbs",
             "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
       },
@@ -834,108 +1544,9 @@
           {
             "text": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.",
             "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
-            "section": "maker page"
+            "section": "maker page (page_dom)"
           }
         ]
-      }
-    }
-  },
-  {
-    "model": "Sur-Ron Light Bee X",
-    "aliases": [
-      "Surron Light Bee X",
-      "Sur Ron LBX",
-      "Surron LBX",
-      "Light Bee X",
-      "Sur-Ron X",
-      "Surron X",
-      "Sur-Ron Light Bee",
-      "Surron Light Bee"
-    ],
-    "specs": {
-      "motor_watts": {
-        "value": 3000,
-        "source": "https://sur-ron.us.com/?p=1021"
-      },
-      "peak_watts": {
-        "value": 6000,
-        "source": "https://sur-ron.us.com/?p=1021"
-      },
-      "max_speed_mph": {
-        "value": 46.6,
-        "source": "https://dirtbikevault.com/?p=35453"
-      },
-      "advertised_speed_mph": {
-        "value": null,
-        "source": "https://dirtbikevault.com/?p=35453"
-      },
-      "unlockable": {
-        "value": null,
-        "source": "https://dirtbikevault.com/?p=35453"
-      },
-      "has_pedals": {
-        "value": false,
-        "source": "https://surron.com/pages/faq"
-      },
-      "has_throttle": {
-        "value": true,
-        "source": "https://dirtbikevault.com/?p=35453"
-      },
-      "weight_lbs": {
-        "value": null,
-        "source": "https://dirtbikevault.com/?p=35453"
-      },
-      "off_road_only": {
-        "value": true,
-        "source": "https://www.cyclenews.com/2022/07/article/sur-ron-light-bee-x-review/"
-      }
-    }
-  },
-  {
-    "model": "Talaria Sting R MX4",
-    "aliases": [
-      "Talaria Sting R",
-      "Talaria MX4",
-      "Talaria Sting MX4",
-      "Talaria Sting",
-      "Talaria TL4000"
-    ],
-    "specs": {
-      "motor_watts": {
-        "value": 4000,
-        "source": "https://escooterclinic.co.uk/en/products/talaria-sting-r-mx4-electric-bike-4000w-power-45ah-battery-55mph-speed-62mi-range-8172"
-      },
-      "peak_watts": {
-        "value": 8000,
-        "source": "https://escooterclinic.co.uk/en/products/talaria-sting-r-mx4-electric-bike-4000w-power-45ah-battery-55mph-speed-62mi-range-8172"
-      },
-      "max_speed_mph": {
-        "value": 52.8,
-        "source": "https://electriccyclerider.com/?p=15237"
-      },
-      "advertised_speed_mph": {
-        "value": 20,
-        "source": "https://talariacanada.com/?p=3834"
-      },
-      "unlockable": {
-        "value": true,
-        "source": "https://talariacanada.com/?p=3834"
-      },
-      "has_pedals": {
-        "value": false,
-        "source": "https://factoryminibikes.com/products/emoto-x-billet-ihe-aluminum-foot-pegs-black-talaria"
-      },
-      "has_throttle": {
-        "value": true,
-        "source": "https://talaria.us.com/shop/talaria-ebike/talaria-sting-r-mx4-expert-edition"
-      },
-      "weight_lbs": {
-        "value": 145.5,
-        "source": "https://electriccyclerider.com/2023/04/02/2023-talaria-sting-r-mx4-first-look/"
-      },
-      "off_road_only": {
-        "value": true,
-        "source": "https://lunacycle.com/talaria-sting-r-mx4"
       }
     }
   }

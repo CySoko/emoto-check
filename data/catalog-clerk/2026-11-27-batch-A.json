@@ -1,0 +1,532 @@
+[
+  {
+    "model": "Sur-Ron Light Bee X (current US version: Light Bee X NA 2026)",
+    "maker": "SURRON (Sur-Ron)",
+    "maker_sites": ["https://www.surron.com"],
+    "model_years": "2026 'NA' (North America) version is the current US Light Bee X on surron.com. Changes vs the maker's 2025 Light Bee X page (https://www.surron.com/lightbee/x): Maximum Power(Motor) 8000W -> 10kW; battery 60V/40Ah -> 72V/35Ah; top speed 46.6mph -> 50mph; curb weight 125.6lbs -> 130lb; riding modes 'Sports + Eco mode' -> 'S mode/E mode'; throttle curve 'Two-stage Adjustable' (2025) vs a 3-level throttle range setting in the 2026 manual. A 2024 Light Bee X manual is also listed (no 2024 web page). Sur-Ron also sells a separate next-generation 'Light Bee 2 X NA' (https://www.surron.com/lightbee/lightbee2: 24kW peak, 55.92mph, 143.3lb) that is NOT this model.",
+    "names_the_maker_uses": ["Light Bee X NA 2026", "Light Bee X NA", "Light Bee X 2025", "2025 Light Bee X", "Light Bee X", "2024 Light Bee X", "Light Bee", "QL4000DY-C (vehicle model in the 2026 NA owner's manual)"],
+    "specs": {
+      "motor_watts": {
+        "value": 4000,
+        "url": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quote": "Rated power: 4000w",
+        "note": "From the PARAMETERS LIST annex of 'Light Bee X Owner's Manual.pdf' listed for 'Light Bee X 2026' on https://www.surron.com/manual (manual says 'Version: QF26/B-NA-V1.0 Issue Date:2026.05.22' and 'This manual covers the following motorcycle ... Light Bee X NA'). In the PDF text the table labels and values come in two separate runs; I paired 'Rated power' with '4000w' by position and checked the pairing against values that also appear on the web page (830mm seat = 32.68in, 1255mm wheelbase = 49.41in, 10kW max power, 295N.m ~ 217ft-lb). The web spec page gives no rated power.",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "peak_watts": {
+        "value": 10000,
+        "url": "https://www.surron.com/lightbee/lightBeeNew",
+        "quote": "Maximum Power(Motor): 10kW",
+        "note": "Maker's label is 'Maximum Power(Motor)'; I treated maximum as peak. The 2026 NA manual's parameter list also gives 'Maximum power' 10kW. The surron.com home page labels the 2025 model's equivalent 8000W figure 'Peak Power'."
+      },
+      "max_speed_mph": {
+        "value": 50,
+        "url": "https://www.surron.com/lightbee/lightBeeNew",
+        "quote": "Top Speed: 50mph",
+        "note": "Only one top speed is given and it is not tied to a mode. The 2026 NA manual's parameter list gives 'Top speed' 80km/h (= 49.7 mph), same within rounding. Riding modes named: web 'Riding Mode: S mode/E mode'; manual 'SPORTS + ECO mode' (parameter list) and 'SPORT, ECO and DAILY' (handlebar controls). No per-mode speeds anywhere I read."
+      },
+      "advertised_speed_mph": {
+        "value": 50,
+        "url": "https://www.surron.com/lightbee/lightBeeNew",
+        "quote": "Top Speed: 50mph",
+        "note": "Maker publishes a single top speed and does not say which mode is the default or give any per-mode speed, so I used the single figure. If advertised must strictly be the default mode's speed, change this to null."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quote": "The Riding Mode Switch toggles between SPORT, ECO and DAILY riding modes.",
+        "note": "Maker lists riding modes but never says a mode, setting, key or the app goes faster than the default, and never names the default mode. The web page's app section ('Learning Mode L1' / 'Advanced Mode L2', 'visualized angle parameters') reads as wheelie/angle control, not speed. Left null.",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quote": "Left & Right Foot Pegs Installation Screw",
+        "note": "Maker text mentions foot pegs (torque table; warranty also lists 'foot pegs' as wear items) and never mentions pedals, but no maker sentence says it has no pedals. Photos on the product page show a motorcycle-style bike with foot pegs and no pedals. Left null.",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quote": "④Throttle range (F1 F2 F3). Factory default is F1(At the same speed, the throttle rotation range required progressively decreases from Level F1 to F3. Available in Sport Mode only).",
+        "note": "",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "weight_lbs": {
+        "value": 130,
+        "url": "https://www.surron.com/lightbee/lightBeeNew",
+        "quote": "Curb Weight: 130lb",
+        "note": "Curb weight. The 2026 NA manual lists 'Dry/Curb weight' as 59kg (one value, ~130 lb)."
+      },
+      "off_road_only": {
+        "value": true,
+        "url": "https://surron-file.oss-cn-hangzhou.aliyuncs.com/mp/20260601100235_%E8%BD%BB%E8%9C%82%E5%8C%97%E7%BE%8E%E8%AF%B4%E6%98%8E%E4%B9%A6V1.0-260522%E3%80%9026%E6%AC%BE%E3%80%91.pdf",
+        "quote": "Please comply with local laws and regulations, the Light Bee oﬀ-road version (X version) is prohibited from driving on public roads.",
+        "note": "Safe Riding Requirements section of the 2026 NA owner's manual linked from https://www.surron.com/manual. 'oﬀ' is the PDF's ff-ligature character, kept as extracted. The web spec page has no off-road-only sentence; the help center's answer to 'Can my vehicle be registered?' is 'Please consult your local dealer and the local traffic management department.'",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not applicable: the maker calls it an electric motorcycle and states no e-bike class."
+      }
+    },
+    "missing": ["unlockable", "has_pedals", "class_stated"],
+    "questions_for_cy": [
+      "Rated power (4000w), the throttle text and the off-road-only sentence come from the owner's manual PDF that surron.com/manual links to (hosted on Sur-Ron's own file storage). I read its text layer inside the browser rather than with get_page_text, and the rated-power row was rebuilt by pairing labels and values by position. OK to use?",
+      "Should maker text that names foot pegs (and never pedals) count as has_pedals = false? I left it null for every e-moto in this batch.",
+      "Listings may call the next-gen 'Light Bee 2 X NA' a 'Light Bee X'. Add it as its own catalog entry? (24kW peak, 55.92mph, 143.3lb per https://www.surron.com/lightbee/lightbee2)",
+      "I treated 'Maximum Power(Motor)' as peak power. Agree?"
+    ]
+  },
+  {
+    "model": "Talaria XXX (also sold as Talaria X3)",
+    "maker": "Talaria",
+    "maker_sites": [],
+    "model_years": "unknown",
+    "names_the_maker_uses": [],
+    "specs": {
+      "motor_watts": {"value": null, "url": "", "quote": "", "note": "No verifiable Talaria-owned website found; nothing recorded. See questions_for_cy."},
+      "peak_watts": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "max_speed_mph": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "advertised_speed_mph": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "unlockable": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "has_pedals": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "has_throttle": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "weight_lbs": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "off_road_only": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "class_stated": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."}
+    },
+    "missing": ["motor_watts", "peak_watts", "max_speed_mph", "advertised_speed_mph", "unlockable", "has_pedals", "has_throttle", "weight_lbs", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "I could not find a website I can verify as Talaria's own. Many lookalike shop sites claim to be the official Talaria site (for example talaria.us.com, talaria.cn.com, talariacn.com, talariaebikebrand.com, talariae-bike.com, talariausa.us.com) and they disagree on prices and specs; talaria.com is an unrelated company and talaria.com.cn did not load. Press coverage describes Luna Cycle (lunacycle.com) as Talaria's US importer, but I found no Talaria-owned page naming Luna as the official US distributor, so under the rules I used none of them. Do you know Talaria's genuine domain, or do you want to allow Luna Cycle as the US source?"
+    ]
+  },
+  {
+    "model": "79Bike Falcon Pro",
+    "maker": "79BIKE",
+    "maker_sites": ["https://79bike.com"],
+    "model_years": "not stated by the maker (product page title says 'Electric Dirt Bike(released)')",
+    "names_the_maker_uses": ["79BIKE Falcon Pro", "Falcon Pro"],
+    "specs": {
+      "motor_watts": {
+        "value": null,
+        "url": "https://79bike.com/products/79bike-falcon-pro",
+        "quote": "",
+        "note": "No rated/nominal/continuous power given. The page also has a headline '10000W HIGH-EFFICIENCY MID-MOUNTED MOTOR' with no label, which matches the spec row that calls 10KW the peak."
+      },
+      "peak_watts": {
+        "value": 10000,
+        "url": "https://79bike.com/products/79bike-falcon-pro",
+        "quote": "MOTOR POWER: 10KW PEAK",
+        "note": "Same page also shows '10000 W Peak Power'."
+      },
+      "max_speed_mph": {
+        "value": 56,
+        "url": "https://79bike.com/products/79bike-falcon-pro",
+        "quote": "TOP SPEED: 56MPH",
+        "note": "Same page also shows '56 MPH Maximum speed'. No riding modes or per-mode speeds are described; the page only mentions that 'the gear shift now includes a neutral(N)mode'."
+      },
+      "advertised_speed_mph": {
+        "value": 56,
+        "url": "https://79bike.com/products/79bike-falcon-pro",
+        "quote": "TOP SPEED: 56MPH",
+        "note": "Single top speed, not tied to a mode."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://79bike.com/products/79bike-falcon-pro",
+        "quote": "Furthermore, we have introduced NFC unlocking, allowing you to start the vehicle with just a simple touch of your phone.",
+        "note": "'NFC unlocking' is for starting the bike, not speed. No mode, setting or app that raises speed is described."
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://79bike.com/products/79bike-falcon-pro",
+        "quote": "",
+        "note": "No maker text about pedals or foot pegs. The main product photo shows a dirt bike with foot pegs and no pedals (photo only)."
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://79bike.com/pages/warranty-policy",
+        "quote": "Throttle: 12 months",
+        "note": "Listed among components covered for 'All electric dirt motorcycles purchased from 79BIKE'; not specific to the Falcon Pro."
+      },
+      "weight_lbs": {
+        "value": 130,
+        "url": "https://79bike.com/products/79bike-falcon-pro",
+        "quote": "UNIT WEIGHT: 130LBS",
+        "note": "Page also shows '130 LBS Lightweight body'."
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "https://79bike.com/",
+        "quote": "At 79Bike, we're dedicated to building the ultimate off-road e-moto.",
+        "note": "Maker calls it an 'Electric Dirt Bike' / off-road e-moto and lists 'OFF ROAD TIRE 19/19(70/100-19)', but nowhere says off-road only, not street legal, or not for public roads (checked product page, FAQ, warranty and terms). Maker page also says 'RECOMMENDED AGE 18+'."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not applicable: no e-bike class stated."
+      }
+    },
+    "missing": ["motor_watts", "unlockable", "has_pedals", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "79Bike gives only a peak figure (10KW PEAK); no rated power anywhere on its site. Leave motor_watts null?"
+    ]
+  },
+  {
+    "model": "E Ride Pro SS 2.0 (also listed as 'E Ride Pro 2.0 SS')",
+    "maker": "E RIDE PRO (E Ride Pro, Inc.)",
+    "maker_sites": ["https://www.eridepro.com"],
+    "model_years": "not stated by the maker",
+    "names_the_maker_uses": ["PRO SS 2.0", "Pro SS 2.0", "Pro SS", "Pro-SS", "SS 2.0", "Pro S / Pro SS 2.0 (shared owner's manual)"],
+    "specs": {
+      "motor_watts": {
+        "value": 5000,
+        "url": "https://www.eridepro.com/products/pro-ss-2-0",
+        "quote": "MOTOR POWER: 5 KW Rated/12 KW Peak",
+        "note": "The owner's manual (Main Specs of Pro SS 2.0) says 'RATED POWER: 5,000W (6KW)', which contradicts itself (5,000W vs 6KW). I used the web page's 5 KW."
+      },
+      "peak_watts": {
+        "value": 12000,
+        "url": "https://www.eridepro.com/products/pro-ss-2-0",
+        "quote": "MOTOR POWER: 5 KW Rated/12 KW Peak",
+        "note": "Manual agrees: 'PEAK POWER: 12,000W (12KW)'. Support FAQ: 'E Ride Pro bikes come with 2 power modes: Eco mode (3 kW peak) and Sport mode (12 kW peak).'"
+      },
+      "max_speed_mph": {
+        "value": 62,
+        "url": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+        "quote": "TOP SPEED: 62MPH (100KM/H)",
+        "note": "MAKER PAGES DISAGREE: the product page says 'TOP SPEED: 55 mph' (https://www.eridepro.com/products/pro-ss-2-0); the owner's manual linked from https://www.eridepro.com/pages/user-manual says 62MPH (100KM/H) under 'Main Specs of Pro SS 2.0'. I used the higher figure per the highest-speed rule. Modes: Sport and Eco; Eco reduces top speed (no Eco speed given).",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "url": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+        "quote": "S and E modes can be freely switched, with the system defaulting to the energy-saving Eco mode.",
+        "note": "The default mode is Eco, and the maker says Eco reduces top speed but gives no Eco speed. The headline speeds (55 mph web / 62 MPH manual) are for the faster mode, so the default mode's speed is unknown.",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "unlockable": {
+        "value": true,
+        "url": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+        "quote": "When you choose \"SPORT\" mode, the power output, speed acceleration, and top speed are increased, this is more suitable for the experienced rider.",
+        "note": "Default is Eco ('...with the system defaulting to the energy-saving Eco mode.'); the manual also says 'When you choose “ ECO ” mode, the power output, speed acceleration and top speed are reduced, which is more suitable for the novice rider, and riders who want more battery range.' (spaces around ECO are a text-extraction artifact). Sport is a selectable mode with a higher top speed than the default.",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://www.eridepro.com/pages/support",
+        "quote": "Out of the box, both Pro S and Pro SS models are approximately 95% assembled. The handle bars, front end fenders, foot pegs, front wheel, display, mudguards, front number plate, and a rear shock bolt need to be assembled upon delivery.",
+        "note": "Maker text names foot pegs and never mentions pedals, but no sentence says it has no pedals. Left null."
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://www.eridepro.com/pages/support",
+        "quote": "To troubleshoot a wiring issue, start by inspecting all connections, especially near the battery, motor, and throttle.",
+        "note": "General E Ride Pro FAQ. The Pro S / Pro SS 2.0 manual also describes 'the throttle handle'."
+      },
+      "weight_lbs": {
+        "value": 152,
+        "url": "https://www.eridepro.com/products/pro-ss-2-0",
+        "quote": "UNIT WEIGHT: 152 lbs",
+        "note": "MAKER PAGES DISAGREE: the owner's manual says 'Unit Weight: 139LB （ 63KGS ）' (spacing as extracted). I used the current product page."
+      },
+      "off_road_only": {
+        "value": true,
+        "url": "https://cdn.shopify.com/s/files/1/0781/7524/0406/files/PRO-S-PRO-SS-2.0-OWNERS-MANUAL-FINAL.pdf",
+        "quote": "This product is for off-road use only.",
+        "note": "Pro S / Pro SS 2.0 owner's manual linked from https://www.eridepro.com/pages/user-manual. Manual also says 'The recommended age of use is 16 years old and up.' Support FAQ (https://www.eridepro.com/pages/support): 'No. For safety precautions and law regulations, we do not advise E Ride Pro to be ridden on the freeway as it is designed to be ridden off-road or dirt trails.'",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not applicable: no e-bike class stated."
+      }
+    },
+    "missing": ["advertised_speed_mph", "has_pedals", "class_stated"],
+    "questions_for_cy": [
+      "Top speed: product page says 55 mph, owner's manual says 62MPH (100KM/H). I recorded 62 as max_speed_mph. Keep the higher figure, or ask E Ride Pro?",
+      "Weight: product page 152 lbs vs manual 139LB (63KGS). I recorded 152. OK?",
+      "Manual's rated power reads '5,000W (6KW)', which contradicts itself; I used the web page's '5 KW Rated'. OK?"
+    ]
+  },
+  {
+    "model": "MotoTec 72v 5000w Pro Electric Dirt Bike (sellers' '72v Pro')",
+    "maker": "MotoTec (MotoTec USA)",
+    "maker_sites": ["https://mototecusa.com"],
+    "model_years": "not stated by the maker",
+    "names_the_maker_uses": ["MotoTec 72v 5000w Pro Electric Dirt Bike Lithium Blue", "MotoTec 72v 5000w Pro Electric Dirt Bike Lithium Grey", "MotoTec 72v 5000w Pro Electric Dirt Bike Lithium Red", "MotoTec 72v Pro Electric Dirt Bike 5000w Lithium Blue", "MotoTec Pro 72v 5000w", "HP117E (on the owner's manual cover)", "MT-Dirt-Pro-5000_Blue (part number)"],
+    "specs": {
+      "motor_watts": {
+        "value": 3000,
+        "url": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+        "quote": "Power: Nominal 3000W Peak 5000W - 72V",
+        "note": "From the TECHNICAL SPECIFICATION SHEET in the owner's manual linked as 'MotoTec Pro 72v 5000w - Product Manual' on https://mototecusa.com/mototec-product-manuals.html (cover: 'MotoTec Pro 72v 5000w OWNER’S MANUAL ELECTRIC DIRT BIKE HP117E'). The product page says only 'Motor: 72 Volt 5000 Watt (QS Brushless)' with no rated/peak label; the manual calls the motor 'Mid-drive motor with gearbox'. Tire sizes match between page and manual (70/100-17, 90/100-14).",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "peak_watts": {
+        "value": 5000,
+        "url": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+        "quote": "Power: Nominal 3000W Peak 5000W - 72V",
+        "note": "Product page's unlabeled 'Motor: 72 Volt 5000 Watt (QS Brushless)' matches the manual's peak figure.",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "max_speed_mph": {
+        "value": 50,
+        "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quote": "Top Speed: 50 MPH (rider weight and terrain dependent)",
+        "note": "Speeds by mode: '3 Speeds: 25,37,50 mph (handlebar switch)'. The page also offers 'Controller Parameter Adjustment via Bluetooth: (top speed, starting power, throttle response)' with an optional adapter; it does not say whether top speed can be set above 50 mph. The manual gives no speeds."
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quote": "3 Speeds: 25,37,50 mph (handlebar switch)",
+        "note": "Maker gives three mode speeds but does not say which is the default, so the default-mode speed is unknown. Headline figure is 'Top Speed: 50 MPH'."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quote": "Controller parameter adjustment via Bluetooth with optional adapter (top speed, starting power, throttle response)",
+        "note": "A handlebar switch (25/37/50 mph) and an optional Bluetooth adapter that adjusts 'top speed' are described, but the maker never says which speed is the default or that the adjustment goes above the advertised 50 mph. Leaning true, but left null for your call."
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quote": "",
+        "note": "No maker text about pedals or foot pegs. Main product photo shows a dirt bike with foot pegs and no pedals (photo only)."
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quote": "Throttle: Variable twist-grip",
+        "note": ""
+      },
+      "weight_lbs": {
+        "value": 182,
+        "url": "https://mototecusa.com/mototec-72v-pro-electric-dirt-bike-5000w-lithium-blue.html",
+        "quote": "Product Weight: 182 lbs",
+        "note": "Box weight listed separately as 205 lbs."
+      },
+      "off_road_only": {
+        "value": true,
+        "url": "https://mototecusa.com/assets/manuals/mototec-pro-dirt-bike-72v-5000w-product-manual.pdf",
+        "quote": "Never use the vehicle on public road. OFF ROAD use only.",
+        "note": "Owner's manual. Also: 'OFF ROAD USE ONLY! The Electric Bikes are designed for off - road use only and must not be used o n public roads or sidewalks.' (stray spaces in 'off - road' and 'o n' are text-extraction artifacts). Manual also says 'This bike is not designed to be used by children under 16 years old.' The product page itself only says 'Great for driveway, backyard or dirt track racing.'",
+        "via": "pdf-text-layer read in browser (not get_page_text)"
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not applicable: no e-bike class stated."
+      }
+    },
+    "missing": ["advertised_speed_mph", "unlockable", "has_pedals", "class_stated"],
+    "questions_for_cy": [
+      "The product page lists the motor only as '72 Volt 5000 Watt' (no rated/peak label). I took rated 3000W / peak 5000W from the owner's manual linked on mototecusa.com. OK?",
+      "Should 'Controller Parameter Adjustment via Bluetooth: (top speed, ...)' plus a 25/37/50 mph switch count as unlockable = true even though the maker never names the default speed or says the adjustment exceeds 50 mph?",
+      "MotoTec also sells a different 'MotoTec 72v 7000w Pro Electric Dirt Bike'. Listings saying '72v Pro' could mean either; it is not recorded here."
+    ]
+  },
+  {
+    "model": "Segway Dirt eBike X260",
+    "maker": "Segway (Segway Inc.)",
+    "maker_sites": ["https://www.segway.com", "https://store.segway.com"],
+    "model_years": "unknown (the X260 pages are no longer on Segway's US sites)",
+    "names_the_maker_uses": ["Segway Dirt eBike X260 (name from the old store URL; current Xaber 300 page title says 'The Evolution of X260')"],
+    "specs": {
+      "motor_watts": {"value": null, "url": "https://store.segway.com/segway-dirt-ebike-x260", "quote": "", "note": "Page no longer exists: this URL now redirects to the Xaber 300 page (https://store.segway.com/xaber300-electric-dirt-bike). See questions_for_cy."},
+      "peak_watts": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."},
+      "max_speed_mph": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."},
+      "advertised_speed_mph": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."},
+      "unlockable": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."},
+      "has_pedals": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."},
+      "has_throttle": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."},
+      "weight_lbs": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."},
+      "off_road_only": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."},
+      "class_stated": {"value": null, "url": "", "quote": "", "note": "Not recorded (maker's X260 pages gone)."}
+    },
+    "missing": ["motor_watts", "peak_watts", "max_speed_mph", "advertised_speed_mph", "unlockable", "has_pedals", "has_throttle", "weight_lbs", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "The X260 looks discontinued and Segway has removed it: store.segway.com/segway-dirt-ebike-x260 redirects to the Xaber 300 page; segway.com/dirt-ebike and segway.com/dirt-ebike/dirt-ebike-specs redirect to the Segway home page; store.segway.com/old-data-36 and the store blog comparison page return 404; olddata2.segway.com (an old Segway host that search results show holding the X260 page and its user manual) would not load; Segway's US support site lists no X260. Do you want me to use an Internet Archive copy of Segway's own X260 spec page, or mark the model as unsupported? (Its successor, the Xaber 300, is a different bike.)"
+    ]
+  },
+  {
+    "model": "Sur-Ron Hyper Bee (youth model)",
+    "maker": "SURRON (Sur-Ron)",
+    "maker_sites": ["https://www.surron.com"],
+    "model_years": "Menu card names it 'Hyper Bee X 2026'; the manual page lists 'Hyper Bee 2025' and 'Hyper Bee 2026' owner's manuals. The spec page itself names no year, so I can't say what changed between years.",
+    "names_the_maker_uses": ["Hyper Bee", "Hyper Bee X", "Hyper Bee X 2026", "Hyper Bee 2025", "Hyper Bee 2026"],
+    "specs": {
+      "motor_watts": {
+        "value": null,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "",
+        "note": "No rated/continuous power on the page. The Hyper Bee 2025 and 2026 owner's manuals on surron.com/manual had no readable text layer, so I couldn't check them."
+      },
+      "peak_watts": {
+        "value": 8000,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "Maximum Power(Motor): 8kW",
+        "note": "Treated 'Maximum Power' as peak. The surron.com home page carousel shows '8000W Maximum Power(Motor)' for 'Hyper Bee X'."
+      },
+      "max_speed_mph": {
+        "value": 40,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "Top Speed: 40mph",
+        "note": "Single top speed. Modes listed as 'Riding Mode: 1/2/3/Reverse R'; also 'Throttle Curve: Three-stage Adjustable' and 'Intercom function｜Power mode setting'. No per-mode speeds given in text."
+      },
+      "advertised_speed_mph": {
+        "value": 40,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "Top Speed: 40mph",
+        "note": "Single top speed, not tied to a mode; the maker doesn't say which of modes 1/2/3 is the default or give their speeds. If advertised must strictly be the default mode's speed, change to null."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "Riding Mode: 1/2/3/Reverse R",
+        "note": "Modes, a 'Power mode setting', an app ('APP connection') and a 'Remote control function' are listed, but the text never says any of them goes faster than the default. Left null."
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "",
+        "note": "No text about pedals or pegs. Photos show a small motocross-style bike with foot pegs and no pedals (photo only)."
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "Throttle Curve: Three-stage Adjustable",
+        "note": ""
+      },
+      "weight_lbs": {
+        "value": 85.98,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "Curb Weight: 85.98lbs",
+        "note": ""
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "https://www.surron.com/hyperbee",
+        "quote": "Tires Type: Front-60/100-14 Off-Road Rear-70/100-12 Off-Road",
+        "note": "No text says off-road only / not street legal. The tires are labeled Off-Road, and an image (not text) on the page says 'Both an off-road powerhouse and an outdoor toy'. The page's text also never says 'youth' or gives an age; the youth framing is not in the maker's text I could read."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not applicable: no e-bike class stated."
+      }
+    },
+    "missing": ["motor_watts", "unlockable", "has_pedals", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "Most of the Hyper Bee marketing (including any age or youth wording and the 'hyper bee 14/12' label) is inside images, and both Hyper Bee manuals are image-only PDFs. Do you want a second pass that reads the images, or keep only text-quoted specs?"
+    ]
+  },
+  {
+    "model": "Yozma IN 10",
+    "maker": "Yozma (Yozma Sport / 'Yozma US')",
+    "maker_sites": ["https://yozmasport.com"],
+    "model_years": "not stated by the maker",
+    "names_the_maker_uses": ["Yozma IN 10", "IN 10", "IN10", "Yozma IN 10 Off-Road Electric Mini Dirt Bike For Teens & Adults", "Yozma IN 10 Electric Mini Dirt Bike", "IN 10 Red", "IN 10 Black"],
+    "specs": {
+      "motor_watts": {
+        "value": 1200,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "The IN 10 features a 1200W rated / 2600W peak direct drive brushless motor, offering strong acceleration and climbing power.",
+        "note": "FAQ answer on the product page (collapsed accordion; read from the page's FAQ data with JavaScript because get_page_text didn't show it). The site FAQ page agrees on 1200W rated.",
+        "via": "page FAQ data read in browser with JavaScript (not get_page_text)"
+      },
+      "peak_watts": {
+        "value": 2600,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "Motor: 2600W Peak, Brushless Motor",
+        "note": "MAKER PAGES DISAGREE: the product page says 2600W peak in the spec table, the comparison table ('Peak Power 2600 W') and its FAQ, but the site FAQ page (https://yozmasport.com/pages/faq) says 'The IN10 features a 1200W rated / 3000W peak direct drive brushless motor, offering strong acceleration and climbing power.' Motor type also differs: product page body text says '2600W mid-drive motor', both FAQs say 'direct drive'."
+      },
+      "max_speed_mph": {
+        "value": 40,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "Top Speed: 40MPH",
+        "note": "Spec table: 'Top speed: 28-40 Mph'. Modes (product-page FAQ): '1st Mode: 18 mph (29 km/h)- 2nd Mode: 24 mph (38 km/h)- 3rd Mode: 40 mph (64 km/h)'. Another FAQ answer: 'The Yozma IN 10 reaches up to 28-40 MPH (about 64 km/h) in the third speed mode.' A range chart image (not text) labels the modes 19, 25 and 40 Mph."
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "Ride Mode: Three-speed Zero Start",
+        "note": "Three mode speeds given (18/24/40 mph) but the maker doesn't say which is the default, so the default-mode speed is unknown. The headline is 'Top Speed: 40MPH'; the '28-40 Mph' range is never explained."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "Yes. Our e-bike features three adjustable riding modes, allowing you to choose the ideal balance between speed and range:- 1st Mode: 18 mph (29 km/h)- 2nd Mode: 24 mph (38 km/h)- 3rd Mode: 40 mph (64 km/h)",
+        "note": "Default mode not stated. The maker also sells a 'FarDriver Controller Bluetooth Programming Dongle' as an IN 10 accessory, but its product page has no description of what it changes. Left null.",
+        "via": "page FAQ data read in browser with JavaScript (not get_page_text)"
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "Right Pedals*1",
+        "note": "AMBIGUOUS: the 'What's In The Box' list says 'Right Pedals*1', and the FAQ page says 'Yozma IN 10 comes 90% pre-assembled. You’ll need to install parts like the front wheel, handlebars, fenders, and pedals.' Photos show a mini dirt bike with foot pegs and no bicycle pedals, so 'pedals' probably means foot pegs, but that's my reading of photos, not maker text. Left null."
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "Twist the throttle and experience true dirt bike performance—pure adrenaline, total confidence.",
+        "note": ""
+      },
+      "weight_lbs": {
+        "value": 121,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "Bike Weight: 121lbs（55kg)",
+        "note": "From the Specification tab of the product page."
+      },
+      "off_road_only": {
+        "value": true,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "Road: Off-Road Only",
+        "note": "Spec-table row on the product page's Specification tab. The page's safety tips also say 'Do not ride on highways'. Age: 'Recommended for users 3.94ft - 5.9ft tall and aged 14 years and above.' (FAQ)."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "https://yozmasport.com/products/in-10",
+        "quote": "",
+        "note": "No e-bike class stated. The FAQ calls it 'Our e-bike' once, but the bike is sold as an off-road electric mini dirt bike."
+      }
+    },
+    "missing": ["advertised_speed_mph", "unlockable", "has_pedals", "class_stated"],
+    "questions_for_cy": [
+      "Peak power: 2600 W on the product page vs 3000W on the FAQ page. I recorded 2600 (product page, three places). OK?",
+      "The maker uses the word 'pedals' ('Right Pedals*1' in the box; 'install ... pedals' in assembly). It almost certainly means foot pegs, but should has_pedals stay null, be false, or be true?",
+      "Several IN 10 facts (rated watts, mode speeds, age) are FAQ answers in collapsed accordions that I read from the page's own FAQ data with JavaScript, not from get_page_text. OK to use?"
+    ]
+  },
+  {
+    "model": "Talaria Sting R MX4",
+    "maker": "Talaria",
+    "maker_sites": [],
+    "model_years": "unknown",
+    "names_the_maker_uses": [],
+    "specs": {
+      "motor_watts": {"value": null, "url": "", "quote": "", "note": "No verifiable Talaria-owned website found; nothing recorded. See questions_for_cy."},
+      "peak_watts": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "max_speed_mph": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "advertised_speed_mph": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "unlockable": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "has_pedals": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "has_throttle": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "weight_lbs": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "off_road_only": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."},
+      "class_stated": {"value": null, "url": "", "quote": "", "note": "Not recorded (no maker source)."}
+    },
+    "missing": ["motor_watts", "peak_watts", "max_speed_mph", "advertised_speed_mph", "unlockable", "has_pedals", "has_throttle", "weight_lbs", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "Same problem as the Talaria XXX: I couldn't verify any site as Talaria's own (many lookalike 'official' shops), and I found no Talaria-owned page naming a US distributor. Luna Cycle appears in press as the US importer. Tell me the genuine Talaria domain, or whether Luna Cycle may be used."
+    ]
+  }
+]

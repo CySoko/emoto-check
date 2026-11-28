@@ -1,7 +1,8 @@
 // Shared data shapes. These mirror docs/spec.md Section 4 — change both together.
 
 // The exact sentence a fact comes from (check 1). `section` is the statute section or page name.
-export type Quote = { text: string; url: string; section: string };
+// linked_from: the maker's (or official) page that links a document hosted elsewhere, e.g. a manual on a CDN.
+export type Quote = { text: string; url: string; section: string; linked_from?: string };
 
 // `source` is the primary URL. Facts built from a checked draft or the Clerk also keep `quotes`.
 // `condition` is short parent-facing words shown with the value, e.g. "unless the town bans it" (check 7).

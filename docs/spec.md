@@ -95,7 +95,7 @@ Every fact is stored as `{ "value": ..., "source": "<url>", "quotes": [{ "text",
 - `age_ok`, `where_ride` grid, `where_conditions` (the condition or unknown behind each row: no bare "Yes" or "Unknown"), `unlock_flag`, `missing_facts`
 
 ### 4.4 Catalog (`data/catalog.json`)
-Every model in the test set, with specs the Clerk recorded from the maker's own pages, each with its exact text (`quotes`), plus `maker_sites` and `model_years`. "Off-road use only" is quoted from one of the maker's sites. It is a check on the bike reader, not a list of recommendations.
+Every model in the test set, with specs the Clerk recorded from the maker's own pages, each with its exact text (`quotes`), plus `maker_sites` and `model_years`. "Off-road use only" is quoted from one of the maker's sites, or from a maker document (an owner's manual) that the maker's site links (`quotes[].linked_from`). Built by `scripts/catalog-from-clerk.ts` from the Clerk's batches; a model with no maker source the Clerk could verify isn't added. It is a check on the bike reader, not a list of recommendations.
 
 ## 5. Verdict card
 

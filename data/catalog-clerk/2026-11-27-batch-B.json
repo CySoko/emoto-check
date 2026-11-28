@@ -1,0 +1,849 @@
+[
+  {
+    "model": "Nireeka Spectrx Plus",
+    "maker": "Nireeka",
+    "maker_sites": ["https://nireeka.com"],
+    "model_years": "Not stated on any maker page I read. Sold as a current model on nireeka.com (Nov 2026).",
+    "names_the_maker_uses": ["Nireeka Spectrx", "Spectrx", "Spectrx Plus", "Nireeka Spectrx Plus"],
+    "specs": {
+      "motor_watts": {
+        "value": 4000,
+        "url": "https://nireeka.com/pages/spectrx-the-fastest-nireeka-ever",
+        "quote": "* The nominal power is 4000W, which represents the sustained output the motor can deliver efficiently under normal riding conditions. The peak power is 6000W, available for short bursts of acceleration and high-performance demands.",
+        "note": "This page covers the Spectrx line as a whole. It links both Spectrx Plus and Spectrx Fat, and both configurators list the same '6000W Motor / CYC X1 Pro Gen 4'. Nireeka's own pages disagree. The Plus card on https://nireeka.com/ says 'The published motor rating is 6,000 W with the CYC X1 Pro Gen 4.' and doesn't say whether that is peak or nominal. Nireeka's spare-part page for the same motor (https://nireeka.com/products/cyc-x1-pro-gen-4-6000w-mid-drive-motor) says 'Power 5000W' / 'Peak Power 6000W' / 'Motor Code X1 Pro Gen 4 5000W', with 'Model Compatibility Nireeka Spectrx'. Every one of these figures is far above 750 W."
+      },
+      "peak_watts": {
+        "value": 6000,
+        "url": "https://nireeka.com/pages/spectrx-the-fastest-nireeka-ever",
+        "quote": "The peak power is 6000W, available for short bursts of acceleration and high-performance demands.",
+        "note": "The same page also shows '6000 W' labelled '* Peak Power'. Nireeka's motor spare-part page agrees: 'Peak Power 6000W'."
+      },
+      "max_speed_mph": {
+        "value": 50,
+        "url": "https://nireeka.com/",
+        "quote": "The published motor rating is 6,000 W with the CYC X1 Pro Gen 4. The stated 50 mph top speed is throttle-dependent.",
+        "note": "Every speed the maker gives is 50 mph: the Plus card on the homepage says '50 miles per hour. Up to · throttle', and https://nireeka.com/pages/spectrx-the-fastest-nireeka-ever says 'With a max speed of 50mph/80kph, the Spectrx is one of the fastest ebikes on the market.' No other mode speeds are published on the web pages. The quote comes from the Spectrx Plus 'Configuration & range notes' accordion on the homepage. I expanded it; it is an on-page disclosure, not a dialog."
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Nireeka publishes only the 50 mph maximum. No web page I read gives a speed for a default, street or e-bike-class mode. The app manual PDF (see unlockable) describes a 'Street Mode' meant to be set to local legal limits but gives no number."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://cdn.shopify.com/s/files/1/0624/7314/2332/files/spectrx-app-manual-v12_029a4b8c-b0c7-4a58-b8e3-8efaed396226.pdf?v=1758061403",
+        "quote": "",
+        "note": "Probably true, but I have no word-for-word quote. The evidence is in Nireeka's 'Ride Control App User Manual' PDF. It is linked as 'Download App User's Manual' from https://nireeka.com/pages/spectrx-the-fastest-nireeka-ever, hosted on Nireeka's Shopify file CDN, and says it is compatible with Spectrx Plus and Fat. get_page_text cannot read PDFs, so I could only read it from screenshots. Its 'MODES & LEVELS (GEN 3/4)' page describes a Race Mode (a 'boost' or 'full power' mode) and a Street Mode that is 'intended to be set to your region's legal limits'; the rider can adjust both. The contents page also lists 'UNRESTRICTED MODE (PHOTON)', which looks like it is for a different CYC motor. These words are my reading of screenshots, not verified quotes."
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No maker page I could read says pedals or pedal assist for the Spectrx. There are only indirect hints. Nireeka's spare-part page for the Spectrx motor lists 'Crank Arm Length 170 mm' and 'Torque Sensor Gen 4 Torque Sensor'. The app manual PDF has a 'PEDAL ASSIST' section. Product photos show crank arms. The full spec sheet is behind a 'Full specs' button on the configurator that opens a dialog, and the Clerk rules say not to click those."
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://nireeka.com/products/nireeka-spectrx-plus",
+        "quote": "Thumb Throttle\nIncluded",
+        "note": "From the configurator's 'Throttle' option: a thumb throttle is included, and a 'Twist Throttle / Lekkie Premium Throttle' costs $119 extra. The homepage card also says '50 miles per hour. Up to · throttle'."
+      },
+      "weight_lbs": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not in any page text I could read. It is probably in the 'Full specs' dialog on the configurator, which I did not open."
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "https://nireeka.com/",
+        "quote": "These figures do not establish permission for public-road use.",
+        "note": "Nireeka says neither 'off-road only' nor 'street legal'. The closest wording is the homepage disclaimer quoted here, from the Spectrx Plus 'Configuration & range notes', and a line on the motor spare-part page: 'The X1 Pro Gen 4 is a high-powered mid-drive motor made for extreme power, off-road, and utility use.' Neither meets rule 7."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No class is stated on any page I could read. A search-engine snippet of this product page suggested that the spec sheet calls the thumb throttle Class 3 legal. I could not see that on the live page (it is probably inside the 'Full specs' dialog), so I have not recorded it. If it is there, it contradicts the 50 mph throttle top speed."
+      }
+    },
+    "missing": ["advertised_speed_mph", "unlockable", "has_pedals", "weight_lbs", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "Nireeka's own pages give three different motor figures: 4,000 W nominal (Spectrx page and Fat card), 'Power 5000W' (motor spare-part page), and 6,000 W called the 'published motor rating' (Plus card). I recorded 4000 nominal and 6000 peak. Is that OK?",
+      "The full spec sheet (weight, crankset or pedals, and possibly a 'Class 3 legal' throttle line) is behind a 'Full specs' button that opens a dialog. Do you want a session that is allowed to open it?",
+      "The app manual PDF describes Street and Race modes, which would make unlockable true, but get_page_text can't give me a word-for-word quote from a PDF. Should I accept a quote read from a screenshot, or leave it null?"
+    ]
+  },
+  {
+    "model": "Nireeka Spectrx Fat",
+    "maker": "Nireeka",
+    "maker_sites": ["https://nireeka.com"],
+    "model_years": "Not stated on any maker page I read. Sold as a current model on nireeka.com (Nov 2026).",
+    "names_the_maker_uses": ["Nireeka Spectrx", "Spectrx", "Spectrx Fat", "Nireeka Spectrx Fat"],
+    "specs": {
+      "motor_watts": {
+        "value": 4000,
+        "url": "https://nireeka.com/",
+        "quote": "6,000 watts. Peak · 4,000 W nominal",
+        "note": "From the Spectrx Fat card on the homepage. The Fat 'Configuration & range notes' say the same: 'Figures shown for the 4,000 W nominal / 6,000 W peak motor and 1,260 Wh battery.' So does https://nireeka.com/pages/spectrx-the-fastest-nireeka-ever: 'The nominal power is 4000W'. One maker page disagrees: Nireeka's spare-part page for the motor (https://nireeka.com/products/cyc-x1-pro-gen-4-6000w-mid-drive-motor) says 'Power 5000W' / 'Motor Code X1 Pro Gen 4 5000W'."
+      },
+      "peak_watts": {
+        "value": 6000,
+        "url": "https://nireeka.com/",
+        "quote": "Figures shown for the 4,000 W nominal / 6,000 W peak motor and 1,260 Wh battery.",
+        "note": "From the Spectrx Fat 'Configuration & range notes' accordion on the homepage, which I expanded (an on-page disclosure, not a dialog)."
+      },
+      "max_speed_mph": {
+        "value": 50,
+        "url": "https://nireeka.com/",
+        "quote": "The published maximum speed is 50 mph and the full-charge range is up to 45 miles (72 km).",
+        "note": "Every speed the maker gives is 50 mph: the Fat card says '50 miles per hour. Up to · max configuration', and the Spectrx page says 'With a max speed of 50mph/80kph'. No other mode speeds are published on the web pages."
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Same as the Plus: Nireeka gives only the 50 mph maximum, with no speed for a default, street or e-bike-class mode."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://cdn.shopify.com/s/files/1/0624/7314/2332/files/spectrx-app-manual-v12_029a4b8c-b0c7-4a58-b8e3-8efaed396226.pdf?v=1758061403",
+        "quote": "",
+        "note": "Same PDF as for the Spectrx Plus; the manual says it covers both Plus and Fat. It describes Street and Race modes, but I read it only from screenshots, so there is no verified quote. See the Plus entry."
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Same as the Plus: no page text I could read says pedals. The spec sheet is behind the 'Full specs' dialog."
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://nireeka.com/products/nireeka-spectrx-fat",
+        "quote": "Thumb Throttle\nIncluded",
+        "note": "From the configurator's 'Throttle' option. A twist throttle is a $119 upgrade."
+      },
+      "weight_lbs": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not in any page text I could read. It is probably in the 'Full specs' dialog, which I did not open."
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "https://nireeka.com/",
+        "quote": "These figures do not establish permission for public-road use.",
+        "note": "This disclaimer also appears in the Fat's 'Configuration & range notes'. Nireeka says neither 'off-road only' nor 'street legal'."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No class is stated on any page I could read. The same unverified search-snippet hint about a 'Class 3 legal' throttle applies; see the Plus entry."
+      }
+    },
+    "missing": ["advertised_speed_mph", "unlockable", "has_pedals", "weight_lbs", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "The 4,000 W nominal figure on the Fat's own card conflicts with 'Power 5000W' on Nireeka's motor spare-part page. I kept 4000. Is that OK?",
+      "I split the Spectrx into Plus and Fat because Nireeka sells them as separate products with their own configurators. Do you want them merged into one 'Nireeka Spectrx' catalog entry?"
+    ]
+  },
+  {
+    "model": "Scott Strike 20",
+    "maker": "SCOTT Sports",
+    "maker_sites": ["https://www.scott-sports.com/us/en/"],
+    "model_years": "Not stated. Marked 'NEW' on Scott's US Strike category page (https://www.scott-sports.com/us/en/products/bike-ebikes-mtb-trail-strike) in Nov 2026. This is one of the two current US Strike models.",
+    "names_the_maker_uses": ["Scott Strike 20 Bike", "Strike 20", "Strike"],
+    "specs": {
+      "motor_watts": {
+        "value": 250,
+        "url": "https://www.bosch-ebike.com/us/products/performance-line-cx",
+        "quote": "Rated continuous output 250 W",
+        "note": "This is from Bosch's US page for the Performance Line CX (BDU384Y). Scott's Strike 20 spec table names that motor ('Drive Unit' / 'Bosch Performance Line CX (BDU384Y)'). Scott itself gives only a peak figure. On Scott's US e-MTB page, the menu link labelled 'Strike eRide' goes to the Strike category, which now lists only Strike 20 and Strike 30."
+      },
+      "peak_watts": {
+        "value": 750,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-20-bike?article=4276368535012",
+        "quote": "At its core lies Bosch's Performance CX motor, delivering up to 120Nm of torque and 750W peak output that translates smoothly into controlled, reliable power across every trail condition.",
+        "note": "Bosch's US page agrees: 'Maximum power 750 W', and 'Actual power is marginally less than 750 W to ensure regulatory compliance.' On Scott's page, get_page_text grabbed an accessory card instead of the bike text, so I copied this sentence from the page's DOM text with a read-only script.",
+        "via": "page_dom"
+      },
+      "max_speed_mph": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott's Strike 20 page gives no speed and no class. Bosch's US page for BDU384Y says 'Max. supported speed 20 mph', but the rules allow the motor maker's page only for rated watts, so I did not use it."
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott does not state one. See max_speed_mph."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott mentions adjustable riding modes through the Intuvia 200 display and the Bosch App but describes no faster mode. Bosch's page says torque, power and support can be raised in the eBike Flow app; that is the 'performance upgrade', and Bosch does not describe it as raising assist speed."
+      },
+      "has_pedals": {
+        "value": true,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-20-bike?article=4276368535012",
+        "quote": "Engineered for power, precision, and confidence across all trails, this 150mm full-suspension alloy 29er combines substantial ride capacity with handling that inspires trust from the first pedal stroke.",
+        "note": "The spec table also lists 'Crankset' / 'FSA alloy'. There is no 'Pedals' row; many mountain bikes are sold without pedals.",
+        "via": "page_dom"
+      },
+      "has_throttle": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No throttle appears in Scott's key features or full spec table, but Scott never says the bike has no throttle."
+      },
+      "weight_lbs": {
+        "value": 54.67,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-20-bike?article=4276368535012",
+        "quote": "Approx weight in LBS\n54.67",
+        "note": "Also listed as 'Approx weight in KG' / '24.8'. The page doesn't say which size was weighed. The spec table is in the 'Technical Specifications' accordion, which I expanded.",
+        "via": "read_page"
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott says nothing either way."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott states no class."
+      }
+    },
+    "missing": ["max_speed_mph", "advertised_speed_mph", "unlockable", "has_throttle", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "This US-site spec table lists 'Charger' / 'Bosch 4A Charger 230V'. 230 V is European mains voltage, so the table may be shared with non-US versions. Should I trust it as the US spec?",
+      "The page's key features say 'Bosch Perf. Upgrade up to 100Nm', but the description says 'up to 120Nm'. This is a torque disagreement only; no field here depends on it."
+    ]
+  },
+  {
+    "model": "Scott Strike 30",
+    "maker": "SCOTT Sports",
+    "maker_sites": ["https://www.scott-sports.com/us/en/"],
+    "model_years": "Not stated. Listed next to the Strike 20 on Scott's US Strike category page in Nov 2026. This is one of the two current US Strike models.",
+    "names_the_maker_uses": ["Scott Strike 30 Bike", "Strike 30", "Strike"],
+    "specs": {
+      "motor_watts": {
+        "value": 250,
+        "url": "https://www.bosch-ebike.com/us/products/performance-line-cx",
+        "quote": "Rated continuous output 250 W",
+        "note": "This is from Bosch's US page for the Performance Line CX (BDU384Y), the motor Scott's Strike 30 spec table names ('Drive Unit' / 'Bosch Performance Line CX (BDU384Y)'). Scott itself gives only a peak figure."
+      },
+      "peak_watts": {
+        "value": 750,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-30-bike?article=4276370001010",
+        "quote": "Confident climbing across switchbacks and long fire roads comes naturally by Bosch's Performance CX motor delivering up to 120Nm of torque and 750W peak output.",
+        "note": "get_page_text grabbed an accessory card on this page, so I copied the sentence from the page's DOM text with a read-only script.",
+        "via": "page_dom"
+      },
+      "max_speed_mph": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott's Strike 30 page gives no speed and no class. Bosch's page for BDU384Y says 'Max. supported speed 20 mph', but I did not use it because the rules allow the motor maker only for rated watts."
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott does not state one."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-30-bike?article=4276370001010",
+        "quote": "Riding modes are easily adjustable through the Bosch App, letting you match your setup to the terrain, your energy, or the demands of the day—whether you're cruising, need additional support, or want to manage your range for a longer adventure.",
+        "note": "Scott describes adjustable riding modes but says nothing about a mode faster than the default.",
+        "via": "page_dom"
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-30-bike?article=4276370001010",
+        "quote": "Crankset\nFSA alloy",
+        "note": "The Strike 30 page never uses the word 'pedal'. It lists a crankset ('FSA alloy') and a chainring ('FSA 12 Speed 36T DM chainring') but no pedals row. I left this null under the words-only rule; your call whether a crankset row counts.",
+        "via": "page_dom"
+      },
+      "has_throttle": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No throttle appears in the key features or spec table, but Scott never says the bike has no throttle."
+      },
+      "weight_lbs": {
+        "value": 56.66,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-30-bike?article=4276370001010",
+        "quote": "Approx weight in LBS\n56.66",
+        "note": "Also listed as 'Approx weight in KG' / '25.7'. The page doesn't say which size was weighed. The spec table is in the 'Technical Specifications' accordion, which I expanded.",
+        "via": "page_dom"
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott says nothing either way."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott states no class."
+      }
+    },
+    "missing": ["max_speed_mph", "advertised_speed_mph", "unlockable", "has_pedals", "has_throttle", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "Like the Strike 20, this US page lists a 230 V charger ('Bosch 2A Charger 230V'), so the table may be shared with non-US versions.",
+      "Does a 'Crankset' spec row count as proof of pedals, or must the maker use the word 'pedal'?"
+    ]
+  },
+  {
+    "model": "Scott Strike eRide 910",
+    "maker": "SCOTT Sports",
+    "maker_sites": ["https://www.scott-sports.com/us/en/"],
+    "model_years": "Not stated on the page (product code 270128; out of stock). This is an older US Strike eRIDE model. Scott's Strike eRIDE platform page (https://www.scott-sports.com/us/en/page/strike-eride) describes this generation as using the 'Bosch Performance CX Generation 4' with a Kiox display.",
+    "names_the_maker_uses": ["Scott Strike eRide 910 Bike", "Strike eRide 910", "Strike eRIDE"],
+    "specs": {
+      "motor_watts": {
+        "value": null,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-eride-910-bike",
+        "quote": "Bosch Performance CX 250W System, w/500Wh int. Battery / Kiox Display / 4A Charger, EU: 25kmh / US: 20mph",
+        "note": "This is the 'E.Drive System' spec row. It says '250W System' but not whether that is rated, nominal or peak, so I left both fields null under rule 4. Scott doesn't give the Bosch unit code on this page, so I didn't look the motor up on Bosch's site.",
+        "via": "page_dom"
+      },
+      "peak_watts": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not stated. See motor_watts."
+      },
+      "max_speed_mph": {
+        "value": 20,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-eride-910-bike",
+        "quote": "Bosch Performance CX 250W System, w/500Wh int. Battery / Kiox Display / 4A Charger, EU: 25kmh / US: 20mph",
+        "note": "The page gives two speeds: 'US: 20mph' and 'EU: 25kmh' (25 / 1.609 = 15.5 mph). I recorded the US figure. Two maker pages disagree here: the Strike eRIDE platform page, on Scott's US site, says 'Maximum Speed Assist: 25 km/h' (15.5 mph), which is the European figure.",
+        "via": "page_dom"
+      },
+      "advertised_speed_mph": {
+        "value": 20,
+        "url": "https://www.scott-sports.com/us/en/product/scott-strike-eride-910-bike",
+        "quote": "Bosch Performance CX 250W System, w/500Wh int. Battery / Kiox Display / 4A Charger, EU: 25kmh / US: 20mph",
+        "note": "This is the US assist speed. Scott mentions no other mode speeds.",
+        "via": "page_dom"
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://www.scott-sports.com/us/en/page/strike-eride",
+        "quote": "Choose between 5 assist modes or opt for the comfort of the eMTB mode which automatically adapts to a natural feeling assist.",
+        "note": "These are assist modes. Scott doesn't describe any mode faster than the default."
+      },
+      "has_pedals": {
+        "value": true,
+        "url": "https://www.scott-sports.com/us/en/page/strike-eride",
+        "quote": "ELECTRIC PEDAL ASSIST - BOSCH PERFORMANCE CX",
+        "note": "From the Strike eRIDE platform page, which covers this generation. The 910 product page itself doesn't say 'pedal'; it lists 'Crankset' / 'SRAM X1 1000 / 165mm / 16T'."
+      },
+      "has_throttle": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No throttle appears in the spec table, but Scott never says the bike has no throttle."
+      },
+      "weight_lbs": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not on the 910 page."
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "The page opens with 'Looking to head off road?', which is marketing, not a statement that it is off-road only."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Scott states no class."
+      }
+    },
+    "missing": ["motor_watts", "peak_watts", "unlockable", "has_throttle", "weight_lbs", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "'Bosch Performance CX 250W System' doesn't say rated or peak. Bosch's 250 W figure is normally the rated output. Do you want me to record 250 as motor_watts, or keep it null?",
+      "Scott's US site shows 'Maximum Speed Assist: 25 km/h' (the EU number) on the Strike eRIDE platform page but 'US: 20mph' on the 910 product page. I used the product page."
+    ]
+  },
+  {
+    "model": "Rad Power Bikes RadRover 6 Plus",
+    "maker": "Rad Power Bikes",
+    "maker_sites": ["https://www.radpowerbikes.com"],
+    "model_years": "2021 launch. Rad's manuals page lists 'RadRover 6 Plus (2021)', with separate assembly videos for bikes 'manufactured in 2024 and later' and 'prior to 2024'. Older generations on the same page: RadRover 1 (2015), 2 (2016), 3 (2018), 4 (2019), RadRover 5 and RadRover ST 1 (2020). The 6 Plus product page no longer exists on radpowerbikes.com (Nov 2026).",
+    "names_the_maker_uses": ["RadRover 6 Plus", "RadRover", "RadRover 6 Plus Step-Thru", "RadRover Plus 6"],
+    "specs": {
+      "motor_watts": {
+        "value": null,
+        "url": "https://www.radpowerbikes.com/collections/radrover-fat-tire-electric-bikes",
+        "quote": "Our flagship fat-tire electric bike comes with a 750-watt motor, throttle, and pedal assist to take you on any adventure; big or small.",
+        "note": "750 W isn't labelled rated, nominal or peak, so both fields are null under rule 4. This is the RadRover collection page, which now lists 0 products, not a 6 Plus spec page. The 6 Plus product URL (https://www.radpowerbikes.com/products/radrover-plus-electric-fat-tire-bike) now redirects to the general e-bikes list, and the old variant URLs show 'Looks like this page doesn’t exist.'"
+      },
+      "peak_watts": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not stated on any live page."
+      },
+      "max_speed_mph": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No live Rad page gives a speed for the RadRover 6 Plus. Two brand-level statements contradict each other. https://www.radpowerbikes.com/collections/off-road-electric-bikes says 'Rad Power Bikes only produces Class 2 electric bikes with a maximum motor power of up to 20 mph through pedal assist or a throttle.' https://www.radpowerbikes.com/collections/electric-bikes says 'At Rad Power Bikes we make Class 2 and Class 3 electric bikes.' Neither names the RadRover 6 Plus."
+      },
+      "advertised_speed_mph": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "See max_speed_mph."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No live page says anything about modes or speed settings for this model."
+      },
+      "has_pedals": {
+        "value": true,
+        "url": "https://www.radpowerbikes.com/collections/radrover-fat-tire-electric-bikes",
+        "quote": "Our flagship fat-tire electric bike comes with a 750-watt motor, throttle, and pedal assist to take you on any adventure; big or small.",
+        "note": "Rad's 2021 blog post agrees (https://www.radpowerbikes.com/blogs/the-scenic-route/behind-the-bike-radrover-6-plus): 'the Rad Remote lets you see both your level of pedal assist and how much juice your battery has left at any given time.'"
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://www.radpowerbikes.com/collections/radrover-fat-tire-electric-bikes",
+        "quote": "Our flagship fat-tire electric bike comes with a 750-watt motor, throttle, and pedal assist to take you on any adventure; big or small.",
+        "note": "This describes the RadRover line ('the RadRover'), and the 6 Plus is the latest RadRover on Rad's manuals page."
+      },
+      "weight_lbs": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not on any live page. The U.S. owner's manual is a PDF, which get_page_text can't read."
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "https://www.radpowerbikes.com/collections/off-road-electric-bikes",
+        "quote": "Our RadRover models can be decked out for urban commuting or grocery shopping with bags, lights, or baskets while still being classified as an off-road style ebike.",
+        "note": "'Off-road style' is a product category, not a legal statement. Rad says the bike is fine on pavement and doesn't call it street legal in so many words."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No live page states the 6 Plus's class. See the conflicting brand-level statements under max_speed_mph."
+      }
+    },
+    "missing": ["motor_watts", "peak_watts", "max_speed_mph", "advertised_speed_mph", "unlockable", "weight_lbs", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "The RadRover 6 Plus product page is gone. Is Rad's U.S. owner's manual PDF (linked from https://www.radpowerbikes.com/manual) acceptable as a source? If so, a session that can read PDF text is needed.",
+      "Rad's 'only produces Class 2 ... up to 20 mph' statement predates its Class 3 bikes, and another Rad page contradicts it. Should brand-wide statements like this ever count for a specific model?"
+    ]
+  },
+  {
+    "model": "Trek Allant+ 8S",
+    "maker": "Trek Bicycle",
+    "maker_sites": ["https://www.trekbikes.com/us/en_US/"],
+    "model_years": "2020-2023. Trek's page is marked 'ARCHIVED' and '2020-2023' (Model 592239). Trek's US site now has no live Allant+ model list: the 'See current models' link returns 'Not Found'.",
+    "names_the_maker_uses": ["Allant+ 8S", "Allant+"],
+    "specs": {
+      "motor_watts": {
+        "value": 250,
+        "url": "https://www.bosch-ebike.com/us/products/performance-line-speed-bdu490p",
+        "quote": "Rated continuous output 250 W",
+        "note": "Trek names the motor 'Bosch Performance Speed, 85 Nm' but gives no unit code. I matched it to Bosch's Performance Line Speed BDU490P (Bosch eBike system 2, 85 Nm, 28 mph). That match is my inference: Trek's FAQ says North American Allant+ 8 and above use the Bosch SmartphoneHub with the COBI.Bike app, which is eBike system 2. Bosch also says the 85 Nm torque came 'since model year 2021', so a 2020 bike may have the older 75 Nm unit. Trek's FAQ says Performance Line Speed is '250Watt' too."
+      },
+      "peak_watts": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Trek doesn't state a peak. Bosch's BDU490P page says 'Maximum power 600 W', but the rules allow the motor maker only for rated watts, so I left this null."
+      },
+      "max_speed_mph": {
+        "value": 28,
+        "url": "https://www.trekbikes.com/us/en_US/bikes/hybrid-bikes/electric-hybrid-bikes/allant/allant-8s/a/30265/",
+        "quote": "Max assist speed\n28 mph",
+        "note": "This is the only speed Trek gives for the bike. Trek's Allant+ FAQ (https://www.trekbikes.com/us/en_US/allant-plus/faq/) agrees: 'All Allant+ speedpedelec models feature the all new Performance Line Speed (250Watt, 75Nm, 45km/h or 28mph).'"
+      },
+      "advertised_speed_mph": {
+        "value": 28,
+        "url": "https://www.trekbikes.com/us/en_US/bikes/hybrid-bikes/electric-hybrid-bikes/allant/allant-8s/a/30265/",
+        "quote": "Max assist speed\n28 mph",
+        "note": "Trek mentions no other modes."
+      },
+      "unlockable": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Trek describes no faster mode or setting."
+      },
+      "has_pedals": {
+        "value": true,
+        "url": "https://www.trekbikes.com/us/en_US/bikes/hybrid-bikes/electric-hybrid-bikes/allant/allant-8s/a/30265/",
+        "quote": "Wellgo C157, boron axle, plastic body",
+        "note": "From the '*Pedal' spec row. Depending on build, the row also lists 'Bontrager City pedals' and 'Alloy platform, non-slip tread, reflectors'."
+      },
+      "has_throttle": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "No throttle appears in the full spec list, but Trek never says the bike has no throttle."
+      },
+      "weight_lbs": {
+        "value": 56.3,
+        "url": "https://www.trekbikes.com/us/en_US/bikes/hybrid-bikes/electric-hybrid-bikes/allant/allant-8s/a/30265/",
+        "quote": "M - 25.54 kg / 56.3 lbs",
+        "note": "This is size M. Trek adds: 'Bike and frame weights are based off pre-production painted frames at time of publication. Weights may vary in final production.'"
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Trek says nothing either way."
+      },
+      "class_stated": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Trek states no class on the product page or the FAQ. It says only that the bike gives pedal assist up to 28 mph."
+      }
+    },
+    "missing": ["peak_watts", "unlockable", "has_throttle", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "Trek's FAQ says the Allant+ speed motor is 75 Nm, but the 8S spec page says 85 Nm. The FAQ looks older. Is it OK that I matched the motor to Bosch's BDU490P to get the 250 W rated figure?",
+      "Trek's pre-owned listings in search results mention a '2025' Allant+ 8S. I didn't open those pages, and there is no live new-bike page past 2023. Should I chase a later model year?"
+    ]
+  },
+  {
+    "model": "Macfox X1S",
+    "maker": "Macfox",
+    "maker_sites": ["https://macfoxbike.com"],
+    "model_years": "Not stated by the maker. Sold as a current model in Nov 2026.",
+    "names_the_maker_uses": ["Macfox X1S Commuter Electric Bike", "Macfox X1S", "X1S", "X1S x Bs.zay"],
+    "specs": {
+      "motor_watts": {
+        "value": 500,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "This Class 2 e-bike features a 500W motor with a peak output of 750W, offering an ideal balance of power and road-legal performance.",
+        "note": "The spec table lists 'Motor' / '500w' as a separate row from 'Peak Power' / '750w'. Macfox doesn't use the words rated or nominal, but it clearly separates 500 W from the peak."
+      },
+      "peak_watts": {
+        "value": 750,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "Peak Power\n750w",
+        "note": ""
+      },
+      "max_speed_mph": {
+        "value": 20,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "Top Speed\n20mph",
+        "note": "Every speed the maker gives is 20 mph. The FAQ says: 'The X1S is a Class 2 ebike with a 20 mph top assisted speed on both pedal assist and throttle'."
+      },
+      "advertised_speed_mph": {
+        "value": 20,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "With a top speed of 20 mph, it delivers smooth, easy handling while prioritizing rider safety—making it a great choice for teens and everyday rides.",
+        "note": ""
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "*Please note that modifying the electronic control system is not recommended.",
+        "note": "Macfox describes no faster mode, key or app setting. It only advises against modifying the controller. I did not open the linked manual."
+      },
+      "has_pedals": {
+        "value": true,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "Yes, in most US states. The X1S is a Class 2 ebike with a 20 mph top assisted speed on both pedal assist and throttle, and it is UL 2849 certified.",
+        "note": "Pedal assist is stated. The spec table lists 'Gearing' / 'Single Speed'. The page also lists 'Foldable Rear Foot Pegs', which is a moped-style feature worth showing parents."
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "Throttle\nThumb Throttle",
+        "note": "The page also describes an 'Adjustable Thumb Throttle'."
+      },
+      "weight_lbs": {
+        "value": 65,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "Vehicle Weight\n65 lbs",
+        "note": ""
+      },
+      "off_road_only": {
+        "value": false,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "Class 2 Street Legal",
+        "note": "Macfox's FAQ qualifies this: 'Yes, in most US states.' and 'Local rules on rider age, helmets and throttle use vary, so check your state and city before riding.' The page markets to teens ('BUILT FOR TEEN RIDERS.'; recommended rider height 5'3'' and up)."
+      },
+      "class_stated": {
+        "value": 2,
+        "url": "https://macfoxbike.com/products/macfox-x1",
+        "quote": "This Class 2 e-bike features a 500W motor with a peak output of 750W, offering an ideal balance of power and road-legal performance.",
+        "note": "Macfox describes no mode beyond Class 2."
+      }
+    },
+    "missing": ["unlockable"],
+    "questions_for_cy": []
+  },
+  {
+    "model": "SUPER73-Z Adventure Series",
+    "maker": "SUPER73",
+    "maker_sites": ["https://super73.com"],
+    "model_years": "Not stated. Super73's page title files it under 'Legacy Series'. The page says the model now has an improved powertrain with '20% more acceleration'.",
+    "names_the_maker_uses": ["SUPER73-Z Adventure Series", "SUPER73-Z AdventureSeries Core", "SUPER73-Z Adventure Series SE", "Z Adventure Series"],
+    "specs": {
+      "motor_watts": {
+        "value": 500,
+        "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
+        "quote": "Motor | 500w nominal",
+        "note": "This is the Core trim. The SE trim (https://super73.com/products/super73-z-adventure-series-se-legacy) also says 'Motor | 500w nominal'. get_page_text grabbed a small banner instead of the specs on these pages, so I copied the spec text from the page's DOM with a read-only script, with whitespace collapsed. The '|' characters are on the page.",
+        "via": "page_dom"
+      },
+      "peak_watts": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not stated."
+      },
+      "max_speed_mph": {
+        "value": null,
+        "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
+        "quote": "Top Speed | 20 MPH",
+        "note": "Deliberately null. The only speed on the page is 20 MPH, for the default Class 2 mode. But Super73 says the bike has other modes besides Class 2 (see unlockable) and gives no speed for them on any page I could read. Super73's own help article 'How fast is a SUPER73?' now requires signing in, so I did not read it. The highest speed in any mode is unknown from maker sources.",
+        "via": "page_dom"
+      },
+      "advertised_speed_mph": {
+        "value": 20,
+        "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
+        "quote": "Top Speed | 20 MPH",
+        "note": "Range footnote on the same page: '*25+ miles of range at 20mph under Class-2 throttle-only operation'.",
+        "via": "page_dom"
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
+        "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.",
+        "note": "Super73 says modes other than Class 2 exist and are reached through its app. Owners who paired the app after Jan 1, 2025 can't use them, but earlier pairings presumably can, which matters for used bikes. This page doesn't say those modes are faster, so rule 6 isn't strictly met. Super73's S2 page (a different model, not used) describes Class-3 and Off-Road modes reaching 28 mph+.",
+        "via": "page_dom"
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
+        "quote": "Gearing & Rear Derailleur | 8 Speed",
+        "note": "The word 'pedal' doesn't appear on the Z Adventure pages. An 8-speed rear derailleur and a default 'Class 2' mode both imply pedals, but under the words-only rule I left this null.",
+        "via": "page_dom"
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
+        "quote": "Throttle | Thumb Throttle",
+        "note": "",
+        "via": "page_dom"
+      },
+      "weight_lbs": {
+        "value": 73,
+        "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
+        "quote": "Vehicle Weight | 73 lbs",
+        "note": "This is the Core trim. The SE trim lists 'Vehicle Weight | 75 lbs'. Super73 says it is 'For riders 16 years of age and older.'",
+        "via": "page_dom"
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Super73 says nothing either way on this page."
+      },
+      "class_stated": {
+        "value": 2,
+        "url": "https://super73.com/products/super73-z-adventure-series-core-legacy",
+        "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.",
+        "note": "The bike is sold in Class 2 mode. Other modes exist, but their speeds aren't stated; see unlockable.",
+        "via": "page_dom"
+      }
+    },
+    "missing": ["peak_watts", "max_speed_mph", "unlockable", "has_pedals", "off_road_only"],
+    "questions_for_cy": [
+      "Super73 says modes other than Class 2 exist (locked for app pairings after Jan 1, 2025) but doesn't give their speeds here. I set max_speed_mph to null rather than 20. Do you want 20 with a flag instead?",
+      "Should Super73's sentence about other app modes count as unlockable=true even though this page doesn't say those modes are faster?",
+      "Super73's speed-by-mode help article is behind a sign-in. Is reading it after signing in an option, or do you want to ask Super73 directly?"
+    ]
+  },
+  {
+    "model": "SUPER73-R Brooklyn SE",
+    "maker": "SUPER73",
+    "maker_sites": ["https://super73.com"],
+    "model_years": "Not stated. Super73's page title files it under 'Legacy Series'. https://super73.com/products/super73-r redirects to a 404, so the R is now sold only as the R Brooklyn SE and R Adventure Series SE.",
+    "names_the_maker_uses": ["SUPER73-R Brooklyn SE", "SUPER73-R"],
+    "specs": {
+      "motor_watts": {
+        "value": 750,
+        "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
+        "quote": "Motor | 750w nominal",
+        "note": "Copied from the page's DOM text with a read-only script, because get_page_text grabbed the wrong element. Whitespace is collapsed; the '|' characters are on the page.",
+        "via": "page_dom"
+      },
+      "peak_watts": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not stated."
+      },
+      "max_speed_mph": {
+        "value": null,
+        "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
+        "quote": "Top Speed | 20 MPH",
+        "note": "Deliberately null, for the same reason as the Z Adventure Series: 20 MPH is for the default Class 2 mode, and Super73 says other app modes exist without stating their speed.",
+        "via": "page_dom"
+      },
+      "advertised_speed_mph": {
+        "value": 20,
+        "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
+        "quote": "Top Speed | 20 MPH",
+        "note": "The range footnote also refers to 'Class-2 throttle-only operation'.",
+        "via": "page_dom"
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
+        "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.",
+        "note": "Same situation as the Z Adventure Series: other modes exist, but this page doesn't say they are faster.",
+        "via": "page_dom"
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
+        "quote": "Gearing & Rear Derailleur | Single Speed",
+        "note": "The page never uses the word 'pedal'.",
+        "via": "page_dom"
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
+        "quote": "Throttle | Thumb Throttle",
+        "note": "",
+        "via": "page_dom"
+      },
+      "weight_lbs": {
+        "value": 83,
+        "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
+        "quote": "Vehicle Weight | 83 lbs",
+        "note": "Super73 says it is 'For riders 16 years of age and older.'",
+        "via": "page_dom"
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Super73 says nothing either way on this page."
+      },
+      "class_stated": {
+        "value": 2,
+        "url": "https://super73.com/products/super73-r-brooklyn-se-legacy",
+        "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.",
+        "note": "The bike is sold in Class 2 mode.",
+        "via": "page_dom"
+      }
+    },
+    "missing": ["peak_watts", "max_speed_mph", "unlockable", "has_pedals", "off_road_only"],
+    "questions_for_cy": [
+      "These are the same Super73 mode and speed questions as for the Z Adventure Series.",
+      "I split the R into Brooklyn SE and Adventure Series SE because their weights and gearing differ. Is that OK?"
+    ]
+  },
+  {
+    "model": "SUPER73-R Adventure Series SE",
+    "maker": "SUPER73",
+    "maker_sites": ["https://super73.com"],
+    "model_years": "Not stated. Super73's page title files it under 'Legacy Series'.",
+    "names_the_maker_uses": ["SUPER73-R Adventure Series SE", "R Adventure", "SUPER73-R"],
+    "specs": {
+      "motor_watts": {
+        "value": 750,
+        "url": "https://super73.com/products/super73-r-adventure-series-se-legacy",
+        "quote": "Motor | 750w nominal",
+        "note": "Copied from the page's DOM text with a read-only script. Whitespace is collapsed; the '|' characters are on the page.",
+        "via": "page_dom"
+      },
+      "peak_watts": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Not stated. The description talks about an 'unmatched battery system allowing you to fully customize your range and power output' but gives no figures."
+      },
+      "max_speed_mph": {
+        "value": null,
+        "url": "https://super73.com/products/super73-r-adventure-series-se-legacy",
+        "quote": "Top Speed | 20 MPH",
+        "note": "Deliberately null, for the same reason as the other Super73 models: 20 MPH is for the default Class 2 mode, and other app modes exist with no stated speed.",
+        "via": "page_dom"
+      },
+      "advertised_speed_mph": {
+        "value": 20,
+        "url": "https://super73.com/products/super73-r-adventure-series-se-legacy",
+        "quote": "Top Speed | 20 MPH",
+        "note": "",
+        "via": "page_dom"
+      },
+      "unlockable": {
+        "value": null,
+        "url": "https://super73.com/products/super73-r-adventure-series-se-legacy",
+        "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.",
+        "note": "Same situation as the other Super73 models.",
+        "via": "page_dom"
+      },
+      "has_pedals": {
+        "value": null,
+        "url": "https://super73.com/products/super73-r-adventure-series-se-legacy",
+        "quote": "Gearing & Rear Derailleur | 8 Speed",
+        "note": "The word 'pedal' doesn't appear on the page.",
+        "via": "page_dom"
+      },
+      "has_throttle": {
+        "value": true,
+        "url": "https://super73.com/products/super73-r-adventure-series-se-legacy",
+        "quote": "Throttle | Thumb Throttle",
+        "note": "",
+        "via": "page_dom"
+      },
+      "weight_lbs": {
+        "value": 88,
+        "url": "https://super73.com/products/super73-r-adventure-series-se-legacy",
+        "quote": "Vehicle Weight | 88 lbs",
+        "note": "Super73 says it is 'For riders 16 years of age and older.'",
+        "via": "page_dom"
+      },
+      "off_road_only": {
+        "value": null,
+        "url": "",
+        "quote": "",
+        "note": "Super73 says nothing either way on this page."
+      },
+      "class_stated": {
+        "value": 2,
+        "url": "https://super73.com/products/super73-r-adventure-series-se-legacy",
+        "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.",
+        "note": "The bike is sold in Class 2 mode.",
+        "via": "page_dom"
+      }
+    },
+    "missing": ["peak_watts", "max_speed_mph", "unlockable", "has_pedals", "off_road_only"],
+    "questions_for_cy": [
+      "These are the same Super73 mode and speed questions as for the Z Adventure Series.",
+      "The page's own description says both 'up to 20% more acceleration' and 'up to 30% more acceleration' in two places. It doesn't affect any field here."
+    ]
+  }
+]
