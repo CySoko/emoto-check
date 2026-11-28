@@ -17,7 +17,7 @@
 - [x] Colorado, California and New Jersey drafted and then checked in separate Claude in Chrome sessions (Nov 26–27), with Cy's rulings. Saved verbatim in `data/law-drafts/`. Not verified yet; see the Nov 27 entries in `5_LEARNINGS.md`.
 - [x] 20 test listings collected around Denver and Boulder (Nov 27) and saved in `data/listings/` with session 1's X3; all 21 labels confirmed by Cy.
 - [x] Loop 1 opened (Nov 27): deliverable and cast confirmed by Cy; Constitution amended to three states for loop 1.
-- [x] "Before" run done and scored (Nov 27): all 21 listings through the live site as a 16-year-old in Colorado. Every bar missed, including 6 wrong "legal" verdicts. Results are in `data/listings/runs/2026-11-27-baseline.md` and `.csv`.
+- [x] "Before" run done and scored (Nov 27): all 21 listings through the live site as a 16-year-old in Colorado. Every bar missed, including 5 wrong "legal" verdicts (6 before Cy's row 10 ruling). Results are in `data/listings/runs/2026-11-27-baseline.md` and `.csv`.
 
 ## Where work stopped
 
@@ -44,7 +44,7 @@ Then:
 - Make the session 1 fixes.
 - Write a scoring script, so the "after" run scores itself against `labels.csv`.
 
-Open design question for the plan: whether an over-the-cutoff pedal bike (row 10) shows streets as "Yes, once registered."
+Settled by Cy on Nov 27: a pedal bike over the e-bike cutoff (rows 10 and 17) gets "registration and a license." The answer shows that condition and never a bare "Yes."
 
 Also still open:
 - Hold parent sessions 2 and 3 until the e-moto answer follows the checked law.

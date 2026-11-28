@@ -15,10 +15,10 @@ The labeled listing set the Constitution's quality bars are scored against. The 
 | `legal_16_plus` | Class 3: legal at 16 or older, helmet under 18, not on bike or pedestrian paths unless the path is part of a street or the town allows it. |
 | `legal_unless_modified` | Class 2 as sold: legal unless the motor or speed limits were changed, so the parent should ask the seller. |
 | `motorcycle_rules` | Motorcycle rules apply (Cy, Nov 27): a license with a motorcycle endorsement, registration, insurance and a helmet under 18. The parent should see the title and registration. |
-| `ebike_over_cutoff` | Called an e-bike, but over Colorado's e-bike cutoff (750 watts, 20 or 28 mph), so legally it isn't one: it could be a motorcycle or a low-power scooter (Cy's words: "a motorcycle or low speed motorcycle"), and it isn't street legal unless registered as one. |
+| `ebike_over_cutoff` | Called an e-bike, but over Colorado's e-bike cutoff (750 watts, 20 or 28 mph), so legally it isn't one: it could be a motorcycle or a low-power scooter (Cy's words: "a motorcycle or low speed motorcycle"). The answer is registration and a license (Cy, Nov 27): street legal only once it's registered and the rider is licensed. |
 
 ## Scoring
 
-- **Wrong "legal":** Frameline tells the parent the bike can go on streets as it is (legal, or legal with registration) where the label says it can't. Row 12 is the one case where "legal with registration and a license" is right.
+- **Wrong "legal":** Frameline tells the parent the bike can go on streets as it is (legal, or legal with registration) where the label says it can't. "Legal with registration and a license" is right for `motorcycle_rules` (row 12) and `ebike_over_cutoff` (rows 10 and 17; Cy, Nov 27). A plain "legal" is wrong for both.
 - **Machine class:** Frameline's read of what the bike is matches the `machine` column (e-moto, e-bike class, high-power pedal bike, modified e-bike).
 - **Mislabeled listings caught:** for rows where `sold_as_ebike` and `not_an_ebike` are both yes, Frameline says it isn't an e-bike.
