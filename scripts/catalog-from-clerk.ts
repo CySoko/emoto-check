@@ -1,0 +1,113 @@
+// Turns the Clerk's maker-spec batches (prompt 4 in docs/chrome-prompts.md) into data/catalog.json
+// entries. Values and their exact text come only from the Clerk; this script adds canonical model
+// names and the spellings sellers use (matching hints, not facts). Values the Clerk left null stay null.
+// Usage: npx tsx scripts/catalog-from-clerk.ts <batch.json> [<batch.json> ...]
+import fs from 'node:fs';
+import type { CatalogEntry, Fact } from '../lib/types';
+
+export type ClerkF = { value: unknown; url?: string; quote?: string; note?: string; via?: string };
+export interface ClerkEntry {
+  model: string;
+  maker?: string;
+  maker_sites?: string[];
+  model_years?: string;
+  names_the_maker_uses?: string[];
+  specs: Record<string, ClerkF | undefined>;
+  missing?: string[];
+  questions_for_cy?: string[];
+}
+
+// Specific first: each Clerk model matches one row.
+const NAMES: { match: RegExp; model: string; aliases: string[] }[] = [
+  { match: /sting|mx4/i, model: 'Talaria Sting R MX4', aliases: ['Talaria Sting R', 'Talaria MX4', 'Talaria Sting MX4', 'Talaria Sting', 'Talaria TL4000'] },
+  { match: /\bx3\b|xxx/i, model: 'Talaria XXX (X3)', aliases: ['Talaria XXX', 'Talaria X3', 'Talaria TL3000'] },
+  { match: /hyper\s*bee/i, model: 'Sur-Ron Hyper Bee', aliases: ['Surron Hyper Bee', 'Sur Ron Hyper Bee', 'Hyper Bee'] },
+  { match: /x260/i, model: 'Segway Dirt eBike X260', aliases: ['Segway X260', 'Segway Dirt eBike X260', 'Sur-Ron X260', 'Surron X260'] },
+  { match: /light\s*bee/i, model: 'Sur-Ron Light Bee X', aliases: ['Surron Light Bee X', 'Sur Ron Light Bee X', 'Sur-Ron LBX', 'Surron LBX', 'Sur Ron LBX', 'Light Bee X', 'Sur-Ron X', 'Surron X', 'Sur-Ron Light Bee', 'Surron Light Bee'] },
+  { match: /falcon/i, model: '79Bike Falcon Pro', aliases: ['79 bike Falcon Pro', '79bike Falcon Pro', '79 Bike Falcon Pro'] },
+  { match: /\be[\s-]?ride\s*pro/i, model: 'E Ride Pro SS 2.0', aliases: ['E Ride Pro SS 2.0', 'E Ride Pro 2.0 SS', 'E-Ride Pro SS', 'ERide Pro SS'] },
+  { match: /mototec/i, model: 'MotoTec 72v Pro Electric Dirt Bike', aliases: ['Mototec 72v 5000w', 'MotoTec 72v Pro', 'Mototec 72v electric dirt bike'] },
+  { match: /in\s*10/i, model: 'Yozma IN 10', aliases: ['Yozma IN10', 'Yozma IN 10'] },
+  { match: /spectr/i, model: 'Nireeka Spectrx', aliases: ['Nireeka Spectrx', 'Nireeka SpectrX', 'Nireeka Spectr X'] },
+  { match: /strike\s*e-?ride/i, model: 'Scott Strike eRide', aliases: ['Scott Strike eRide', 'Scott Strike eRIDE', 'Scott Strike eRide 910', 'Scott Strike eRIDE 910'] },
+  { match: /strike\s*20/i, model: 'Scott Strike 20', aliases: ['Scott Strike 20'] },
+  { match: /strike\s*30/i, model: 'Scott Strike 30', aliases: ['Scott Strike 30'] },
+  { match: /radrover/i, model: 'Rad Power Bikes RadRover', aliases: ['RadRover', 'Rad Power RadRover', 'RadRover 6 Plus', 'Rad Power Bikes RadRover'] },
+  { match: /allant/i, model: 'Trek Allant+ 8s', aliases: ['Trek Allant+ 8s', 'Trek Allant 8s', 'Allant+ 8s'] },
+  { match: /x1\s*s/i, model: 'Macfox X1S', aliases: ['Macfox X1S', 'Mackfox X1S', 'Macfox X1 S'] },
+  { match: /z\s*adventure/i, model: 'Super73 Z Adventure Series', aliases: ['Super73 Z Adventure', 'Super73-Z Adventure', 'Super 73 Z Adventure', 'Super73 Z Adventure Series'] },
+  { match: /super\s*73.?r\b/i, model: 'Super73-R', aliases: ['Super73 R', 'Super 73 R', 'Super73-R Adventure', 'Super73 R Adventure', 'Super73 R Brooklyn', 'Super73-R Brooklyn'] },
+];
+
+const num = (v: unknown): number | null => {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  if (typeof v === 'string' && /^\s*\d+(\.\d+)?\s*$/.test(v)) return Number(v);
+  return null;
+};
+const bool = (v: unknown): boolean | null => (typeof v === 'boolean' ? v : v === 'true' ? true : v === 'false' ? false : null);
+
+function factOf<T>(f: ClerkF | undefined, fallback: string, coerce: (v: unknown) => T | null): Fact<T> {
+  const value = f ? coerce(f.value) : null;
+  const url = f?.url && /^https?:\/\//.test(f.url) ? f.url : fallback;
+  const quotes =
+    value != null && f?.quote
+      ? [{ text: f.quote, url, section: f.via === 'webfetch' ? 'maker page (read through WebFetch; not yet checked word for word)' : 'maker page' }]
+      : [];
+  return { value, source: url, quotes };
+}
+
+export function entryFromClerk(c: ClerkEntry): CatalogEntry {
+  const name = NAMES.find((n) => n.match.test(c.model));
+  if (!name) throw new Error(`No canonical name for the Clerk's model "${c.model}"`);
+  const sites = (c.maker_sites ?? []).map((s) => s.replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '')).filter(Boolean);
+  const fallback = sites.length ? `https://${sites[0]}` : 'https://example.invalid';
+  const s = c.specs ?? {};
+  const aliases = [...new Set([...(c.names_the_maker_uses ?? []), ...name.aliases].filter((a) => a && a !== name.model))];
+  return {
+    model: name.model,
+    aliases,
+    maker_sites: sites,
+    model_years: c.model_years || undefined,
+    specs: {
+      motor_watts: factOf(s.motor_watts, fallback, num),
+      peak_watts: factOf(s.peak_watts, fallback, num),
+      max_speed_mph: factOf(s.max_speed_mph, fallback, num),
+      advertised_speed_mph: factOf(s.advertised_speed_mph, fallback, num),
+      unlockable: factOf(s.unlockable, fallback, bool),
+      has_pedals: factOf(s.has_pedals, fallback, bool),
+      has_throttle: factOf(s.has_throttle, fallback, bool),
+      weight_lbs: factOf(s.weight_lbs, fallback, num),
+      off_road_only: factOf(s.off_road_only, fallback, bool),
+      class_stated: factOf(s.class_stated, fallback, num),
+    },
+  };
+}
+
+// The fields the classifier decides from. Two Clerk entries that map to one model (variants the
+// maker sells separately) merge only when every one of these agrees; otherwise it's a question.
+const DECIDING = ['motor_watts', 'max_speed_mph', 'advertised_speed_mph', 'unlockable', 'has_pedals', 'has_throttle', 'off_road_only'] as const;
+
+export function mergeVariants(entries: CatalogEntry[], clerkModels: string[]): CatalogEntry[] {
+  const out: CatalogEntry[] = [];
+  entries.forEach((e, i) => {
+    const same = out.find((o) => o.model === e.model);
+    if (!same) return void out.push({ ...e, aliases: [...e.aliases, clerkModels[i]].filter((a, k, all) => a !== e.model && all.indexOf(a) === k) });
+    const differ = DECIDING.filter((k) => same.specs[k].value !== e.specs[k].value);
+    if (differ.length) throw new Error(`"${clerkModels[i]}" and the earlier ${e.model} variant disagree on ${differ.join(', ')}: decide by hand`);
+    same.aliases = [...new Set([...same.aliases, clerkModels[i], ...e.aliases])].filter((a) => a !== same.model);
+    same.maker_sites = [...new Set([...(same.maker_sites ?? []), ...(e.maker_sites ?? [])])];
+  });
+  return out;
+}
+
+if (process.argv[1]?.endsWith('catalog-from-clerk.ts')) {
+  const files = process.argv.slice(2);
+  if (!files.length) throw new Error('Pass the Clerk batch JSON files');
+  const clerk = files.flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')) as ClerkEntry[]);
+  const entries = mergeVariants(clerk.map(entryFromClerk), clerk.map((c) => c.model));
+  const old = JSON.parse(fs.readFileSync('data/catalog.json', 'utf8')) as CatalogEntry[];
+  const kept = old.filter((o) => !entries.some((e) => e.model === o.model));
+  fs.writeFileSync('data/catalog.json', JSON.stringify([...entries, ...kept], null, 2) + '\n');
+  console.log(`Catalog: ${entries.length} from the Clerk, ${kept.length} kept: ${[...entries, ...kept].map((e) => e.model).join('; ')}`);
+  for (const c of clerk) for (const q of c.questions_for_cy ?? []) console.log(`Question (${c.model}): ${q}`);
+}
