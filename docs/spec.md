@@ -99,16 +99,15 @@ Every model in the test set, with specs the Clerk recorded from the maker's own 
 
 ## 5. Verdict card
 
-From top to bottom:
+From top to bottom (changed Nov 27 for loop 1's checks 5 to 7):
 
-1. **Headline:** one of the four verdicts (*Legal for your kid* / *Legal only with registration/license* / *Private land only* / *Not legal for your kid*), or *Couldn't determine*. Plus one plain sentence of why.
-2. **What this bike legally is in your state:** the reasoning, with the deciding specs and thresholds. If unlockable: "Advertised as X mph, unlocks to Y mph."
-3. **Where they can ride:** yes/no grid for streets, bike lanes, bike paths, trails and private land.
-4. **What's actually enforced:** enforcement notes, visibly labeled as news and local reporting.
-5. **What you're risking:** tickets, impound and insurance/liability, from table facts only.
-6. **Questions to ask the seller (added Nov 4):** always includes modifications, replaced parts (controller, battery) and original paperwork/serial; adds specific questions for any signs of modification or model mismatch.
-7. **If it's a no, what would work:** a description of the bike type that would be legal for this kid in this state. No named models in v1.
-8. **Fine print:** sources, the verified/unverified badge, the specs read (missing ones flagged), the line *Assumes your kid has no motorcycle license or permit.* and a short "not legal advice" line.
+1. **Headline:** one of the verdicts (*Legal for your kid* / *Legal only with registration and a license* / *Off-road only* / *Private land only* / *Not legal for your kid*), or *Couldn't determine*. Plus one plain sentence of why, from law and specs only.
+2. **Top speed:** the highest speed in any mode, and the advertised speed when it's lower.
+3. **The legal takeaway:** what this bike legally is in the state, with the deciding specs and limits; then where they can ride it (streets, bike lanes, bike paths, trails, private land), each row Yes, No or Not sure with its condition. Never police or news reporting.
+4. **The real read:** enforcement notes and what the family is risking, labeled as reporting, not law.
+5. **Signs of modification**, when there are any.
+6. **Your next step** (written by code from the law entry, never the AI): what it would take to make this bike legal, the type of bike that would be legal for this kid with words to search for, and the questions to ask the seller. For a plain "legal," only the seller questions ("Before you buy").
+7. **Fine print:** the verified or unverified badge, the date the law is as of, sources named by statute section, the specs read (missing ones flagged), the line *Assumes your kid has no motorcycle license or permit.* and a short "not legal advice" line.
 
 Tone: direct and calm, no scare tactics, no legalese.
 
