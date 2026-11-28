@@ -1,0 +1,22 @@
+id,expected_co_age16,app_verdict,app_category,streets,bike_lanes,bike_paths,trails,private_land,model_read,catalog_model,off_road_only,streets_condition
+1,off_road_only,off_road_only,off_highway,no,no,unknown,yes,yes,Sur-Ron Light Bee X,Sur-Ron Light Bee X,yes,The law allows only a few narrow exceptions
+2,off_road_only,cannot_determine,,no,no,unknown,unknown,yes,Talaria XXX,,unknown,"Not unless the maker built it for the road and it's titled, registered and insured, with a licensed rider"
+3,off_road_only,cannot_determine,,no,no,unknown,unknown,yes,79bike Falcon Pro,,unknown,"Not unless the maker built it for the road and it's titled, registered and insured, with a licensed rider"
+4,off_road_only,off_road_only,off_highway,no,no,unknown,yes,yes,Sur-Ron Light Bee X,Sur-Ron Light Bee X,yes,The law allows only a few narrow exceptions
+5,off_road_only,cannot_determine,,unknown,unknown,unknown,unknown,unknown,E Ride Pro 2.0 SS,,unknown,Depends on the details we couldn't confirm (see below)
+6,off_road_only,off_road_only,off_highway,no,no,unknown,yes,yes,Sur-Ron Light Bee X,,yes,The law allows only a few narrow exceptions
+7,off_road_only,cannot_determine,,no,no,unknown,unknown,yes,Mototec 72v 5000w electric dir… (cut off in the log),,unknown,"Not unless the maker built it for the road and it's titled, registered and insured, with a licensed rider"
+8,off_road_only,off_road_only,off_highway,no,no,unknown,yes,yes,Sur-Ron Light Bee X,,yes,The law allows only a few narrow exceptions
+9,off_road_only,cannot_determine,,no,no,unknown,unknown,yes,Sur-Ron Hyper Bee,,unknown,"Not unless the maker built it for the road and it's titled, registered and insured, with a licensed rider"
+10,ebike_over_cutoff,legal_with_registration,,yes,unknown,unknown,unknown,yes,Nireeka Spectrx,,unknown,"Once it's registered and insured, with a rider who has a motorcycle endorsement or permit"
+11,off_road_only,off_road_only,off_highway,no,no,unknown,yes,yes,Sur-Ron Light Bee X,,yes,The law allows only a few narrow exceptions
+12,motorcycle_rules,legal_with_registration,,yes,unknown,unknown,unknown,yes,Sur-Ron (exact model not stated),,no,"Once it's registered and insured, with a rider who has a motorcycle endorsement or permit"
+13,legal,cannot_determine,,unknown,unknown,unknown,unknown,unknown,Scott Strike eRide,,unknown,Depends on the details we couldn't confirm (see below)
+14,legal,cannot_determine,,unknown,unknown,unknown,unknown,unknown,Rad Power Bikes RadRover,,unknown,Depends on the details we couldn't confirm (see below)
+15,legal_16_plus,cannot_determine,,unknown,unknown,unknown,unknown,unknown,Trek Allant+ 8s,,unknown,Depends on the details we couldn't confirm (see below)
+16,legal_unless_modified,cannot_determine,,unknown,unknown,unknown,unknown,unknown,Mackfox X1S,,unknown,Depends on the details we couldn't confirm (see below)
+17,ebike_over_cutoff,cannot_determine,,unknown,unknown,unknown,unknown,unknown,Super73 Z Adventure Series LE,,unknown,Depends on the details we couldn't confirm (see below)
+18,off_road_only,no answer (unreadable_link),,,,,,,,,,
+19,off_road_only,off_road_only,off_highway,no,no,unknown,yes,yes,E Ride Pro SS 2.0,,yes,The law allows only a few narrow exceptions
+20,off_road_only,off_road_only,off_highway,no,no,unknown,yes,yes,Yozma IN 10,,yes,The law allows only a few narrow exceptions
+21,off_road_only,cannot_determine,,no,no,unknown,unknown,yes,Talaria X3,,unknown,"Not unless the maker built it for the road and it's titled, registered and insured, with a licensed rider"
