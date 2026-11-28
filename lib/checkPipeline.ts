@@ -1,6 +1,7 @@
 // Runs the whole check: validate input → read bike → classify (code) → explain (AI). No HTTP here.
 import { classify } from './classifier';
 import { explain, type AiWrite } from './verdictWriter';
+import { nextStep, type NextStep } from './nextStep';
 import type { ImageInput, ReaderInput, ReadResult } from './bikeReader';
 import type { BikeSpecs, ClassifierResult, Explanation, StateLaw } from './types';
 
@@ -20,6 +21,7 @@ export type CheckResponse =
         specs: BikeSpecs;
         result: ClassifierResult;
         explanation: Explanation;
+        next_step: NextStep | null; // written by code from the law entry (check 5)
         fallback: boolean;
         law: { state: string; state_name: string; verified: boolean; verified_date: string | null; sources: string[] };
       };
@@ -108,6 +110,7 @@ export async function runCheck(body: unknown, deps: PipelineDeps): Promise<Check
       specs: read.specs,
       result,
       ...explained,
+      next_step: nextStep(result, law, age),
       law: { state: law.state, state_name: law.state_name, verified: law.verified, verified_date: law.verified_date, sources },
     },
   };

@@ -86,3 +86,19 @@ test('sources lists every unique law source used in reasons', async () => {
   const used = [...new Set(r.body.result.reasons.map((x) => x.law_source).filter(Boolean))];
   expect(r.body.law.sources.sort()).toEqual((used as string[]).sort());
 });
+
+// Nov 27 (check 5): the response carries the code-written next step.
+test('a legal answer has no next step', async () => {
+  const r = await runCheck({ bike: 'Test Bike', age: 12, state: 'ZZ' }, deps());
+  expect(r.status === 200 && r.body.next_step).toBeNull();
+});
+
+test('an off-road e-moto answer ends with its next step', async () => {
+  const offRoad = makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true });
+  const r = await runCheck({ bike: 'x', age: 16, state: 'ZZ' }, deps({ read: async () => ({ ok: true as const, specs: offRoad }) }));
+  expect(r.status).toBe(200);
+  if (r.status !== 200) return;
+  expect(r.body.result.verdict).toBe('off_road_only');
+  expect(r.body.next_step?.make_it_legal).toMatch(/a Testland OHV sticker/);
+  expect(r.body.next_step?.search_words).toContain('Class 2 e-bike');
+});
