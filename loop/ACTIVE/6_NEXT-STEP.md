@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 27, 2026, evening, after the e-moto fix shipped.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 27, 2026, late evening, after the e-moto fix and the catalog shipped.*
 
 ## Done
 
@@ -26,32 +26,42 @@
   - "The legal takeaway" and "The real read" are separate sections, and the consistency check keeps police and news wording out of the takeaway (check 6).
   - Sources show statute sections, and the fine print shows the date the law is as of.
 - [x] Scoring tools: `scripts/score.ts` (any run CSV against `labels.csv`) and `scripts/replay-run.ts` (the before run's reads through today's code). Replay after the fix: wrong "legal" 0. `data/listings/runs/2026-11-27-replay-fix-only.md`.
+- [x] **Shipped (Nov 27, late evening), Part 1 Task 5:** the catalog from the Clerk's maker specs, 16 models, every value with the maker's exact text. A stock e-bike spec can't settle "legal" when the listing shows a speed or power mod.
 
 ## Where work stopped
 
-The build branch is `loop-1-ship`, merged into `main` up to the replay commit and live.
+Part 1 of the plan is live on `main` (branch `loop-1-ship`, merged), except the live check (Task 8, step 4).
 
-Waiting on the catalog (Part 1, Task 5). Two Clerk agents are gathering maker specs from prompt 4 in `docs/chrome-prompts.md`, batch A (e-motos) and batch B (pedal bikes), read-only in Cy's Chrome. They write `/home/claude/clerk-output/batch-A.json` and `batch-B.json` in the cloud workspace. They kept stopping on per-tool permission prompts. That folder lives only in the session that started them: if it ended before they landed, rerun prompt 4 (each batch in a fresh Claude in Chrome conversation) and paste the results into the session.
+The catalog shipped second, the same evening:
+- 16 models in `data/catalog.json`, built by `scripts/catalog-from-clerk.ts` from the Clerk's two batches (saved verbatim in `data/catalog-clerk/`).
+- Every value keeps the maker's exact text.
+- Off-road status from the maker: Sur-Ron Light Bee X, E Ride Pro SS 2.0, MotoTec 72v Pro and Yozma IN 10.
 
-Ready for when the batches land:
-- `scripts/catalog-from-clerk.ts` (not yet committed) turns them into `data/catalog.json` entries.
-- `tests/catalogData.test.ts` (not yet committed) fails until every test-set model is in the catalog with its maker's exact text.
+Replay of the before run with the catalog: wrong "legal" 0, mislabeled caught 6 of 7, "can't confirm" 9 of 21 (`data/listings/runs/2026-11-27-replay-catalog.md`). Check 12 isn't met yet: the Talaria X3 is missing, because the Clerk found no site it could verify as Talaria's own.
 
 ## Next action
 
-1. When both batches are in: `npx tsx scripts/catalog-from-clerk.ts <batch-A.json> <batch-B.json>`. Then run `npm test` (including `tests/catalogData.test.ts`) and `npx tsx scripts/replay-run.ts data/listings/runs/<date>-replay.csv`. Ship to `main` only if wrong "legal" stays 0.
-2. Before merging, check each new spec against the labels. Raise with Cy:
-   - any pedal bike the maker sells "off-road only" (rows 10 and 17 are labeled "registration and a license");
-   - every item in the Clerk's `questions_for_cy`;
-   - any quote marked "via WebFetch," which needs a word-for-word check.
-3. With Cy's OK on API use, run a live check through his Chrome on the live site. Use the link rows (1–5, 10, 18–20) with the JavaScript `fetch` to `/api/check` that the before run used. Do it before parent sessions 2 and 3.
-4. Then Cy runs parent sessions 2 and 3 (check 15), at least one with a parent outside the family. Use listings whose models are in the catalog, and run the guide as written (see the Nov 26 learnings).
+1. **Live check, with Cy's OK on API use.** Run the link rows (1–5, 10, 18–20) through the live site in Cy's Chrome, with the JavaScript `fetch` to `/api/check` that the before run used, and score them with `npx tsx scripts/score.ts <run.csv>`. If wrong "legal" isn't 0, hold the parent sessions and fix it first. Don't roll back: the version before loop 1 had 5 wrong "legal" verdicts.
+2. **Cy's rulings** (Questions for Cy below), then re-run the Clerk on what they unblock and rebuild the catalog:
+   - `npx tsx scripts/catalog-from-clerk.ts data/catalog-clerk/<batch>.json ...`
+   - `npm test`
+   - `npx tsx scripts/replay-run.ts <out.csv>`
+3. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Use a listing whose model is in the catalog, and run the guide as written (Nov 26 learnings). A Talaria will say "can't confirm" until Cy rules on a source.
+4. Then Part 2 of the plan.
 
 ## Questions for Cy
 
+- **A Talaria source.** No website could be verified as Talaria's own, and no Talaria page names a US distributor. Is there a domain you know is Talaria's own, or should Luna Cycle (the US importer, per press) count? Needed for check 12 and the X3 your dad tested.
+- **The Clerk's rule questions.** These keep rows 13–15 and 17 at "can't confirm." Should these count?
+  - a maker PDF read in the browser, or a screenshot of one;
+  - foot-peg wording, as no pedals;
+  - a "Crankset" or "Pedals" row, as pedals;
+  - a single motor figure not labeled rated or peak;
+  - a spec list with no throttle line, as no throttle;
+  - faster modes with no stated speed, as top speed unknown (what the Clerk did);
+  - Nireeka's "Full specs" dialog: may the Clerk open it?
 - **Check 8 vs. the second real-parent bar.** Check 8 puts everything but the verdict, next step and legal takeaway behind "show more," which would hide the real read that the bar "Tells the legal takeaway from the real read" needs parents to see. Which wins, or should the real read count as part of what comes first?
-- **New Jersey's e-motos.** Ruling 1 in the New Jersey draft maps pedal-less e-motos to motorcycle. Check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before Task 9.
-- **The live check:** OK to spend about 9 checks on your API key?
+- **New Jersey's e-motos.** Ruling 1 in the New Jersey draft maps pedal-less e-motos to motorcycle; check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before Task 9.
 - **Before any state is marked verified:** the re-checks in `5_LEARNINGS.md` (Nov 27), and your review of the rulings you delegated (Colorado 6–15, California 2–12).
 - Session 1's open questions are in `5_LEARNINGS.md`.
 
@@ -66,7 +76,7 @@ Ready for when the batches land:
 
 ## Cy's to-dos
 
-- Approve the Clerk agents' browser prompts (or choose "always allow" for Claude in Chrome).
+- Close three tabs the Clerk left open in Chrome (one on surron.com, one on eridepro.com, one blank).
 - The class writeup, demo video and deck, due with the Dec 2 presentation.
 - Authorize Google Drive in Claude Code (`/mcp`) so terminal sessions can read INBOX. Cloud sessions reached it through the connector on Nov 27.
 - For one copy only: delete the LOOP MAP and North Star Google Docs in Drive, and LOOP-MAP.md and Loop Map.pdf in the Claude Project.
