@@ -7,4 +7,5 @@ test('fixed headline text per verdict', () => {
   expect(HEADLINES.private_land_only).toBe('Private land only');
   expect(HEADLINES.not_legal).toBe('Not legal for your kid');
   expect(HEADLINES.cannot_determine).toBe("Couldn't determine");
+  expect(HEADLINES.off_road_only).toBe('Off-road only');
 });

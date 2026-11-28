@@ -19,7 +19,7 @@ The goal is to solve a real problem and help people, not primarily to build a bu
 
 **In scope for v1**
 - Input: a bike product link, a model name **or screenshots of a listing** (Facebook Marketplace and similar sites hide listings behind a login), plus the kid's age and the US state. (Added Nov 4.)
-- Coverage: all 50 US states. Each state's data is labeled verified or unverified.
+- Coverage: set by each loop's deliverable (loop 1: Colorado, California and New Jersey). Each state's data is labeled verified or unverified.
 - Output: a single verdict card (Section 5).
 
 **Out of scope for v1** (now on the Later list in `loop/ACTIVE/6_NEXT-STEP.md`)
@@ -51,10 +51,10 @@ A single form with three inputs (bike link or model name, kid's age, state) and 
 - The reader never invents a value. Unlisted specs go into `missing`.
 - **Screenshots (added Nov 4):** the parent can upload up to 4 listing screenshots. Claude reads the text and photos directly. It names the model the listing *claims* and, separately, the model the *photos* look like; if they disagree, the result says so and walks the parent through finding the frame serial.
 - **Signs of modification (added Nov 4):** the reader lists any mods the listing mentions or shows (controller, battery voltage, "tuned", "does 60"), each with a plain explanation of what that kind of change usually does (general info, labeled as such) and whether it can raise speed/power. Reported as *signs*, never proof, and never change the specs used by the classifier.
-- **Off-road only (added Nov 4):** if the listing or catalog says the bike is sold for off-road use only, the classifier treats a non-e-bike as an off-highway vehicle: "Private land only" at any age (law fact `off_road.street_legal`).
+- **Off-road only (added Nov 4, changed Nov 27):** if the maker (catalog) or the listing says a bike without working pedals is sold for off-road use only, the classifier puts it in the state's off-highway category and gives the "Off-road only" verdict: never on streets, public trails and land only with the state's off-highway registration, private land with permission. The maker's word beats the listing's, and a "street legal" claim the maker contradicts is shown as a mismatch. A pedal-less bike whose off-road status nobody states is "can't confirm," never a street "Yes."
 
 ### 3.3 Law table (data)
-`data/laws.json`: one entry per state (Section 4.1). Every fact carries a source URL. Each state has a `verified` flag set only after Cy checks it by hand. All 50 states are drafted with AI help from the actual statutes; Colorado and two more are hand-verified for v1.
+`data/laws.json`: one entry per state (Section 4.1), built by `scripts/build-laws.ts` from the checked drafts in `data/law-drafts/`. Every fact carries a source URL and, for a state built from a checked draft, the exact sentence it comes from. Each state has a `verified` flag, set only as the Constitution's "What verified means" describes.
 
 ### 3.4 Classifier (code, no AI)
 Takes the bike specs, kid's age and state row, and returns the vehicle's legal category, the verdict, plain-language reasons, the where-to-ride grid and any missing facts (Section 4.3).
@@ -69,13 +69,16 @@ Turns the classifier result, plus that state's enforcement notes, into the paren
 ## 4. Data
 
 ### 4.1 Law table entry (`data/laws.json`)
-Every fact is stored as `{ "value": ..., "source": "<url>" }`.
+Every fact is stored as `{ "value": ..., "source": "<url>", "quotes": [{ "text", "url", "section" }], "condition": "..." }`. `source` is the primary URL. `quotes` holds the exact sentences (required on every fact with a value when the entry has `drafted_from`). `condition` is short parent-facing words shown with the value, such as "unless the town bans it."
 
-- `state`, `verified` (true/false), `verified_date`, `verified_by`
+- `state`, `verified` (true/false), `verified_date`, `verified_by`, `drafted_from` (the checked draft it was built from), `law_as_of`
 - `ebike_classes`: for each class the state recognizes, the max motor power, max assisted speed, whether a throttle is allowed and the minimum rider age
-- `moped`: the definition (speed/power limits) and requirements (registration, license, minimum age)
-- `motorcycle`: requirements (registration, license, insurance, minimum age)
-- `where_allowed`: for each category, whether it's allowed on streets, bike lanes, bike paths, trails and private land
+- `ebike_classes[].helmet`: who must wear one
+- `moped`: the definition (speed/power limits) and requirements (registration, license, insurance, minimum age, helmet)
+- `motorcycle`: requirements (registration, license, insurance, minimum age, permit age, helmet)
+- `off_highway`: the state's off-highway category: its name, whether registration is needed for public land and trails (and its plain name), and the minimum age
+- `where_allowed`: for each of the six categories (the five below plus `off_highway`), whether it's allowed on streets, bike lanes, bike paths, trails and private land, each with its condition
+- `pending_changes`: laws that have passed but not started: what changes, the start date, what it affects, the exact sentences
 - `enforcement_notes`: a list of `{ text, source, date }` from news and local police statements, **labeled as reporting, not law**
 
 ### 4.2 Bike specs (bike reader output)
@@ -86,13 +89,13 @@ Every fact is stored as `{ "value": ..., "source": "<url>" }`.
 - `missing`: list of specs that couldn't be found
 
 ### 4.3 Classifier result
-- `category`: e.g. `ebike_class_1`, `ebike_class_2`, `ebike_class_3`, `moped`, `motorcycle`
-- `verdict`: exactly one of `legal`, `legal_with_registration`, `private_land_only`, `not_legal`, `cannot_determine`
+- `category`: e.g. `ebike_class_1`, `ebike_class_2`, `ebike_class_3`, `moped`, `motorcycle`, `off_highway`
+- `verdict`: exactly one of `legal`, `legal_with_registration`, `off_road_only`, `private_land_only`, `not_legal`, `cannot_determine`
 - `reasons`: plain-language list, each pointing to the spec and the law fact that drove it
-- `age_ok`, `where_ride` grid, `unlock_flag`, `missing_facts`
+- `age_ok`, `where_ride` grid, `where_conditions` (the condition or unknown behind each row: no bare "Yes" or "Unknown"), `unlock_flag`, `missing_facts`
 
 ### 4.4 Catalog (`data/catalog.json`)
-10–15 popular models with hand-checked specs and source links. It is a check on the bike reader, not a list of recommendations.
+Every model in the test set, with specs the Clerk recorded from the maker's own pages, each with its exact text (`quotes`), plus `maker_sites` and `model_years`. "Off-road use only" is quoted from one of the maker's sites. It is a check on the bike reader, not a list of recommendations.
 
 ## 5. Verdict card
 

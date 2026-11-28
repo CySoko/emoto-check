@@ -41,8 +41,14 @@ export function makeSampleLaw(): StateLaw {
       ebike_class_3: places(true, true, true, true, true),
       moped: places(true, false, false, false, true),
       motorcycle: places(true, false, false, false, true),
+      off_highway: places(false, false, false, true, true),
     },
-    off_road: { street_legal: f(false, 'ohv') },
+    off_highway: {
+      label: 'off-highway vehicle',
+      registration_required: f(true, 'ohvreg'),
+      registration_name: 'a Testland OHV sticker',
+      min_age: f(null, 'ohvage'),
+    },
     enforcement_notes: [{ text: 'Testland police ticketed riders on paths.', source: 'https://example.test/news', date: '2026-01-01' }],
   };
 }

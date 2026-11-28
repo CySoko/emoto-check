@@ -1,9 +1,16 @@
 // Shared data shapes. These mirror docs/spec.md Section 4 — change both together.
 
-export type Fact<T> = { value: T | null; source: string };
+// The exact sentence a fact comes from (check 1). `section` is the statute section or page name.
+export type Quote = { text: string; url: string; section: string };
 
-export type Category = 'ebike_class_1' | 'ebike_class_2' | 'ebike_class_3' | 'moped' | 'motorcycle';
-export type Verdict = 'legal' | 'legal_with_registration' | 'private_land_only' | 'not_legal' | 'cannot_determine';
+// `source` is the primary URL. Facts built from a checked draft or the Clerk also keep `quotes`.
+// `condition` is short parent-facing words shown with the value, e.g. "unless the town bans it" (check 7).
+export type Fact<T> = { value: T | null; source: string; quotes?: Quote[]; condition?: string };
+
+// off_highway: the state's off-highway category (CO off-highway vehicle, CA eMoto), where
+// pedal-less e-motos built for off-road use land (check 3).
+export type Category = 'ebike_class_1' | 'ebike_class_2' | 'ebike_class_3' | 'moped' | 'motorcycle' | 'off_highway';
+export type Verdict = 'legal' | 'legal_with_registration' | 'off_road_only' | 'private_land_only' | 'not_legal' | 'cannot_determine';
 export type Place = 'streets' | 'bike_lanes' | 'bike_paths' | 'trails' | 'private_land';
 export const PLACES: Place[] = ['streets', 'bike_lanes', 'bike_paths', 'trails', 'private_land'];
 
@@ -16,6 +23,14 @@ export interface EbikeClassRule {
   min_age: Fact<number>; // 0 = no minimum
   registration_required?: Fact<boolean>; // absent = not required (e.g. NJ requires it)
   license_required?: Fact<boolean>;
+  helmet?: Fact<string>; // who must wear one: "everyone", "under 18", "not required"
+}
+
+export interface PendingChange {
+  what: string; // plain words
+  starts: string; // ISO date
+  affects: string[]; // law entry paths it changes
+  quotes: Quote[];
 }
 
 export interface StateLaw {
@@ -24,6 +39,8 @@ export interface StateLaw {
   verified: boolean;
   verified_date: string | null; // ISO date
   verified_by: string | null;
+  drafted_from?: string; // the checked draft this entry was built from; then every fact needs its quotes
+  law_as_of?: string; // ISO date the draft gives the law for
   ebike_classes: EbikeClassRule[];
   moped: {
     max_speed_mph: Fact<number | 'none'>; // 'none' = the definition sets no speed cap
@@ -31,16 +48,26 @@ export interface StateLaw {
     registration_required: Fact<boolean>;
     license_required: Fact<boolean>;
     min_age: Fact<number>;
+    insurance_required?: Fact<boolean>;
+    helmet?: Fact<string>;
   };
   motorcycle: {
     registration_required: Fact<boolean>;
     license_required: Fact<boolean>;
     insurance_required: Fact<boolean>;
     min_age: Fact<number>;
+    permit_min_age?: Fact<number>;
+    helmet?: Fact<string>;
   };
   where_allowed: Record<Category, Record<Place, Fact<boolean>>>;
-  // Bikes sold "for off-road use only" are off-highway vehicles: not registrable for public roads.
-  off_road: { street_legal: Fact<boolean> };
+  // Where a pedal-less e-moto built for off-road use lands. Its where-to-ride row is where_allowed.off_highway.
+  off_highway: {
+    label: string; // the state's name, e.g. "off-highway vehicle"
+    registration_required: Fact<boolean>; // to ride on public land and trails
+    registration_name: string | null; // plain words, e.g. "a Colorado off-highway vehicle (OHV) registration"
+    min_age: Fact<number>; // null where the checked law gives none
+  };
+  pending_changes?: PendingChange[]; // passed but not started (check 4)
   enforcement_notes: { text: string; source: string; date: string }[];
 }
 
@@ -84,6 +111,7 @@ export interface ClassifierResult {
   reasons: Reason[];
   age_ok: boolean | null;
   where_ride: Record<Place, boolean | null>;
+  where_conditions: Record<Place, string | null>; // what a yes depends on, or what an unknown means (check 7)
   unlock_flag: boolean;
   missing_facts: string[]; // missing bike specs and law fact paths
 }
@@ -91,6 +119,8 @@ export interface ClassifierResult {
 export interface CatalogEntry {
   model: string;
   aliases: string[];
+  maker_sites?: string[]; // the maker's own domains; off-road status must be quoted from one (check 12)
+  model_years?: string;
   specs: {
     motor_watts: Fact<number>;
     peak_watts: Fact<number>;
@@ -101,6 +131,7 @@ export interface CatalogEntry {
     has_throttle: Fact<boolean>;
     weight_lbs: Fact<number>;
     off_road_only: Fact<boolean>;
+    class_stated?: Fact<number>; // e-bike class the maker says (pedal bikes only)
   };
 }
 
