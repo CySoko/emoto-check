@@ -7,7 +7,8 @@ Prompts Cy pastes into Claude in Chrome. Written Nov 26, 2026, for loop 1's firs
 1. **Draft a state.** Open a new Claude in Chrome conversation and paste prompt 1. Run it once per state, changing the first line each time.
 2. **Check the draft.** Open another new conversation (the check must not see the drafting session) and paste prompt 2 with the draft's JSON at the bottom.
 3. **Find listings.** Paste prompt 3 in a new conversation.
-4. Paste each result into the Claude Code session, or save it as a doc in INBOX.
+4. **Get maker specs for the catalog.** Paste prompt 4 in a new conversation, once per batch (A, then B in another new conversation). This is the Clerk's job in loop 1's cast.
+5. Paste each result into the Claude Code session, or save it as a doc in INBOX.
 
 A state counts as verified only after the check passes and Cy has ruled on every flag (Constitution, "What verified means"). The results go into `data/laws.json` only once loop 1's deliverable and cast are written.
 
@@ -110,4 +111,56 @@ For each listing, give:
 8. Whether the photos matter (pedals, mods, plate), so I should screenshot them
 
 End with a count of which brands and models showed up most.
+```
+
+## Prompt 4: maker specs for the catalog (Clerk, one batch per conversation)
+
+Written Nov 27, 2026, for loop 1's check 12: every model in the test set in `data/catalog.json` with sourced specs, and "off-road use only" from the manufacturer. Run batch A in one new conversation and batch B in another.
+
+```
+BATCH: A
+
+You're the Clerk for Frameline, a site that tells parents whether an electric bike or e-moto in a listing is legal for their kid. Frameline decides from a catalog of each model's specs, so every spec you record has to come from the bike's maker, word for word. A wrong spec can get a kid hurt, so being right matters more than being complete. Do only the batch named on the first line.
+
+Batch A (electric dirt bikes and e-motos)
+1. Sur-Ron Light Bee X (the current US model; say what changed between model years)
+2. Talaria XXX, also sold as the Talaria X3
+3. 79Bike Falcon Pro
+4. E Ride Pro SS 2.0 (also listed as "E Ride Pro 2.0 SS")
+5. MotoTec 72V 5000W electric dirt bike (find the MotoTec model with that battery and motor; sellers may call it the "72v Pro")
+6. Segway Dirt eBike X260
+7. Sur-Ron Hyper Bee (youth model)
+8. Yozma IN 10
+9. Talaria Sting R MX4
+
+Batch B (bikes with pedals)
+1. Nireeka Spectrx
+2. Scott Strike eRide (the US models; say which motor each uses)
+3. Rad Power Bikes RadRover (the current RadRover 6 Plus; say how older RadRovers differ if the maker shows it)
+4. Trek Allant+ 8s
+5. Macfox X1S
+6. Super73 Z Adventure Series
+7. Super73-R
+
+Rules
+1. Maker sources only: the brand's own website, or a US distributor that the brand's own site names as its official US distributor. For a motor's rated watts, the motor maker's own page (Bosch, Shimano and so on) is fine when the bike maker names the motor. Never use dealers, retailers, Amazon, review sites, blogs, YouTube, forums, Reddit, Wikipedia or AI summaries, even when they're easier to find.
+2. For every value, copy the exact text it comes from, word for word: a sentence, or a spec-table row such as "Max Speed: 47 mph". Give the page URL.
+3. Not found means null, listed under "missing". Never fill a value from memory, from another model or year, or from a photo. If only a photo shows something (foot pegs, pedals, a plate), leave the value null and describe the photo in the note.
+4. Watts: motor_watts is the rated, nominal or continuous power only. Peak power goes in peak_watts. If a page gives a number without saying which it is, put it in the note, leave both null, and add it to questions_for_cy.
+5. Speed: list every top speed the maker gives, by mode (eco, sport, off-road, unlocked, an app setting), in the note. max_speed_mph is the highest of them. advertised_speed_mph is the speed the maker gives for the default, street or e-bike-class mode. Convert km/h to mph (divide by 1.609, one decimal) and keep the original in the quote.
+6. unlockable is true when the maker describes a mode, setting, key, app or "off-road mode" that goes faster than the default.
+7. off_road_only is true only when the maker's own words say the bike is for off-road use only, not street legal, or not for public roads. It's false only when the maker says the bike is street legal or road-registrable in the US. Otherwise it's null. Quote the exact words either way.
+8. class_stated (bikes with pedals only): the e-bike class the maker says it is (1, 2 or 3). Put any mode that goes past that class in the note.
+9. If the brand sells different US and non-US versions (for example a European street version), record the US version and say so.
+10. Read only. Don't sign in, add to cart, start a chat, sign up for anything or submit a form. Decline optional cookies. If a page won't load, say so and move on; don't swap in an unofficial page.
+
+Output
+One JSON array, one object per model, where every F is {"value": ..., "url": "", "quote": "exact text", "note": ""}. If it's too long for one reply, split it into parts and say "continued".
+
+[{"model": "", "maker": "", "maker_sites": [""], "model_years": "", "names_the_maker_uses": [""],
+  "specs": {"motor_watts": F, "peak_watts": F, "max_speed_mph": F, "advertised_speed_mph": F, "unlockable": F,
+            "has_pedals": F, "has_throttle": F, "weight_lbs": F, "off_road_only": F, "class_stated": F},
+  "missing": [], "questions_for_cy": []}]
+
+After the JSON, list in plain words anything you weren't sure about, and anywhere two of the maker's own pages disagree.
 ```
