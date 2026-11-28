@@ -56,6 +56,22 @@ function legalAlternative(law: StateLaw, kidAge: number): string | null {
   return `A ${label} e-bike: working pedals, ${w != null ? `${w}W or less, ` : ''}and motor help that tops out at ${slowest.max_assisted_speed_mph.value} mph.`;
 }
 
+// What the AI writer sees of the law: values, conditions and links, without the exact sentences,
+// the defining quotes or the pending changes, which would multiply its input and its wait.
+export function lawForWriter(law: StateLaw): StateLaw {
+  const strip = (n: unknown): unknown => {
+    if (Array.isArray(n)) return n.map(strip);
+    if (n && typeof n === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(n)) if (k !== 'quotes' && k !== 'definition') out[k] = strip(v);
+      return out;
+    }
+    return n;
+  };
+  const { pending_changes: _p, drafted_from: _d, ...rest } = law;
+  return strip(rest) as StateLaw;
+}
+
 export function templateExplanation({ specs, result, law, kidAge }: WriterInput): Explanation {
   const why = result.reasons[0]?.text ?? (result.verdict === 'cannot_determine' ? `We're missing: ${result.missing_facts.join(', ')}.` : '');
   const exp: Explanation = {

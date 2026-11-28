@@ -64,3 +64,17 @@ test('near-duplicate questions from the AI are dropped', async () => {
   expect(mods.length).toBe(1);
   expect(r.explanation.seller_questions).toContain('Is the title in your name?');
 });
+
+// Nov 27: the AI gets the law's values and conditions, not the exact sentences (they'd multiply its input).
+test('lawForWriter drops the exact sentences and keeps values and conditions', async () => {
+  const { lawForWriter } = await import('@/lib/verdictWriter');
+  const laws = (await import('@/data/laws.json')).default as unknown as import('@/lib/types').StateLaw[];
+  const co = laws.find((l) => l.state === 'CO')!;
+  const slim = lawForWriter(co);
+  const json = JSON.stringify(slim);
+  expect(json).not.toContain('"quotes"');
+  expect(json).not.toContain('"definition"');
+  expect(slim.where_allowed.off_highway.trails.condition).toBe(co.where_allowed.off_highway.trails.condition);
+  expect(slim.ebike_classes[0].max_watts.value).toBe(750);
+  expect(json.length).toBeLessThan(JSON.stringify(co).length * 0.4);
+});

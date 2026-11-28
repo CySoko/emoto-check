@@ -23,7 +23,15 @@ export type CheckResponse =
         explanation: Explanation;
         next_step: NextStep | null; // written by code from the law entry (check 5)
         fallback: boolean;
-        law: { state: string; state_name: string; verified: boolean; verified_date: string | null; sources: string[] };
+        law: {
+          state: string;
+          state_name: string;
+          verified: boolean;
+          verified_date: string | null;
+          checked_draft: boolean; // built from a checked draft of the statutes (still unverified until "What verified means")
+          law_as_of: string | null; // the date the law was checked as of (outcome 11)
+          sources: { url: string; label: string }[]; // label: the statute section, or the site's name
+        };
       };
     }
   | { status: 400 | 422 | 503; body: { error: { code: ErrorCode; message: string } } };
@@ -67,6 +75,30 @@ function parseImages(x: unknown): ImageInput[] | null {
   return out;
 }
 
+// "C.R.S. 33-14.5-108" for a statute link, from the exact sentences that cite it; else the site's name.
+function sourceLabel(law: StateLaw, url: string): string {
+  let label: string | null = null;
+  const walk = (n: unknown) => {
+    if (label) return;
+    if (Array.isArray(n)) n.forEach(walk);
+    else if (n && typeof n === 'object') {
+      const o = n as Record<string, unknown>;
+      if (typeof o.url === 'string' && typeof o.section === 'string' && typeof o.text === 'string' && o.url === url && o.section) {
+        label = o.section.replace(/\s*\(.*$/, '').trim() || o.section;
+        return;
+      }
+      Object.values(o).forEach(walk);
+    }
+  };
+  walk(law);
+  if (label) return label;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
 export async function runCheck(body: unknown, deps: PipelineDeps): Promise<CheckResponse> {
   const b = (typeof body === 'object' && body !== null ? body : {}) as Record<string, unknown>;
 
@@ -103,7 +135,8 @@ export async function runCheck(body: unknown, deps: PipelineDeps): Promise<Check
     return err(503, 'ai_unavailable');
   }
 
-  const sources = [...new Set(result.reasons.map((r) => r.law_source).filter((s): s is string => !!s))];
+  const urls = [...new Set(result.reasons.map((r) => r.law_source).filter((s): s is string => !!s))];
+  const sources = urls.map((url) => ({ url, label: sourceLabel(law, url) }));
   return {
     status: 200,
     body: {
@@ -111,7 +144,15 @@ export async function runCheck(body: unknown, deps: PipelineDeps): Promise<Check
       result,
       ...explained,
       next_step: nextStep(result, law, age),
-      law: { state: law.state, state_name: law.state_name, verified: law.verified, verified_date: law.verified_date, sources },
+      law: {
+        state: law.state,
+        state_name: law.state_name,
+        verified: law.verified,
+        verified_date: law.verified_date,
+        checked_draft: !!law.drafted_from,
+        law_as_of: law.law_as_of ?? null,
+        sources,
+      },
     },
   };
 }

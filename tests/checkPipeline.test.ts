@@ -84,7 +84,7 @@ test('sources lists every unique law source used in reasons', async () => {
   const r = await runCheck({ bike: 'x', age: 12, state: 'ZZ' }, deps());
   if (r.status !== 200) throw new Error();
   const used = [...new Set(r.body.result.reasons.map((x) => x.law_source).filter(Boolean))];
-  expect(r.body.law.sources.sort()).toEqual((used as string[]).sort());
+  expect(r.body.law.sources.map((s) => s.url).sort()).toEqual((used as string[]).sort());
 });
 
 // Nov 27 (check 5): the response carries the code-written next step.
@@ -101,4 +101,19 @@ test('an off-road e-moto answer ends with its next step', async () => {
   expect(r.body.result.verdict).toBe('off_road_only');
   expect(r.body.next_step?.make_it_legal).toMatch(/a Testland OHV sticker/);
   expect(r.body.next_step?.search_words).toContain('Class 2 e-bike');
+});
+
+// Nov 27 (outcomes 6 and 11): sources are named by statute section, and the law's date shows.
+test('sources carry a readable label, and a drafted entry says so with its date', async () => {
+  const law = makeSampleLaw();
+  law.drafted_from = 'data/law-drafts/ZZ-test.json';
+  law.law_as_of = '2026-11-26';
+  law.ebike_classes[1].max_watts.quotes = [{ text: 'An e-bike motor may not exceed 750 watts.', url: law.ebike_classes[1].max_watts.source, section: 'T.S. 1-2(3)(a)' }];
+  const r = await runCheck({ bike: 'Test Bike', age: 12, state: 'ZZ' }, deps({ laws: [law] }));
+  expect(r.status).toBe(200);
+  if (r.status !== 200) return;
+  expect(r.body.law.checked_draft).toBe(true);
+  expect(r.body.law.law_as_of).toBe('2026-11-26');
+  const s = r.body.law.sources.find((x) => x.url === law.ebike_classes[1].max_watts.source);
+  expect(s?.label).toBe('T.S. 1-2');
 });

@@ -7,6 +7,7 @@ export type CheckOk = Extract<CheckResponse, { status: 200 }>['body'];
 const TONE: Record<Verdict, string> = {
   legal: 'border-emerald-600 bg-emerald-50 text-emerald-950',
   legal_with_registration: 'border-amber-500 bg-amber-50 text-amber-950',
+  off_road_only: 'border-orange-600 bg-orange-50 text-orange-950',
   private_land_only: 'border-stone-500 bg-stone-100 text-stone-950',
   not_legal: 'border-red-600 bg-red-50 text-red-950',
   cannot_determine: 'border-stone-400 bg-white text-stone-950',
@@ -28,8 +29,18 @@ const SPEC_LABEL: Record<string, string> = {
   has_pedals: 'whether it has working pedals',
   has_throttle: 'whether it has a throttle',
   weight_lbs: 'weight',
+  off_road_only: 'whether the maker sells it for off-road use only',
 };
-const plain = (k: string) => SPEC_LABEL[k] ?? k.replace(/[._[\]]+/g, ' ').trim();
+// Spec gaps in plain words; a law path means a state rule Frameline hasn't checked yet.
+const plain = (k: string, state: string) => SPEC_LABEL[k] ?? `a ${state} rule Frameline is still checking`;
+
+const fmtDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+const VALUE: Record<'yes' | 'no' | 'unsure', { text: string; cls: string }> = {
+  yes: { text: '✓ Yes', cls: 'text-emerald-700' },
+  no: { text: '✕ No', cls: 'text-red-700' },
+  unsure: { text: '? Not sure', cls: 'text-stone-600' },
+};
 
 function Section({ title, children, note }: { title: string; children: React.ReactNode; note?: string }) {
   return (
@@ -42,12 +53,13 @@ function Section({ title, children, note }: { title: string; children: React.Rea
 }
 
 export default function VerdictCard({ data }: { data: CheckOk }) {
-  const { specs, result, explanation, law } = data;
+  const { specs, result, explanation, law, next_step } = data;
   const v = result.verdict;
   const speedGap =
     specs.max_speed_mph != null && specs.advertised_speed_mph != null && specs.max_speed_mph > specs.advertised_speed_mph
       ? { adv: specs.advertised_speed_mph, max: specs.max_speed_mph }
       : null;
+  const gaps = [...new Set(result.missing_facts.map((m) => plain(m, law.state_name)))];
 
   return (
     <article className="mt-8 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm" aria-live="polite">
@@ -91,35 +103,25 @@ export default function VerdictCard({ data }: { data: CheckOk }) {
           </div>
         )}
 
-        {/* 2. What it legally is */}
-        <Section title={`What this bike legally is in ${law.state_name}`}>
-          {v === 'cannot_determine' ? (
-            <>
-              <p>We couldn&rsquo;t make a call because we&rsquo;re missing:</p>
-              <ul className="mt-1 list-disc pl-5">
-                {result.missing_facts.map((m) => (
-                  <li key={m}>{plain(m)}</li>
-                ))}
-              </ul>
-              <p className="mt-2">Ask the seller for these, or check with your state DMV.</p>
-              {explanation.what_it_is && <p className="mt-2">{explanation.what_it_is}</p>}
-            </>
-          ) : (
-            <p>{explanation.what_it_is}</p>
-          )}
-        </Section>
+        {/* 2. The legal takeaway (check 6): law and specs only, never reporting */}
+        <Section title="The legal takeaway" note={`What ${law.state_name} law says. Sources are at the bottom.`}>
+          <h4 className="font-semibold text-stone-900">What this bike legally is in {law.state_name}</h4>
+          {v === 'cannot_determine' && gaps.length > 0 && <p className="mt-1">We couldn&rsquo;t make a call. We&rsquo;re missing {gaps.join(', ')}.</p>}
+          {explanation.what_it_is && <p className="mt-1">{explanation.what_it_is}</p>}
 
-        {/* 3. Where they can ride */}
-        <Section title="Where they can ride it">
-          <table className="w-full text-left">
+          <h4 className="mt-4 font-semibold text-stone-900">Where they can ride it</h4>
+          <table className="mt-1 w-full text-left">
             <tbody>
               {PLACES.map((p) => {
                 const val = result.where_ride[p];
+                const shown = VALUE[val === true ? 'yes' : val === false ? 'no' : 'unsure'];
+                const cond = result.where_conditions?.[p];
                 return (
-                  <tr key={p} className="border-b border-stone-100 last:border-0">
-                    <td className="py-1.5 pr-4">{PLACE_LABEL[p]}</td>
-                    <td className={`py-1.5 font-semibold ${val === true ? 'text-emerald-700' : val === false ? 'text-red-700' : 'text-stone-500'}`}>
-                      {val === true ? '✓ Yes' : val === false ? '✕ No' : 'Unknown'}
+                  <tr key={p} className="border-b border-stone-100 align-top last:border-0">
+                    <td className="py-2 pr-4">{PLACE_LABEL[p]}</td>
+                    <td className="py-2">
+                      <span className={`font-semibold ${shown.cls}`}>{shown.text}</span>
+                      {cond && <span className="block text-sm leading-snug text-stone-600">{cond}</span>}
                     </td>
                   </tr>
                 );
@@ -128,15 +130,14 @@ export default function VerdictCard({ data }: { data: CheckOk }) {
           </table>
         </Section>
 
-        {/* 4. Enforcement */}
-        <Section title="What's actually enforced" note="From news and local reports, not law.">
-          <p>{explanation.enforcement}</p>
-        </Section>
-
-        {/* 5. Risks */}
-        <Section title="What you're risking">
-          <p>{explanation.risks}</p>
-        </Section>
+        {/* 3. The real read (check 6): reporting, kept apart from the law */}
+        <section className="rounded-xl border border-sky-200 bg-sky-50 px-5 py-4">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-sky-900">The real read</h3>
+          <p className="mt-1 text-xs font-medium text-sky-900">What&rsquo;s actually happening, from news and police reports. Reporting, not law.</p>
+          <p className="mt-2 text-base leading-relaxed text-stone-800">{explanation.enforcement}</p>
+          <h4 className="mt-3 font-semibold text-stone-900">What you&rsquo;re risking</h4>
+          <p className="mt-1 text-base leading-relaxed text-stone-800">{explanation.risks}</p>
+        </section>
 
         {/* Signs of modification (Nov 4) */}
         {specs.mod_signs.length > 0 && (
@@ -159,39 +160,60 @@ export default function VerdictCard({ data }: { data: CheckOk }) {
           </Section>
         )}
 
-        {/* 6. Seller questions (Nov 4) */}
-        <Section title="Ask the seller before you buy">
-          <ol className="list-decimal space-y-1 pl-5">
+        {/* 4. Your next step (check 5): written by code from the law, ends the answer */}
+        <section className="rounded-xl border-2 border-stone-900 px-5 py-5">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-stone-900">{next_step ? 'Your next step' : 'Before you buy'}</h3>
+          {next_step && (
+            <>
+              <p className="mt-2 text-lg leading-snug text-stone-900">{next_step.make_it_legal}</p>
+              {next_step.legal_bike && (
+                <>
+                  <h4 className="mt-4 font-semibold text-stone-900">A bike that would be legal for your kid</h4>
+                  <p className="mt-1 text-base leading-relaxed text-stone-800">{next_step.legal_bike}</p>
+                </>
+              )}
+              {next_step.search_words.length > 0 && (
+                <>
+                  <p className="mt-3 text-sm font-medium text-stone-700">Words to search for on Marketplace or OfferUp:</p>
+                  <ul className="mt-1 flex flex-wrap gap-2">
+                    {next_step.search_words.map((w) => (
+                      <li key={w} className="rounded-full bg-stone-100 px-3 py-1 text-sm font-medium text-stone-900">
+                        {w}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          )}
+          <h4 className="mt-4 font-semibold text-stone-900">Ask the seller before you buy</h4>
+          <ol className="mt-1 list-decimal space-y-1 pl-5 text-base leading-relaxed text-stone-800">
             {explanation.seller_questions.map((q) => (
               <li key={q}>{q}</li>
             ))}
           </ol>
-        </Section>
+        </section>
 
-        {/* 7. Alternative */}
-        {explanation.alternative && (
-          <Section title="What would work instead">
-            <p>{explanation.alternative}</p>
-          </Section>
-        )}
-
-        {/* 8. Fine print */}
+        {/* 5. Fine print */}
         <section className="rounded-xl bg-stone-50 px-4 py-4 text-sm text-stone-600">
           <p>
             {law.verified ? (
               <span className="rounded bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-900">Verified {law.verified_date}</span>
+            ) : law.checked_draft ? (
+              <span className="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">Unverified: drawn from {law.state_name}&rsquo;s laws and checked once, with a final check still to come</span>
             ) : (
               <span className="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">Unverified: drafted with AI help, not yet checked by hand</span>
             )}
+            {law.law_as_of && <span className="ml-2">Law as of {fmtDate(law.law_as_of)}.</span>}
           </p>
           {law.sources.length > 0 && (
             <>
               <p className="mt-3 font-semibold text-stone-700">Sources</p>
               <ul className="mt-1 space-y-0.5">
                 {law.sources.map((s) => (
-                  <li key={s} className="break-all">
-                    <a href={s} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                      {s}
+                  <li key={s.url}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      {s.label}
                     </a>
                   </li>
                 ))}
@@ -207,7 +229,7 @@ export default function VerdictCard({ data }: { data: CheckOk }) {
             {specs.off_road_only === true && ' · Sold for off-road use only'} · Read from{' '}
             {{ page: 'the listing', catalog: 'our spec catalog', both: 'the listing, checked against our spec catalog', screenshot: 'your screenshots' }[specs.source]}
           </p>
-          {specs.missing.length > 0 && <p className="mt-1">Not found: {specs.missing.map(plain).join(', ')}.</p>}
+          {specs.missing.length > 0 && <p className="mt-1">Not found: {specs.missing.map((m) => plain(m, law.state_name)).join(', ')}.</p>}
           {specs.mismatches.map((m) => (
             <p key={m} className="mt-1">
               ⚠ {m}
