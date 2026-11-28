@@ -4,6 +4,7 @@ The labeled listing set the Constitution's quality bars are scored against. The 
 
 - `2026-11-27-denver-boulder.csv`: 20 listings and product pages around Denver and Boulder, collected Nov 27, 2026 by Cy's Claude in Chrome search (prompt 3 in `docs/chrome-prompts.md`), saved as it came back. Its descriptions are paraphrased, so a run uses the listing itself: Craigslist and product pages by link, Facebook and OfferUp by screenshots.
 - `labels.csv`: one row per listing, numbered in the order of that file, plus row 21, the Talaria X3 from parent session 1. Each label is for a 16-year-old in Colorado, under the checked Colorado law in `data/law-drafts/`. All 21 labels were confirmed by Cy on Nov 27.
+- `runs/`: scored runs of the set, one CSV and one summary per run. `2026-11-27-baseline` is the "before" run on the live site.
 
 ## Expected answers
 
