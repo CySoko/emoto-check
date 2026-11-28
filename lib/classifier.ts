@@ -201,6 +201,24 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
     const off: Fact<boolean> = { value: false, source: '' };
     const rules = reg || lic ? { registration_required: c.registration_required ?? off, license_required: c.license_required ?? off } : undefined;
     const w = whereFor(category, verdict, law, { minAge, rules });
+
+    // A sign of a change that can raise speed or power means the stock spec can't settle a "yes":
+    // a bike modified past the limits isn't an e-bike anymore (rule 1; signs, not proof).
+    const speedMods = specs.mod_signs.filter((m) => m.affects_speed_or_power);
+    if (speedMods.length && (verdict === 'legal' || verdict === 'legal_with_registration')) {
+      missing.push('modified');
+      reasons.push({
+        text: `As sold it fits those limits, but the listing mentions ${speedMods.map((m) => m.evidence.replace(/\.$/, '')).join('; ')}, which can push a bike past them. If it was modified past the e-bike limits, ${law.state_name} no longer counts it as an e-bike.`,
+        spec: 'mod_signs',
+        law_source: c.max_watts.source,
+      });
+      for (const p of PLACES) {
+        if (w.where[p] !== true) continue;
+        w.where[p] = null;
+        w.conds[p] = `If it's still stock: ${w.conds[p] ?? 'yes'}. If it was modified past the e-bike limits, it isn't an e-bike anymore`;
+      }
+      return undetermined(w);
+    }
     return { category, verdict, reasons, age_ok: ageOk, where_ride: w.where, where_conditions: w.conds, unlock_flag: unlock, missing_facts: [] };
   }
 

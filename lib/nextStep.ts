@@ -20,6 +20,7 @@ const PLAIN: Record<string, string> = {
   has_throttle: 'whether it has a throttle',
   motor_watts: 'its rated motor power in watts',
   max_speed_mph: 'its top speed in its fastest mode',
+  modified: 'whether the motor, controller or speed limits were changed',
 };
 
 function rulesFor(result: ClassifierResult, law: StateLaw): Rules {

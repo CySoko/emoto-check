@@ -254,3 +254,25 @@ test('no where-to-ride cell is Yes or unknown without its condition (check 7)', 
       if (r.where_ride[p] !== false) expect(r.where_conditions[p], `${JSON.stringify(o)} @${age}: ${p}`).toBeTruthy();
   }
 });
+
+// Nov 27 (rule 1, the beautiful edge case): mods are signs, not proof, but a sign that can raise speed
+// or power means a stock e-bike spec can't settle a plain "legal" (C.R.S. 42-1-102(28.5)(b)(I)).
+const controllerSwap = { evidence: 'BAC 720 controller', effect: 'A new controller can raise power and top speed.', affects_speed_or_power: true };
+test('e-bike by its stock specs, but a change that can raise speed or power → cannot_determine, never legal', () => {
+  const r = classify(makeSpecs({ mod_signs: [controllerSwap] }), 12, sampleLaw);
+  expect(r.verdict).toBe('cannot_determine');
+  expect(r.missing_facts).toContain('modified');
+  expect(r.where_ride.streets).not.toBe(true);
+  expect(r.where_conditions.streets).toMatch(/still stock/);
+  expect(r.reasons.some((x) => /BAC 720 controller/.test(x.text))).toBe(true);
+});
+
+test("a change that can't affect speed (new grips) leaves a legal e-bike legal", () => {
+  const grips = { evidence: 'new grips', effect: 'Comfort only.', affects_speed_or_power: false };
+  expect(classify(makeSpecs({ mod_signs: [grips] }), 12, sampleLaw).verdict).toBe('legal');
+});
+
+test("speed mods don't change an off-road e-moto's answer", () => {
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true, mod_signs: [controllerSwap] }), 16, sampleLaw);
+  expect(r.verdict).toBe('off_road_only');
+});

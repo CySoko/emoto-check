@@ -61,3 +61,9 @@ test('no class is open to a kid this young → no legal bike', () => {
   law.ebike_classes.forEach((c) => (c.min_age.value = 16));
   expect(nextStep(classify(offRoad, 12, law), law, 12)!.legal_bike).toBeNull();
 });
+
+test("a possibly modified e-bike's next step asks whether it was changed", () => {
+  const swap = { evidence: 'BAC 720 controller', effect: 'Can raise power.', affects_speed_or_power: true };
+  const s = nextStep(classify(makeSpecs({ mod_signs: [swap] }), 12, sampleLaw), sampleLaw, 12)!;
+  expect(s.make_it_legal).toMatch(/whether the motor, controller or speed limits were changed/);
+});

@@ -30,6 +30,7 @@ const SPEC_LABEL: Record<string, string> = {
   has_throttle: 'whether it has a throttle',
   weight_lbs: 'weight',
   off_road_only: 'whether the maker sells it for off-road use only',
+  modified: 'whether the motor, controller or speed limits were changed',
 };
 // Spec gaps in plain words; a law path means a state rule Frameline hasn't checked yet.
 const plain = (k: string, state: string) => SPEC_LABEL[k] ?? `a ${state} rule Frameline is still checking`;
