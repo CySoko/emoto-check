@@ -12,7 +12,7 @@ This project runs in loops (see `loop/ACTIVE/0_LOOP-MAP.md`). The docs in `loop/
 3. Restate the deliverable and the next action in two sentences. Flag any contradiction between the docs before working.
 4. Read new items in the INBOX folder in Cy's Google Drive (inside the Frameline folder). Sort each one into the listing set, the law watch list or `5_LEARNINGS.md`, and log it under "Sorted" in the INBOX notes doc. Until the listing set and the law watch list exist, log new listings and law links in `5_LEARNINGS.md` and list them in `6_NEXT-STEP.md`. If Google Drive isn't reachable, note that in `6_NEXT-STEP.md` and carry on.
 
-Exception: A Critic or verification session starts fresh and reads only `1_CONSTITUTION.md`, `3_DELIVERABLE.md` and the work it is checking (for a law check, the state's entry and its sources). It skips the rest of this routine, so the builder's notes can't steer it.
+Exception: A Critic or verification session starts fresh and reads only `1_CONSTITUTION.md`, `3_DELIVERABLE.md` and the work it is checking (for a law check, the state's entry and its sources). It skips the rest of this routine, so the builder's notes can't steer it. A Clerk session (doc 4) is the same: it reads only its prompt from `docs/chrome-prompts.md` and the official or maker pages it records from, never the repo's data, labels or loop docs.
 
 **During.**
 - Never edit `1_CONSTITUTION.md` or `2_STANDING-LESSONS.md` during a loop. They change only at a loop close, with Cy's ruling.
