@@ -37,6 +37,17 @@ test.each([
   ['Yozma IN 10', 'Yozma IN 10'],
   ['E Ride Pro Mini R (also listed as E Ride Pro Mini)', 'E Ride Pro Mini R'],
   ['Tuttio Soleil01 GB electric dirt bike (Glacier Blue edition of the Soleil01)', 'Tuttio Soleil01 GB'],
+  // Batch D (Nov 29)
+  ['Ride1Up Revv 1', 'Ride1Up Revv 1'],
+  ['Super73-S2 SE', 'Super73-S2 SE'],
+  ['Super73-S2 (plain S2 / S2 Core)', 'Super73-S2'],
+  ['Super73-S2 Laguna', 'Super73-S2 Laguna'],
+  ['Super73-ZX', 'Super73-ZX'],
+  ['Lectric XP4 750', 'Lectric XP4 750'],
+  ['Lectric XP 3.0', 'Lectric XP 3.0'],
+  ['Solé e-24', 'Solé e-24'],
+  ['Elby S2', 'Elby S2'],
+  ['REI Co-op Cycles Generation e1.1', 'REI Co-op Generation e1.1'],
 ])('%s → %s', (from, to) => expect(entryFromClerk(clerk(from)).model).toBe(to));
 
 // Names the Clerk listed that belong to a different version (a road version, another trim): not aliases.
@@ -45,6 +56,14 @@ test.each([
   ['Sur-Ron Ultra Bee (current US model: Ultra Bee X HP 2026)', ['Ultra Bee X HP 2026', 'Ultra Bee'], ['Ultra Bee R (non-US road version)']],
   ['Arctic Leopard XE Pro S', ['XE PRO S', 'XE PRO S Enduro'], ['XE PRO R', 'XE PRO R L3E', 'XE L1E-B', 'X·E']],
   ['Tuttio Soleil01 GB electric dirt bike (Glacier Blue edition of the Soleil01)', ['Soleil01 GB', 'Soleil01 Glacier Blue'], ['Soleil 01', 'Tuttio Soleil01 Dirt Bike', 'Soleil01 LO', 'Soleil01 GB Pro', 'Soleil01 Pro', 'Soleil01 Plus', 'Soleil01 Electric Mini Bike']],
+  ['Ride1Up Revv 1', ['Revv 1', 'Revv1 FS', 'Revv1 HT'], ['Revv1 DRT', 'Revv 1 DRT', 'Revv1 EVO']],
+  ['Super73-S2 SE', ['SUPER73-S2 SE', 'Super73-S2 Special Edition'], ['SUPER73-S2', 'SPECIAL EDITION (trim)']],
+  ['Super73-S2 (plain S2 / S2 Core)', ['SUPER73-S2', 'SUPER73-S2 CORE'], ['CORE MODEL']],
+  ['Super73-S2 Laguna', ['SUPER73-S2 Laguna'], ['LAGUNA']],
+  ['Super73-ZX', ['SUPER73-ZX', 'SUPER73-ZX SE'], ['CORE', 'SPECIAL EDITION']],
+  ['Lectric XP4 750', ['XP4 750', 'XP4 750 Step-Thru'], ['XP4', 'XP4 750 Limited Edition', 'XP4 LE']],
+  ['Elby S2', [], ['S2', 'S2 SPEED', 'S2 User Guide']],
+  ['REI Co-op Cycles Generation e1.1', ['Generation e1.1', 'Co-op Cycles Generation e1.1'], ['Generation e']],
 ])('%s keeps its own names and drops the other versions', (model, kept, dropped) => {
   const e = entryFromClerk({ ...clerk(model), names_the_maker_uses: [...kept, ...dropped] });
   for (const k of kept) expect(e.aliases).toContain(k);

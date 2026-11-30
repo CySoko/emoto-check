@@ -35,6 +35,18 @@ const NAMES: { match: RegExp; model: string; aliases: string[]; drop?: RegExp }[
   { match: /in\s*10\s*pro/i, model: 'Yozma IN 10 Pro', aliases: ['Yozma IN10 Pro', 'Yozma IN 10 Pro'] },
   { match: /e[\s-]?ride.*mini|\bmini\s*r\b/i, model: 'E Ride Pro Mini R', aliases: ['E Ride Pro Mini R', 'E Ride Pro Mini', 'E-Ride Pro Mini', 'ERide Mini R', 'E-Ride Mini R', 'E Ride Mini R'] },
   { match: /soleil/i, model: 'Tuttio Soleil01 GB', aliases: ['Tuttio Soleil01 GB', 'Tuttio Soleil 01 GB', 'Soleil 01 GB'], drop: /\blo\b|pro|plus|mini\s*bike|^soleil\s*01$|dirt\s*bike$/i },
+  // Batch D (Nov 29). Super73's trim words (CORE, SPECIAL EDITION, LAGUNA) fit several models, so they're never aliases,
+  // and the S2 SE and Laguna come before the plain S2.
+  { match: /revv/i, model: 'Ride1Up Revv 1', aliases: ['Ride1Up Revv 1', 'Ride1Up Revv1', 'Ride 1 Up Revv 1', 'Ride1Up Revv 1 FS'], drop: /drt|evo/i },
+  { match: /super\s*73.?s2\s*se/i, model: 'Super73-S2 SE', aliases: ['Super73 S2 SE', 'Super 73 S2 SE', 'Super73-S2 Special Edition'], drop: /^super\s*73.?s2$|^special edition|^core|^laguna$/i },
+  { match: /super\s*73.?s2\s*laguna/i, model: 'Super73-S2 Laguna', aliases: ['Super73 S2 Laguna', 'Super 73 S2 Laguna'], drop: /^laguna$/i },
+  { match: /super\s*73.?s2/i, model: 'Super73-S2', aliases: ['Super73 S2', 'Super 73 S2', 'Super73 S2 Core'], drop: /^core|special edition|^laguna$/i },
+  { match: /super\s*73.?zx/i, model: 'Super73-ZX', aliases: ['Super73 ZX', 'Super 73 ZX'], drop: /^core$|^special edition$/i },
+  { match: /xp\s*-?\s*4/i, model: 'Lectric XP4 750', aliases: ['Lectric XP4 750', 'Lectric XP 4 750'], drop: /^xp4$|limited|\ble$/i },
+  { match: /xp\s*-?\s*3/i, model: 'Lectric XP 3.0', aliases: ['Lectric XP 3.0', 'Lectric XP3.0', 'Lectric XP 3'] },
+  { match: /sol[eé]/i, model: 'Solé e-24', aliases: ['Solé e-24', 'Sole e-24', 'Sole E24', 'Solé e24', 'Sole Bicycles e-24'] },
+  { match: /elby/i, model: 'Elby S2', aliases: ['Elby S2', 'Elby S2 Speed'], drop: /^s2( speed| user guide)?$/i },
+  { match: /generation\s*e/i, model: 'REI Co-op Generation e1.1', aliases: ['REI Co-op Generation e1.1', 'REI Generation e1.1', 'Co-op Cycles Generation e1.1'], drop: /^generation e$/i },
   // Batches A and B (Nov 27). Talaria now also comes from batch C (talaria.cn and its named US distributor).
   { match: /sting|mx4/i, model: 'Talaria Sting R MX4', aliases: ['Talaria Sting R', 'Talaria MX4', 'Talaria Sting MX4', 'Talaria Sting', 'Talaria TL4000'] },
   { match: /\bx3\b|xxx/i, model: 'Talaria XXX (X3)', aliases: ['Talaria XXX', 'Talaria X3', 'Talaria TL3000'], drop: /l1e/i },

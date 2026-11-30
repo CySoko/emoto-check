@@ -42,12 +42,27 @@ test.each([
   ['Talaria XXX', /XXX \(X3\)/],
   ['Talaria X3', /XXX \(X3\)/],
   ['Talaria XXX (X3), claims 50 mph', /XXX \(X3\)/],
+  ['Elby S2 class 1 ebike', /^Elby S2$/],
+  ['REI Co-op Generation e1.1', /Generation e1\.1/],
+  ['Super 73 s2', /^Super73-S2$/],
+  ['SUPER73-S2 SE (official page)', /^Super73-S2 SE$/],
+  ['Super73 S2 Laguna', /Laguna/],
+  ['Super73 ZX', /^Super73-ZX$/],
+  ['Lectric XP4 750W Electric Bike LOW MILES', /^Lectric XP4 750$/],
+  ['Lectric XP 3.0 Long-Range', /^Lectric XP 3\.0$/],
+  ['Solé e-24 Electric Bike, 750W, 28 mph, Great Condition', /^Solé e-24$/],
+  ['Ride1Up Revv 1 FS', /Revv 1/],
 ])('"%s" finds its model', (name, model) => {
   expect(findInCatalog(name, cat)?.model).toMatch(model);
 });
 
 test('a plain "Ariel Rider Grizzly" finds neither Grizzly (the maker reused the name)', () => {
   expect(findInCatalog('Ariel Rider Grizzly', cat)).toBeNull();
+});
+
+// Ride1Up sells several bikes (Revv 1, Revv1 DRT, Revv1 EVO and more); the brand alone isn't a model.
+test('a brand-only "Ride1up Ebike" finds nothing', () => {
+  expect(findInCatalog('Ride1up Ebike', cat)).toBeNull();
 });
 
 // Talaria (Nov 29): talaria.cn calls itself Talaria's only official site and names Luna Cycles as its US
