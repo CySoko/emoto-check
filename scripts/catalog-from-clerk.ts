@@ -28,9 +28,16 @@ const NAMES: { match: RegExp; model: string; aliases: string[]; drop?: RegExp }[
   { match: /grizzly.*72\s*v|72\s*v\s*ppb/i, model: 'Ariel Rider Grizzly 72V PPB', aliases: ['Ariel Rider Grizzly 72V', 'Ariel Rider Grizzly 72V PPB', 'Grizzly 72V PPB'], drop: /^(ariel\s*rider\s*)?grizzly$/i },
   { match: /grizzly.*52\s*v/i, model: 'Ariel Rider Grizzly 52V', aliases: ['Ariel Rider Grizzly 52V', 'Grizzly 52V', 'Ariel Rider Grizzly 52V AWD'], drop: /^(ariel\s*rider\s*)?grizzly$/i },
   { match: /ep\s*-?\s*2/i, model: 'Engwe EP-2 Pro', aliases: ['Engwe EP-2 Pro', 'Engwe EP2 Pro'] },
-  // Batches A and B (Nov 27)
+  // Batch C (Nov 29); the more specific names come before batch A's E Ride Pro SS and Yozma IN 10
+  { match: /ultra\s*bee/i, model: 'Sur-Ron Ultra Bee', aliases: ['Sur-Ron Ultra Bee', 'Surron Ultra Bee', 'Sur Ron Ultra Bee'], drop: /ultra\s*bee\s*r\b/i },
+  { match: /arctic\s*leopard|xe\s*pro\s*s/i, model: 'Arctic Leopard XE Pro S', aliases: ['Arctic Leopard XE Pro S', 'Artic Leopard XE Pro S', 'Arctic Leopard XE-Pro S'], drop: /xe\s*pro\s*r|l[13]e|^x\W?e$/i },
+  { match: /e\s*box/i, model: 'EBOX 3 MX', aliases: ['EBOX 3.0 MX', 'EBOX 3 MX', 'EBOX3 MX', 'EBOX 3.0'] },
+  { match: /in\s*10\s*pro/i, model: 'Yozma IN 10 Pro', aliases: ['Yozma IN10 Pro', 'Yozma IN 10 Pro'] },
+  { match: /e[\s-]?ride.*mini|\bmini\s*r\b/i, model: 'E Ride Pro Mini R', aliases: ['E Ride Pro Mini R', 'E Ride Pro Mini', 'E-Ride Pro Mini', 'ERide Mini R', 'E-Ride Mini R', 'E Ride Mini R'] },
+  { match: /soleil/i, model: 'Tuttio Soleil01 GB', aliases: ['Tuttio Soleil01 GB', 'Tuttio Soleil 01 GB', 'Soleil 01 GB'], drop: /\blo\b|pro|plus|mini\s*bike|^soleil\s*01$|dirt\s*bike$/i },
+  // Batches A and B (Nov 27). Talaria now also comes from batch C (talaria.cn and its named US distributor).
   { match: /sting|mx4/i, model: 'Talaria Sting R MX4', aliases: ['Talaria Sting R', 'Talaria MX4', 'Talaria Sting MX4', 'Talaria Sting', 'Talaria TL4000'] },
-  { match: /\bx3\b|xxx/i, model: 'Talaria XXX (X3)', aliases: ['Talaria XXX', 'Talaria X3', 'Talaria TL3000'] },
+  { match: /\bx3\b|xxx/i, model: 'Talaria XXX (X3)', aliases: ['Talaria XXX', 'Talaria X3', 'Talaria TL3000'], drop: /l1e/i },
   { match: /hyper\s*bee/i, model: 'Sur-Ron Hyper Bee', aliases: ['Surron Hyper Bee', 'Sur Ron Hyper Bee', 'Hyper Bee'] },
   { match: /x260/i, model: 'Segway Dirt eBike X260', aliases: ['Segway X260', 'Segway Dirt eBike X260', 'Sur-Ron X260', 'Surron X260'] },
   { match: /light\s*bee/i, model: 'Sur-Ron Light Bee X', aliases: ['Surron Light Bee X', 'Sur Ron Light Bee X', 'Sur-Ron LBX', 'Surron LBX', 'Sur Ron LBX', 'Light Bee X', 'Sur-Ron X', 'Surron X', 'Sur-Ron Light Bee', 'Surron Light Bee'] },
