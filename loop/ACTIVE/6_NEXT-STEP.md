@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 27, 2026, late evening, after the e-moto fix and the catalog shipped.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 29, 2026, evening, after the 42-model catalog and the second listing batch shipped.*
 
 ## Done
 
@@ -9,56 +9,41 @@
 - [x] Standing Lessons 1 to 4 promoted from loop 0.
 - [x] Loop 0 archived in `loop/ARCHIVE/loop-00_v1-build/`.
 - [x] INBOX folder and INBOX notes doc set up in Cy's Google Drive.
-- [x] `CLAUDE.md` opens and closes every session through `loop/ACTIVE`.
+- [x] `CLAUDE.md` opens and closes every session through `loop/ACTIVE`, and (Nov 29) opens with a map of where everything lives.
 - [x] Parent session guide written (Google Doc "Parent session guide" in the Frameline folder in Cy's Drive).
 - [x] First parent session run on Nov 26 (Daniel, Talaria X3, Colorado, age 16) and sorted into `5_LEARNINGS.md`.
 - [x] Colorado, California and New Jersey drafted and checked in Claude in Chrome (Nov 26–27), saved in `data/law-drafts/`. Not verified yet.
-- [x] 21 test listings in `data/listings/`, all labels confirmed by Cy.
 - [x] Loop 1 opened (Nov 27): deliverable and cast confirmed; Constitution amended to three states for loop 1.
 - [x] "Before" run scored (Nov 27): every bar missed, 5 wrong "legal" verdicts. `data/listings/runs/2026-11-27-baseline.md`.
-- [x] Loop 1's build plan written: `docs/superpowers/plans/2026-11-27-loop-1-build.md`. Part 1 ships first for parent sessions 2 and 3; Part 2 is the rest of loop 1.
-- [x] **Shipped to the live site (Nov 27, evening), Part 1 tasks 1–4, 6 and 7:**
-  - Facts keep their exact sentences (`quotes`), and where-to-ride rows keep their conditions. There's an off-highway category and an "Off-road only" verdict.
-  - Colorado's entry is rebuilt from its checked draft by `npm run build-laws`. Every fact is quoted from C.R.S., the legislature or the DMV. California has only its off-highway (eMoto) part from its draft; the rest is still loop 0's.
-  - A pedal-less e-moto sold off-road only gets the state's off-highway answer: no streets or bike lanes, trails only with an OHV registration, private land with permission (check 3). If nobody states its off-road status, the answer is "can't confirm" with streets "No" (rule 1).
-  - An e-bike by its stock specs whose listing shows a speed or power mod is "can't confirm," never "legal."
-  - Every answer that isn't legal ends with a code-written next step: what would make it legal, a legal bike type and words to search for (check 5).
-  - "The legal takeaway" and "The real read" are separate sections, and the consistency check keeps police and news wording out of the takeaway (check 6).
-  - Sources show statute sections, and the fine print shows the date the law is as of.
-- [x] Scoring tools: `scripts/score.ts` (any run CSV against `labels.csv`) and `scripts/replay-run.ts` (the before run's reads through today's code). Replay after the fix: wrong "legal" 0. `data/listings/runs/2026-11-27-replay-fix-only.md`.
-- [x] **Shipped (Nov 27, late evening), Part 1 Task 5:** the catalog from the Clerk's maker specs, 16 models, every value with the maker's exact text. A stock e-bike spec can't settle "legal" when the listing shows a speed or power mod.
+- [x] Loop 1's build plan written: `docs/superpowers/plans/2026-11-27-loop-1-build.md`.
+- [x] **Shipped Nov 27:** Part 1 tasks 1–7 (the off-highway answer, conditions, the code-written next step, the split takeaway and real read) and the first catalog (16 models).
+- [x] **Nov 29:**
+  - Listing batch 2: 19 more listings (rows 22–40), with row 19's description fixed. All 19 are labeled, proposed for Cy's check.
+  - The Clerk ran batches C, D and E: the new listings' models plus common ones (Aventon, Lectric, Razor, Engwe, Ariel Rider, Super73 ZX), and Talaria again. The catalog is now 42 models, every value with the maker's exact text (219 quotes, all checked against the Clerk's output).
+  - Talaria is in: talaria.cn calls itself Talaria's only official site and names Luna Cycles as its US distributor. A Talaria X3 now gets "Off-road only".
+  - The builder settled the Clerk's open rule questions under Cy's go-ahead (prompt 4, `5_LEARNINGS.md` Nov 29).
+  - Cy's rulings: a 28 mph setting that keeps the throttle on isn't an e-bike (registration and a license, with the reason in plain words). Bolt-on pedals don't make an off-road-only e-moto an e-bike. Both are in the classifier, test-first.
+  - Replay of rows 1–21: wrong "legal" 0, machine class 13 of 21, mislabeled caught 6 of 7, "can't confirm" 7 of 21 (`data/listings/runs/2026-11-29-replay-catalog-42.md`).
+  - UI references and Cy's notes on them saved in `docs/ui-references.md`.
+  - **All of it merged to `main` and live.** 273 tests pass.
 
 ## Where work stopped
 
-Part 1 of the plan is live on `main` (branch `loop-1-ship`, merged), and the live check passed on the link rows: wrong "legal" 0, mislabeled caught 3 of 3 (`data/listings/runs/2026-11-27-live-links.md`). Screenshot rows wait for the full after run (check 14).
-
-The catalog shipped second, the same evening:
-- 16 models in `data/catalog.json`, built by `scripts/catalog-from-clerk.ts` from the Clerk's two batches (saved verbatim in `data/catalog-clerk/`).
-- Every value keeps the maker's exact text.
-- Off-road status from the maker: Sur-Ron Light Bee X, E Ride Pro SS 2.0, MotoTec 72v Pro and Yozma IN 10.
-
-Replay of the before run with the catalog: wrong "legal" 0, mislabeled caught 6 of 7, "can't confirm" 9 of 21 (`data/listings/runs/2026-11-27-replay-catalog.md`). Check 12 isn't met yet: the Talaria X3 is missing, because the Clerk found no site it could verify as Talaria's own.
+Everything is on `main`; there is no unmerged branch. The 19 new labels (rows 22–40 of `data/listings/labels.csv`) have status "proposed" and count once Cy confirms them. No live run has been done on rows 22–40 yet, so their scores are unknown.
 
 ## Next action
 
-1. **Cy's rulings** (Questions for Cy below), then re-run the Clerk on what they unblock and rebuild the catalog:
-   - `npx tsx scripts/catalog-from-clerk.ts data/catalog-clerk/<batch>.json ...`
-   - `npm test`
-   - `npx tsx scripts/replay-run.ts <out.csv>`
-2. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Use a listing whose model is in the catalog, and run the guide as written (Nov 26 learnings). A Talaria will say "can't confirm" until Cy rules on a source.
-3. Then Part 2 of the plan.
+1. **Cy checks the 19 proposed labels**, rows 22–40 of `data/listings/labels.csv`. Row 35 needs his ruling (below).
+2. **Live run of rows 22–40** through the site, scored with `npx tsx scripts/score.ts <run.csv>`: Craigslist and product pages by link, Facebook and OfferUp by screenshots. It uses the Anthropic API, so get Cy's OK first.
+3. **Re-run Clerk batch B with the Nov 29 rules.** An unlabeled motor figure of 750 W or less now counts as rated, so Rad, Scott and Trek (rows 13–15) may leave "can't confirm".
+4. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Any listing works now; a Talaria gets the off-road answer.
+5. **The UI pass**, when Cy asks: rewrite the UI prompt using `docs/ui-references.md`, then run it in a terminal session on a branch.
+6. Then Part 2 of the plan.
 
 ## Questions for Cy
 
-- **A Talaria source.** No website could be verified as Talaria's own, and no Talaria page names a US distributor. Is there a domain you know is Talaria's own, or should Luna Cycle (the US importer, per press) count? Needed for check 12 and the X3 your dad tested.
-- **The Clerk's rule questions.** These keep rows 13–15 and 17 at "can't confirm." Should these count?
-  - a maker PDF read in the browser, or a screenshot of one;
-  - foot-peg wording, as no pedals;
-  - a "Crankset" or "Pedals" row, as pedals;
-  - a single motor figure not labeled rated or peak;
-  - a spec list with no throttle line, as no throttle;
-  - faster modes with no stated speed, as top speed unknown (what the Clerk did);
-  - Nireeka's "Full specs" dialog: may the Clerk open it?
+- **Row 35, a used Super73 S2.** Super73 says bikes paired with its app before Jan 1, 2025 can reach modes beyond Class 2, but never says how fast. Label it "ask the seller" (legal unless modified, as proposed) or "not an e-bike" under the Nov 29 ruling?
+- **The Clerk's open questions from batches C to E, left for later:** separate entries for other versions (Tuttio's Soleil01 trims, Talaria's Sting Pro MX, Sur-Ron's Ultra Bee R road version, Ride1Up's Revv1 DRT and EVO, Aventon's Sinch 2.5); a field for the maker's minimum rider age (Super73 and Lectric say 16+, Ride1Up 18+); how to store a lower-bound speed such as Ride1Up's "28+".
 - **Check 8 vs. the second real-parent bar.** Check 8 puts everything but the verdict, next step and legal takeaway behind "show more," which would hide the real read that the bar "Tells the legal takeaway from the real read" needs parents to see. Which wins, or should the real read count as part of what comes first?
 - **New Jersey's e-motos.** Ruling 1 in the New Jersey draft maps pedal-less e-motos to motorcycle; check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before Task 9.
 - **Before any state is marked verified:** the re-checks in `5_LEARNINGS.md` (Nov 27), and your review of the rulings you delegated (Colorado 6–15, California 2–12).
@@ -70,16 +55,17 @@ Replay of the before run with the catalog: wrong "legal" 0, mislabeled caught 6 
 - Re-checks and verification (check 2); passed-but-not-started laws with start dates (check 4).
 - Conditions on every row in every state (check 7); show more (check 8, after Cy's ruling).
 - Age ranges with a split answer (check 9); helmets (check 10); listing instructions (check 11).
-- The scored after run on all 21 listings (check 14); sessions 2 and 3 scored (check 15).
+- The scored after run on all listings (check 14); sessions 2 and 3 scored (check 15).
 - The close, with a fresh Critic.
 
 ## Cy's to-dos
 
-- Close three tabs the Clerk left open in Chrome (one on surron.com, one on eridepro.com, one blank).
+- Confirm or fix the 19 proposed labels (rows 22–40).
+- Close any tabs the Clerk left in Chrome. Batch C left one "New Tab" it couldn't confirm it had opened; the Nov 27 runs left one on surron.com, one on eridepro.com and one blank tab.
 - The class writeup, demo video and deck, due with the Dec 2 presentation.
-- Authorize Google Drive in Claude Code (`/mcp`) so terminal sessions can read INBOX. Cloud sessions reached it through the connector on Nov 27.
+- Authorize Google Drive in Claude Code (`/mcp`) so terminal sessions can read INBOX.
 - For one copy only: delete the LOOP MAP and North Star Google Docs in Drive, and LOOP-MAP.md and Loop Map.pdf in the Claude Project.
-- Optional: delete the old `loop-setup` branch on GitHub. It's already merged.
+- Optional: delete the merged branches `loop-setup`, `loop-1-ship`, `listings-batch-2` and `batch-2` on GitHub.
 
 ## Questions for interviews
 
@@ -87,7 +73,7 @@ Replay of the before run with the catalog: wrong "legal" 0, mislabeled caught 6 
 
 ## Listings for the listing set
 
-The labeled listing set lives in `data/listings/` (see its README). Session 1's Talaria X3 is row 21. New listings go there; labels count once Cy confirms them.
+The labeled listing set lives in `data/listings/` (see its README): 40 listings in two batches. Rows 1–21 are confirmed; rows 22–40 are proposed. New listings go there; labels count once Cy confirms them.
 
 ## Later
 
@@ -107,3 +93,5 @@ The labeled listing set lives in `data/listings/` (see its README). Session 1's 
 - The earned lane for law updates, once proposals have a track record
 - Where to get an OHV registration (Colorado Parks and Wildlife, California DMV), once it's sourced
 - Whether a low-power scooter or moped answer should check "designed primarily for use on the roadways" before it applies
+- A maker that states Class 1 means no throttle (REI's Generation e1.1 is "can't confirm" only because no page names the throttle)
+- EBOX and other rolling-chassis bikes: identify the motor kit from the listing
