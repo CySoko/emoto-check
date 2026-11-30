@@ -17,8 +17,18 @@ export interface ClerkEntry {
   questions_for_cy?: string[];
 }
 
-// Specific first: each Clerk model matches one row.
-const NAMES: { match: RegExp; model: string; aliases: string[] }[] = [
+// Specific first: each Clerk model matches one row. `drop` removes maker names that fit more than one model.
+const NAMES: { match: RegExp; model: string; aliases: string[]; drop?: RegExp }[] = [
+  // Batch E (Nov 29)
+  { match: /mx\s*-?\s*650/i, model: 'Razor MX650 Dirt Rocket', aliases: ['Razor MX650', 'Razor Dirt Rocket MX650', 'Dirt Rocket MX650'] },
+  { match: /mx\s*-?\s*500/i, model: 'Razor MX500 Dirt Rocket', aliases: ['Razor MX500', 'Razor Dirt Rocket MX500', 'Dirt Rocket MX500'] },
+  { match: /evb\s*-?\s*200/i, model: 'Coleman EVB200', aliases: ['Coleman EVB200', 'Colman EVB200', 'Coleman EVB200 Electric Mini Bike'] },
+  { match: /sinch/i, model: 'Aventon Sinch.2', aliases: ['Aventon Sinch.2', 'Aventon Sinch 2'] },
+  { match: /aventure/i, model: 'Aventon Aventure.2', aliases: ['Aventon Aventure.2', 'Aventon Aventure 2'] },
+  { match: /grizzly.*72\s*v|72\s*v\s*ppb/i, model: 'Ariel Rider Grizzly 72V PPB', aliases: ['Ariel Rider Grizzly 72V', 'Ariel Rider Grizzly 72V PPB', 'Grizzly 72V PPB'], drop: /^(ariel\s*rider\s*)?grizzly$/i },
+  { match: /grizzly.*52\s*v/i, model: 'Ariel Rider Grizzly 52V', aliases: ['Ariel Rider Grizzly 52V', 'Grizzly 52V', 'Ariel Rider Grizzly 52V AWD'], drop: /^(ariel\s*rider\s*)?grizzly$/i },
+  { match: /ep\s*-?\s*2/i, model: 'Engwe EP-2 Pro', aliases: ['Engwe EP-2 Pro', 'Engwe EP2 Pro'] },
+  // Batches A and B (Nov 27)
   { match: /sting|mx4/i, model: 'Talaria Sting R MX4', aliases: ['Talaria Sting R', 'Talaria MX4', 'Talaria Sting MX4', 'Talaria Sting', 'Talaria TL4000'] },
   { match: /\bx3\b|xxx/i, model: 'Talaria XXX (X3)', aliases: ['Talaria XXX', 'Talaria X3', 'Talaria TL3000'] },
   { match: /hyper\s*bee/i, model: 'Sur-Ron Hyper Bee', aliases: ['Surron Hyper Bee', 'Sur Ron Hyper Bee', 'Hyper Bee'] },
@@ -71,7 +81,7 @@ export function entryFromClerk(c: ClerkEntry): CatalogEntry {
   const sites = (c.maker_sites ?? []).map((s) => s.replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '')).filter(Boolean);
   const fallback = sites.length ? `https://${sites[0]}` : 'https://example.invalid';
   const s = c.specs ?? {};
-  const aliases = [...new Set([...(c.names_the_maker_uses ?? []), ...name.aliases].filter((a) => a && a !== name.model))];
+  const aliases = [...new Set([...(c.names_the_maker_uses ?? []), ...name.aliases].filter((a) => a && a !== name.model && !name.drop?.test(a.trim())))];
   return {
     model: name.model,
     aliases,

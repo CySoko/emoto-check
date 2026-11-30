@@ -19,7 +19,25 @@ test.each([
   ['Segway Dirt eBike X260', 'Segway Dirt eBike X260'],
   ['Rad Power Bikes RadRover 6 Plus', 'Rad Power Bikes RadRover'],
   ['Trek Allant+ 8S', 'Trek Allant+ 8s'],
+  // Batch E (Nov 29)
+  ['Razor MX650 Dirt Rocket', 'Razor MX650 Dirt Rocket'],
+  ['Razor MX500 Dirt Rocket', 'Razor MX500 Dirt Rocket'],
+  ['Coleman EVB200 electric mini bike', 'Coleman EVB200'],
+  ['Aventon Sinch.2', 'Aventon Sinch.2'],
+  ['Aventon Aventure.2', 'Aventon Aventure.2'],
+  ['Ariel Rider Grizzly (current US model: Grizzly 72V PPB)', 'Ariel Rider Grizzly 72V PPB'],
+  ['Ariel Rider Grizzly (earlier model: Grizzly 52V dual-motor AWD, pre-2026)', 'Ariel Rider Grizzly 52V'],
+  ['Engwe EP-2 Pro', 'Engwe EP-2 Pro'],
 ])('%s → %s', (from, to) => expect(entryFromClerk(clerk(from)).model).toBe(to));
+
+// Ariel Rider calls its 2026 72V PPB just "Grizzly" too, but most used Grizzlys are the older 52V:
+// a bare "Grizzly" must not land on either model.
+test('a maker name that fits two models is dropped as an alias', () => {
+  const e = entryFromClerk({ ...clerk('Ariel Rider Grizzly (current US model: Grizzly 72V PPB)'), names_the_maker_uses: ['Grizzly 72V PPB', 'Grizzly'] });
+  expect(e.aliases).toContain('Grizzly 72V PPB');
+  expect(e.aliases).not.toContain('Grizzly');
+  expect(e.aliases).not.toContain('Ariel Rider Grizzly');
+});
 
 test('variants that agree on every deciding fact merge, with both names as aliases', () => {
   const w = { motor_watts: { value: 750, url: 'https://maker.example/a', quote: 'Motor | 750w nominal' } };
