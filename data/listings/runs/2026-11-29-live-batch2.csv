@@ -1,0 +1,19 @@
+id,input,app_verdict,app_category,streets,model_read,spec_source,top_speed_read_mph,watts_read,pedals_read,off_road_only_read,mod_signs,missing,template_fallback
+22,link,cannot_determine,,no,Arctic Leopard XE Pro S,both,63,,unknown,unknown,2,off_road_only and has_pedals,no
+23,link,cannot_determine,,no,Razor MX650 Dirt Rocket,both,17,650,no,unknown,0,off_road_only,no
+24,link,legal_with_registration,,yes,Patrol 17nm,page,40,,yes,unknown,0,,no
+25,screenshots,off_road_only,off_highway,no,Sur-Ron Ultra Bee,screenshot,59,6000,no,yes,0,,no
+26,screenshots,off_road_only,off_highway,no,Tuttio Soleil01 GB,screenshot,40,,no,yes,5,,no
+27,screenshots,cannot_determine,,no,Talaria Sting R MX4,screenshot,,,no,unknown,2,off_road_only,no
+28,screenshots,cannot_determine,,no,E Ride Pro Mini R,screenshot,50,3000,no,unknown,0,off_road_only,no
+29,screenshots,off_road_only,off_highway,no,Coleman EVB200,screenshot,25,2000,no,yes,0,,no
+30,screenshots,off_road_only,off_highway,no,Yozma IN 10 Pro,screenshot,50,,no,yes,2,,no
+31,screenshots,cannot_determine,,no,EBOX 3 MX,screenshot,,,no,unknown,0,off_road_only,no
+32,screenshots,cannot_determine,,unknown,"Ride1Up (model unspecified, moto-style e-bike)",screenshot,,,unknown,unknown,0,max_speed_mph and motor_watts,no
+33,screenshots,cannot_determine,,unknown,Elby S2,screenshot,,,yes,unknown,0,max_speed_mph and motor_watts,no
+34,screenshots,legal,ebike_class_1,yes,REI Co-op Generation e1.1,screenshot,20,350,yes,unknown,0,,no
+35,screenshots,cannot_determine,,unknown,Super73-S2,screenshot,,,yes,unknown,2,max_speed_mph and motor_watts,no
+37,link,legal_with_registration,moped,yes,Solé e-24,both,28,750,yes,unknown,0,,no
+38,link,legal,ebike_class_2,yes,Super73-S2 SE,both,20,750,yes,unknown,0,,no
+39,link,cannot_determine,,no,Razor MX650 Dirt Rocket,both,17,650,no,unknown,0,off_road_only,no
+40,link,off_road_only,off_highway,no,E Ride Pro Mini R,both,50,3000,no,yes,0,,no
