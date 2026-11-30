@@ -29,9 +29,13 @@ test('CO: E Ride Pro SS 2.0 for a 14-year-old → off-road only (the maker: "for
   expect(r.unlock_flag).toBe(true);
 });
 
-test("CO: a Talaria isn't in the catalog until Cy rules on a source → can't confirm, never a street Yes", async () => {
-  const r = await readBike({ bike: 'Talaria XXX' }, { extract: async () => { throw new Error('no AI'); }, fetchText: async () => null, catalog: catalog as CatalogEntry[] });
-  expect(r.ok).toBe(false);
+// Nov 29: talaria.cn names Luna Cycles as Talaria's US distributor, and Luna says "Off-road use only. For riders 16+."
+test('CO: Talaria X3 for a 16-year-old → off-road only (its US distributor: "Off-road use only")', async () => {
+  const r = classify(await specsFor('Talaria X3'), 16, law('CO'));
+  expect(r.verdict).toBe('off_road_only');
+  expect(r.category).toBe('off_highway');
+  expect(r.where_ride.streets).toBe(false);
+  expect(r.where_ride.trails).toBe(true);
 });
 
 test('CO: Sur-Ron Light Bee X for a 17-year-old → off-road only: no streets, trails with an OHV registration', async () => {

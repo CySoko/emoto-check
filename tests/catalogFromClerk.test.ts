@@ -60,6 +60,19 @@ test('a maker name that fits two models is dropped as an alias', () => {
   expect(e.aliases).not.toContain('Ariel Rider Grizzly');
 });
 
+// The Clerk sometimes writes "Linked from the product page." without the URL; that page is the entry's own maker page.
+test('a maker PDF "linked from the product page" names that page', () => {
+  const e = entryFromClerk({
+    ...clerk('Coleman EVB200 electric mini bike'),
+    maker_sites: ['https://colemanpowersportsusa.com'],
+    specs: {
+      max_speed_mph: { value: 25, url: 'https://colemanpowersportsusa.com/products/evb200-lithium-minibike', quote: 'Max Speed | 25 mph' },
+      off_road_only: { value: true, url: 'https://cdn.shopify.com/s/files/1/x/Owner_Manual_EVB200.pdf', quote: 'it is not allowed to drive on public roads', note: 'Section 7.3. Linked from the product page.', via: 'screenshot' },
+    },
+  });
+  expect(e.specs.off_road_only.quotes?.[0].linked_from).toBe('https://colemanpowersportsusa.com/products/evb200-lithium-minibike');
+});
+
 test('variants that agree on every deciding fact merge, with both names as aliases', () => {
   const w = { motor_watts: { value: 750, url: 'https://maker.example/a', quote: 'Motor | 750w nominal' } };
   const merged = mergeVariants([entryFromClerk(clerk('SUPER73-R Brooklyn SE', w)), entryFromClerk(clerk('SUPER73-R Adventure Series SE', w))], ['SUPER73-R Brooklyn SE', 'SUPER73-R Adventure Series SE']);

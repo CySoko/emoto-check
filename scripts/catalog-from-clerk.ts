@@ -63,11 +63,14 @@ const num = (v: unknown): number | null => {
 };
 const bool = (v: unknown): boolean | null => (typeof v === 'boolean' ? v : v === 'true' ? true : v === 'false' ? false : null);
 
-function factOf<T>(f: ClerkF | undefined, fallback: string, coerce: (v: unknown) => T | null): Fact<T> {
+function factOf<T>(f: ClerkF | undefined, fallback: string, coerce: (v: unknown) => T | null, productPage?: string): Fact<T> {
   const value = f ? coerce(f.value) : null;
   const url = f?.url && /^https?:\/\//.test(f.url) ? f.url : fallback;
   // A maker document hosted elsewhere (a manual on a CDN) names the maker page that links it, in the Clerk's note.
-  const linked = f?.note?.match(/linked (?:from|on) (https?:\/\/[^\s'"),;]+?)[.]?(?=[\s'"),;]|$)/)?.[1];
+  // "Linked from the product page" without a URL means the entry's own maker page.
+  const linked =
+    f?.note?.match(/linked (?:from|on) (https?:\/\/[^\s'"),;]+?)[.]?(?=[\s'"),;]|$)/)?.[1] ??
+    (f?.note && /linked (?:from|on) the product page/i.test(f.note) ? productPage : undefined);
   const quotes =
     value != null && f?.quote
       ? [
@@ -88,23 +91,33 @@ export function entryFromClerk(c: ClerkEntry): CatalogEntry {
   const sites = (c.maker_sites ?? []).map((s) => s.replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '')).filter(Boolean);
   const fallback = sites.length ? `https://${sites[0]}` : 'https://example.invalid';
   const s = c.specs ?? {};
-  const aliases = [...new Set([...(c.names_the_maker_uses ?? []), ...name.aliases].filter((a) => a && a !== name.model && !name.drop?.test(a.trim())))];
+  // The entry's own product page: the first value read from a maker-site page that isn't a PDF.
+  const onSite = (u: string) => {
+    try {
+      const host = new URL(u).hostname.replace(/^www\./, '');
+      return sites.some((site) => host.endsWith(site));
+    } catch {
+      return false;
+    }
+  };
+  const productPage = Object.values(s).map((f) => f?.url ?? '').find((u) => /^https?:\/\//.test(u) && !/\.pdf(\?|$)/i.test(u) && onSite(u));
+  const aliases =[...new Set([...(c.names_the_maker_uses ?? []), ...name.aliases].filter((a) => a && a !== name.model && !name.drop?.test(a.trim())))];
   return {
     model: name.model,
     aliases,
     maker_sites: sites,
     model_years: c.model_years || undefined,
     specs: {
-      motor_watts: factOf(s.motor_watts, fallback, num),
-      peak_watts: factOf(s.peak_watts, fallback, num),
-      max_speed_mph: factOf(s.max_speed_mph, fallback, num),
-      advertised_speed_mph: factOf(s.advertised_speed_mph, fallback, num),
-      unlockable: factOf(s.unlockable, fallback, bool),
-      has_pedals: factOf(s.has_pedals, fallback, bool),
-      has_throttle: factOf(s.has_throttle, fallback, bool),
-      weight_lbs: factOf(s.weight_lbs, fallback, num),
-      off_road_only: factOf(s.off_road_only, fallback, bool),
-      class_stated: factOf(s.class_stated, fallback, num),
+      motor_watts: factOf(s.motor_watts, fallback, num, productPage),
+      peak_watts: factOf(s.peak_watts, fallback, num, productPage),
+      max_speed_mph: factOf(s.max_speed_mph, fallback, num, productPage),
+      advertised_speed_mph: factOf(s.advertised_speed_mph, fallback, num, productPage),
+      unlockable: factOf(s.unlockable, fallback, bool, productPage),
+      has_pedals: factOf(s.has_pedals, fallback, bool, productPage),
+      has_throttle: factOf(s.has_throttle, fallback, bool, productPage),
+      weight_lbs: factOf(s.weight_lbs, fallback, num, productPage),
+      off_road_only: factOf(s.off_road_only, fallback, bool, productPage),
+      class_stated: factOf(s.class_stated, fallback, num, productPage),
     },
   };
 }
