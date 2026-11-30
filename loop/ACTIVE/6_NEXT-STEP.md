@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 29, 2026, evening, after the 42-model catalog and the second listing batch shipped.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 29, 2026, evening, after the live run of listing batch 2.*
 
 ## Done
 
@@ -26,19 +26,32 @@
   - Replay of rows 1–21: wrong "legal" 0, machine class 13 of 21, mislabeled caught 6 of 7, "can't confirm" 7 of 21 (`data/listings/runs/2026-11-29-replay-catalog-42.md`).
   - UI references and Cy's notes on them saved in `docs/ui-references.md`.
   - **All of it merged to `main` and live.** 273 tests pass.
+- [x] **Nov 29 (live run):** listing batch 2 went through the live site, 18 of 19 rows (row 36 had sold). Links went in as links; Facebook and OfferUp listings went in as screenshots through the form. Against the proposed labels: wrong "legal" 0, machine class 8 of 18, mislabeled caught 3 of 5, "can't confirm" 9 of 18. Details: `data/listings/runs/2026-11-29-live-batch2.md`. Data and docs only; no code changed.
 
 ## Where work stopped
 
-Everything is on `main`; there is no unmerged branch. The 19 new labels (rows 22–40 of `data/listings/labels.csv`) have status "proposed" and count once Cy confirms them. No live run has been done on rows 22–40 yet, so their scores are unknown.
+Everything is on `main`; there is no unmerged branch. The 19 new labels (rows 22–40 of `data/listings/labels.csv`) have status "proposed" and count once Cy confirms them.
+
+The live run of rows 22–40 is done, scored against those proposed labels. It found no wrong "legal," but it misses the other three bars. Two causes cover most of the misses:
+
+- Six pedal-less e-motos get "can't confirm" with streets "No" where the labels say off-road only (rows 22, 23, 27, 28, 31 and 39). No maker, dealer or seller calls them "off-road only," and the classifier needs those words.
+- Three pedal bikes have no maker watts or speed in the catalog (rows 32, 33 and 35).
+
+Row 24's answer ("registration and a license," streets "Yes" once registered) is right only under its proposed label. INBOX had nothing new.
 
 ## Next action
 
-1. **Cy checks the 19 proposed labels**, rows 22–40 of `data/listings/labels.csv`. Row 35 needs his ruling (below).
-2. **Live run of rows 22–40** through the site, scored with `npx tsx scripts/score.ts <run.csv>`: Craigslist and product pages by link, Facebook and OfferUp by screenshots. Cy approved it (API use included), and it's set as a one-time scheduled task, "Frameline live run: listing batch 2", running on Cy's computer at 6:50 pm Mountain on Nov 29 with automatic approval. Its results go to `data/listings/runs/2026-11-29-live-batch2.*`. If they aren't there, check that task's run.
-3. **Re-run Clerk batch B with the Nov 29 rules.** An unlabeled motor figure of 750 W or less now counts as rated, so Rad, Scott and Trek (rows 13–15) may leave "can't confirm".
-4. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Any listing works now; a Talaria gets the off-road answer.
-5. **The UI pass**, when Cy asks: rewrite the UI prompt using `docs/ui-references.md`, then run it in a terminal session on a branch.
-6. Then Part 2 of the plan.
+1. **Cy checks the 19 proposed labels**, rows 22–40 of `data/listings/labels.csv`. Row 35 needs his ruling (below). Row 24 matters most now. It's a Jasion "Electric Dirt Bike" with pedals and no plate or lights, and the seller says it tops 40 mph. The live answer, "registration and a license" with streets "Yes" once registered, is right under its proposed over-the-cutoff label. If Cy calls it an off-road build, that answer is a wrong "legal."
+2. **Cy rules on e-motos that nobody calls "off-road only."** This is the live run's biggest gap. The labels follow his Nov 27 ruling: a pedal-less e-moto built for off-road use is an off-highway vehicle. The classifier gives that answer only when a maker, dealer or seller says "off-road only." The question: should such a bike get the off-highway answer from what the listing shows (dirt-bike build, no lights or plate), or stay "can't confirm" with streets "No"? It covers 6 of the 9 "can't confirm" rows. Any change is made test-first and re-run live.
+3. **Catalog gaps the run found**, for the next Clerk pass (with batch B below):
+   - Talaria Sting R MX4: only its weight is sourced.
+   - Super73 S2, Elby S2 and Ride1Up Revv 1: no watts or top speed.
+   - Arctic Leopard XE Pro S: no off-road status.
+   - Sur-Ron Ultra Bee: one entry mixes three model years.
+4. **Re-run Clerk batch B with the Nov 29 rules.** An unlabeled motor figure of 750 W or less now counts as rated, so Rad, Scott and Trek (rows 13–15) may leave "can't confirm".
+5. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Any listing works now; a Talaria gets the off-road answer.
+6. **The UI pass**, when Cy asks: rewrite the UI prompt using `docs/ui-references.md`, then run it in a terminal session on a branch.
+7. Then Part 2 of the plan.
 
 ## Questions for Cy
 
