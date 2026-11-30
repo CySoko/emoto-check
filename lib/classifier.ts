@@ -137,6 +137,7 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
   // 2. E-bike check, classes in order
   let category: Category | null = null;
   let classIdx = -1;
+  let pedalOnlyFit: (typeof classes)[number] | null = null;
   if (!notEbikeWhy) {
     if (speed == null) missing.push('max_speed_mph');
     if (watts == null) missing.push('motor_watts');
@@ -154,7 +155,10 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
       }
       const throttleOk = need(c.throttle_allowed, `ebike_classes[${idx}].throttle_allowed`);
       if (throttleOk == null) return undetermined();
-      if (specs.has_throttle && !throttleOk) continue;
+      if (specs.has_throttle && !throttleOk) {
+        pedalOnlyFit ??= c; // fits on speed and power; only its throttle rules it out
+        continue;
+      }
       category = `ebike_class_${c.class}` as Category;
       classIdx = idx;
       reasons.push({
@@ -164,7 +168,11 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
       });
       break;
     }
-    if (!category) notEbikeWhy = `At ${speed} mph and ${watts}W it doesn't fit any of ${law.state_name}'s e-bike classes`;
+    // A throttle plus a speed only a pedal-assist class allows (Cy, Nov 29: "Class 3" with the throttle on isn't an e-bike).
+    if (!category)
+      notEbikeWhy = pedalOnlyFit
+        ? `It has a throttle and can go ${speed} mph with the motor's help, but ${law.state_name}'s ${pedalOnlyFit.label ?? `Class ${pedalOnlyFit.class} e-bike`} helps only while the rider pedals, with no throttle, so it doesn't fit any of ${law.state_name}'s e-bike classes`
+        : `At ${speed} mph and ${watts}W it doesn't fit any of ${law.state_name}'s e-bike classes`;
   }
 
   if (unlock && specs.advertised_speed_mph != null && speed != null) {
@@ -226,8 +234,9 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
   const oh = law.off_highway;
   const ohLabel = oh?.label ?? 'off-highway vehicle';
 
-  // 4a. Sold for off-road use only, without working pedals → the state's off-highway answer (check 3).
-  if (specs.off_road_only === true && specs.has_pedals !== true) {
+  // 4a. Sold for off-road use only, and not an e-bike → the state's off-highway answer (check 3). Bolt-on pedals
+  // don't change that (Cy, Nov 29): a bike past the e-bike limits isn't a bicycle.
+  if (specs.off_road_only === true && (specs.has_pedals !== true || notEbikeWhy != null)) {
     if (!oh || row?.streets?.value == null) missing.push('where_allowed.off_highway.streets');
     if (!oh || row?.private_land?.value == null) missing.push('where_allowed.off_highway.private_land');
     if (missing.length) return undetermined();
@@ -246,7 +255,7 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
 
     reasons.unshift(
       {
-        text: `${notEbikeWhy}. It's sold for off-road use only, so in ${law.state_name} it counts as ${article(ohLabel)} ${ohLabel}.`,
+        text: `${notEbikeWhy}${specs.has_pedals === true ? ", and pedals don't change that" : ''}. It's sold for off-road use only, so in ${law.state_name} it counts as ${article(ohLabel)} ${ohLabel}.`,
         spec: 'off_road_only, has_pedals, max_speed_mph',
         law_source: oh.definition?.[0]?.url ?? row.streets.source,
       },

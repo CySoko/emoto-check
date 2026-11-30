@@ -115,7 +115,9 @@ End with a count of which brands and models showed up most.
 
 ## Prompt 4: maker specs for the catalog (Clerk, one batch per conversation)
 
-Written Nov 27, 2026, for loop 1's check 12: every model in the test set in `data/catalog.json` with sourced specs, and "off-road use only" from the manufacturer. Run batch A in one new conversation and batch B in another.
+Written Nov 27, 2026, for loop 1's check 12: every model in the test set in `data/catalog.json` with sourced specs, and "off-road use only" from the manufacturer. Run each batch in its own new conversation.
+
+Changed Nov 29, 2026: batches C to E added (the models in listing batch 2, plus common models parents are likely to meet), and the Clerk's open rule questions settled by the builder under Cy's go-ahead ("use your best judgement and we can correct later"). Cy may change any of them: rule 4 (unlabeled watts), rules 11 to 14 (finding a brand's own site, maker PDFs, pedals, spec-only dialogs), and the `via` field in the output.
 
 ```
 BATCH: A
@@ -142,20 +144,54 @@ Batch B (bikes with pedals)
 6. Super73 Z Adventure Series
 7. Super73-R
 
+Batch C (e-motos from the second listing batch)
+1. Talaria XXX, also sold as the Talaria X3 (see rule 11 for finding Talaria's own site)
+2. Talaria Sting R MX4
+3. Sur-Ron Ultra Bee (the current US model; say what changed between model years)
+4. Arctic Leopard XE Pro S (sellers say "20kW"; say which XE versions the maker sells)
+5. EBOX 3.0 MX electric dirt bike (find its maker; sellers write "EBOX 3" or "EBOX 3.0 MX")
+6. Yozma IN 10 Pro (say how it differs from the IN 10)
+7. E Ride Pro Mini R (sellers also write "E Ride Pro Mini"; say whether the maker sells those as one bike)
+8. Tuttio Soleil01 electric dirt bike (sellers write "Soleil 01 GB")
+
+Batch D (bikes with pedals from the second listing batch)
+1. Ride1Up Revv 1 (record every mode the maker describes, including any off-road mode)
+2. Super73-S2 and Super73-S2 SE (two entries if the maker sells them as different bikes)
+3. Super73-ZX
+4. Lectric XP4 (the 750 W version; say how the other XP4 versions differ)
+5. Lectric XP 3.0
+6. Solé e-24 (Sole Bicycles)
+7. Elby S2 (Elby Bike)
+8. REI Co-op Generation e1.1 (REI is the maker; its own product page counts)
+
+Batch E (kids' electric dirt bikes and common e-bikes)
+1. Razor MX650 Dirt Rocket
+2. Razor MX500 Dirt Rocket
+3. Coleman EVB200 electric mini bike (sellers write "Colman"; find the maker)
+4. Aventon Sinch.2
+5. Aventon Aventure.2
+6. Ariel Rider Grizzly
+7. Engwe EP-2 Pro
+8. Jasion: the dirt-bike-style model with 24-inch wheels and full suspension, if Jasion's own site sells one (a seller called it a "Patrol"). If there isn't one, record nothing and say so.
+
 Rules
 1. Maker sources only: the brand's own website, or a US distributor that the brand's own site names as its official US distributor. For a motor's rated watts, the motor maker's own page (Bosch, Shimano and so on) is fine when the bike maker names the motor. Never use dealers, retailers, Amazon, review sites, blogs, YouTube, forums, Reddit, Wikipedia or AI summaries, even when they're easier to find.
 2. For every value, copy the exact text it comes from, word for word: a sentence, or a spec-table row such as "Max Speed: 47 mph". Give the page URL.
 3. Not found means null, listed under "missing". Never fill a value from memory, from another model or year, or from a photo. If only a photo shows something (foot pegs, pedals, a plate), leave the value null and describe the photo in the note.
-4. Watts: motor_watts is the rated, nominal or continuous power only. Peak power goes in peak_watts. If a page gives a number without saying which it is, put it in the note, leave both null, and add it to questions_for_cy.
+4. Watts: motor_watts is the rated, nominal or continuous power only. Peak power goes in peak_watts. If a page gives a number without saying which it is: at 750 W or less, record it as motor_watts and write "not labeled rated or peak; rated power can't be above it" in the note; above 750 W, put it in the note and leave both null.
 5. Speed: list every top speed the maker gives, by mode (eco, sport, off-road, unlocked, an app setting), in the note. max_speed_mph is the highest of them. advertised_speed_mph is the speed the maker gives for the default, street or e-bike-class mode. Convert km/h to mph (divide by 1.609, one decimal) and keep the original in the quote.
 6. unlockable is true when the maker describes a mode, setting, key, app or "off-road mode" that goes faster than the default.
 7. off_road_only is true only when the maker's own words say the bike is for off-road use only, not street legal, or not for public roads. It's false only when the maker says the bike is street legal or road-registrable in the US. Otherwise it's null. Quote the exact words either way.
 8. class_stated (bikes with pedals only): the e-bike class the maker says it is (1, 2 or 3). Put any mode that goes past that class in the note.
 9. If the brand sells different US and non-US versions (for example a European street version), record the US version and say so.
 10. Read only. Don't sign in, add to cart, start a chat, sign up for anything or submit a form. Decline optional cookies. If a page won't load, say so and move on; don't swap in an unofficial page.
+11. When several sites claim to be a brand's official site, the brand's own site is the one its verified social media profile links to, or the one its own manual or packaging names. Use social media only to find the site, never as a source of specs. If you can't verify any site, record nothing for that model and say why.
+12. A PDF counts when the maker's own site links to it (a manual, a spec sheet). Read its text layer if you can and set "via" to "pdf_text"; if you can only read it in a screenshot, copy the words exactly and set "via" to "screenshot". Put "linked from <the maker page's URL>" in the note.
+13. has_pedals is true when the maker's spec list has a Pedals or Crankset row, or its text says the bike has pedals (not foot pegs called "pedals"). It's false when the maker's text names foot pegs or footrests and its spec list has no Pedals or Crankset row; quote the foot-peg words and write "no pedals or crankset listed" in the note. A spec list with no throttle line still leaves has_throttle null.
+14. You may open a tab, accordion or dialog that only shows the maker's specs (a "Full specs" button, say). Never open one that asks for information, signs you up or adds to cart.
 
 Output
-One JSON array, one object per model, where every F is {"value": ..., "url": "", "quote": "exact text", "note": ""}. If it's too long for one reply, split it into parts and say "continued".
+One JSON array, one object per model, where every F is {"value": ..., "url": "", "quote": "exact text", "note": "", "via": ""}. Leave "via" empty for text read straight from the page; otherwise say how you read it (page_dom, read_page, pdf_text, screenshot). If it's too long for one reply, split it into parts and say "continued".
 
 [{"model": "", "maker": "", "maker_sites": [""], "model_years": "", "names_the_maker_uses": [""],
   "specs": {"motor_watts": F, "peak_watts": F, "max_speed_mph": F, "advertised_speed_mph": F, "unlockable": F,

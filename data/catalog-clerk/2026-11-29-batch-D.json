@@ -1,0 +1,224 @@
+[
+  {
+    "model": "Ride1Up Revv 1",
+    "maker": "Ride1Up",
+    "maker_sites": ["https://ride1up.com", "https://revv1.ride1up.com", "https://revv1support.ride1up.com"],
+    "model_years": "On sale since 2023 (manual file dated 7.21.23). The Revv1 FS page now says: 'We are no longer making the Revv1 FS. Please check the DRT or EVO for full suspension Revv1 bikes.' The 'Shop Revv1 HT' link (revv1.ride1up.com/product/revv-1-ht/) now opens the Revv1 DRT page. The models on sale now are the Revv1 DRT ('Off-Road Moped-Style Ebike') and the Revv1 EVO (pre-order). The support page says Boost mode is only on FS/DRT bikes sold after August 2023.",
+    "names_the_maker_uses": ["Revv 1", "Revv1", "Revv1 FS", "Revv 1 FS", "Revv1 HT", "Revv1 DRT", "Revv 1 DRT", "Revv1 EVO"],
+    "specs": {
+      "motor_watts": {"value": null, "url": "https://ride1up.com/product/revv-1/", "quote": "Motor: 52V Bafang RM G0F4", "note": "The spec table names the motor but gives no watts. The maker's own comparison blog (https://ride1up.com/blogs/ride1up-revv-1-vs-super73-r-brooklyn-a-side-by-side-comparison/, 'using the stats of the full suspension Revv 1') says 'Motor 1000W (1500w Peak)'. 1000W is above 750 W and isn't labeled rated, so I left this null (rule 4). The newer Revv1 EVO page says 'Motor 52V, 750W Bafang Motor with 100nm Torque', but the EVO is a different model. The DRT page says only 'Powerful 52V Bafang RM G0F4 with sustained geared hub motor with 100nm torque', with no number. Bafang's OEM page for 'RM G0F4.1000.D/DC' loaded without any spec values, and Ride1Up never gives the full Bafang code anyway.", "via": "read_page"},
+      "peak_watts": {"value": 1500, "url": "https://ride1up.com/blogs/ride1up-revv-1-vs-super73-r-brooklyn-a-side-by-side-comparison/", "quote": "Motor 1000W (1500w Peak)", "note": "From a maker blog post comparing the Revv 1 FS with the Super73-R. Later in the same post the figure is worded 'Motor 1000W Bafang Rear Hub (1500W in Off-Road Mode)'. No product page gives a peak. HT and DRT peaks are not stated anywhere.", "via": "page_dom"},
+      "max_speed_mph": {"value": null, "url": "https://revv1support.ride1up.com/support/solutions/articles/65000190858-revv-1-multi-class-speed-system-off-road-mode-", "quote": "Off-Road: 28+ mph on pedal assist and throttle (for use on private streets & property only)", "note": "Every mode the maker describes: Class 2 'Up to 20mph on pedal assist and throttle' (default). Class 3 'Up to 28 mph on pedal assist and up to 20 mph on throttle'. Off-Road '28+ mph on pedal assist and throttle'. Boost (FS and DRT only, usable only inside Off-Road mode) 'temporarily increases the controller's amperage', with no speed given. Walk assist: manual '8.5 Walk/Push Assist (4mph)'. The maker never gives a number for Off-Road. Its wordings are '28+', 'speeds more than 28mph' (manual 8.6) and 'speeds north of 28 mph' (FS page FAQ). So the top speed is above 28 mph but not stated, and I left it null.", "via": ""},
+      "advertised_speed_mph": {"value": 20, "url": "https://revv1support.ride1up.com/support/solutions/articles/65000190858-revv-1-multi-class-speed-system-off-road-mode-", "quote": "Class 2: Up to 20mph on pedal assist and throttle", "note": "This is the default mode: 'The Revv 1 ships directly to your door pre-programmed as a class 2 electric bike out of the box.' The product page's own headline is 'SPEED 28 mph (+)'.", "via": ""},
+      "unlockable": {"value": true, "url": "https://revv1support.ride1up.com/support/solutions/articles/65000190858-revv-1-multi-class-speed-system-off-road-mode-", "quote": "To receive instructions and passcodes for unlocking the Revv 1, owners are required to submit a completed waiver.", "note": "The Revv1 home page (https://revv1.ride1up.com/) says: 'The multi-class speed system gives riders the ability to configure the settings and switch between Class 2, Class 3, and ‘Off-Road’ mode which unlocks speeds of 28+ MPH for private road use only.' The unlock is a waiver plus a passcode from support. The support page also covers second-hand owners: they enter 'Second Hand' and send an ID.", "via": ""},
+      "has_pedals": {"value": true, "url": "https://ride1up.com/product/revv-1/", "quote": "Pedals: Alloy Black Pedals", "note": "The spec table also has 'Chainring and Cranks: 42T Chainring w/127mm cranks'.", "via": "read_page"},
+      "has_throttle": {"value": true, "url": "https://ride1up.com/product/revv-1/", "quote": "Throttle: Right-hand Twist Throttle", "note": "", "via": "read_page"},
+      "weight_lbs": {"value": 93, "url": "https://ride1up.com/product/revv-1/", "quote": "Bike Weight 93lbs", "note": "From the FS 'Dimensions & Sizing' table. The same page gives the shipping box as 'Weight: 110 lbs'. The Revv1 DRT page says 91lbs. No live maker page gives an HT weight.", "via": "read_page"},
+      "off_road_only": {"value": null, "url": "https://ride1up.com/product/revv-1/", "quote": "This is more than 28 mph, but designed for private property and technically not legal to ride on public roads at these speeds.", "note": "This FAQ line is about moped-style e-bikes in general. Only the Off-Road mode is limited to private property. The bike ships as a Class 2 e-bike, and the maker never calls it street legal or off-road only.", "via": "page_dom"},
+      "class_stated": {"value": 2, "url": "https://revv1support.ride1up.com/support/solutions/articles/65000190858-revv-1-multi-class-speed-system-off-road-mode-", "quote": "The Revv 1 ships directly to your door pre-programmed as a class 2 electric bike out of the box.", "note": "Class 3 mode (28 mph on pedal assist) goes past Class 2. Off-Road mode (28+ mph on throttle and pedal assist) goes past every e-bike class.", "via": ""}
+    },
+    "missing": ["motor_watts", "max_speed_mph", "off_road_only"],
+    "questions_for_cy": [
+      "I recorded the original Revv 1 from the FS product page, which is the maker's 'revv-1' page. The DRT and EVO are separate current models. Do you want them as their own entries?",
+      "The Off-Road top speed is only ever '28+' or 'more than 28mph'. How should the catalog store a lower bound like this: null, or something like '>28'?",
+      "The manual (https://ride1up.com/wp-content/uploads/2023/07/Revv-1-Manual-7.21.23.pdf, linked from the FS page) says 'You must be eighteen (18) years old or over to ride this e-bike.' (pdf_text). Do you want a field for the maker's minimum rider age?"
+    ]
+  },
+  {
+    "model": "Super73-S2 SE",
+    "maker": "SUPER73",
+    "maker_sites": ["https://super73.com", "https://support.super73.com"],
+    "model_years": "The current page is the 'Legacy Series' S2 SE ('30% more acceleration'). The S2 owner's handbook it links to is 'V.5 2025' and covers 'CORE MODEL, SPECIAL EDITION, LIMITED EDITION'. The older URL super73.com/products/super73-s2-se now redirects to the S-Series collection.",
+    "names_the_maker_uses": ["SUPER73-S2 SE", "SUPER73-S2 SE | Legacy Series", "SPECIAL EDITION (trim)", "SUPER73-S2"],
+    "specs": {
+      "motor_watts": {"value": 750, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "Motor | 750w nominal", "note": "", "via": "page_dom"},
+      "peak_watts": {"value": null, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "", "note": "Neither the product page nor the MY25 handbook gives a peak.", "via": ""},
+      "max_speed_mph": {"value": null, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.", "note": "The only speed the maker gives is 'Top Speed | 20 MPH' (Class 2). But this notice confirms other app modes exist for bikes paired before 1 Jan 2025, and no S2 page gives their speeds. So the highest speed in any mode is unknown and I left it null. If you apply rule 5 literally instead, the value would be 20.", "via": "page_dom"},
+      "advertised_speed_mph": {"value": 20, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "Top Speed | 20 MPH", "note": "The handbook agrees: 'Each Super73-S2 comes programmed in the Class-2 ride mode, which allows for throttle operation and pedal assist riding up to 20mph.'", "via": "page_dom"},
+      "unlockable": {"value": null, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.", "note": "The maker confirms there are modes beyond Class 2, open only to app pairings made before 2025. No S2 page or S2 handbook says those modes are faster or names them. A used S2 SE paired before 2025 may still have them.", "via": "page_dom"},
+      "has_pedals": {"value": true, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "Install and tighten the pedals using the 15 mm open wrench.", "note": "Linked from https://support.super73.com/hc/en-us/articles/360050073154-SUPER73-S2-Owner-s-Handbook-and-Assembly-Video, which is the product page's 'SUPER73-S2 Owner's Manual' link. The product spec list has no Pedals row.", "via": "pdf_text"},
+      "has_throttle": {"value": true, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "Throttle | Thumb Throttle", "note": "", "via": "page_dom"},
+      "weight_lbs": {"value": 71, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "Vehicle Weight | 71 lbs", "note": "The handbook (p.8) says 'The curb weight of the SUPER73-S2 CORE is 73 lbs (33kg).' and 'The curb weight may vary slightly between SE and LE trims.'", "via": "page_dom"},
+      "off_road_only": {"value": null, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "Your SUPER73 electric bike is designed for use on paved paths only.", "note": "Handbook p.8, linked from the support page above. Handbook p.18 adds that the Class-2 mode 'allows the S2 to be legally ridden on most bike paths without a license, insurance, or registration'. That is about bike paths, not a street-legal claim, so I didn't set false.", "via": "screenshot"},
+      "class_stated": {"value": 2, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "Each Super73-S2 comes programmed in the Class-2 ride mode, which allows for throttle operation and pedal assist riding up to 20mph.", "note": "Linked from the support page above. The product page also says 'the Class 2 mode in which the product is sold'. The other app modes have no stated speeds.", "via": "pdf_text"}
+    },
+    "missing": ["peak_watts", "max_speed_mph", "unlockable", "off_road_only"],
+    "questions_for_cy": [
+      "SUPER73 locks new app pairings to Class 2, but older pairings may still reach other modes whose speeds it never states. Should Frameline treat a used Super73 as cannot_determine for top speed?",
+      "The product page says 'For riders 16 years of age and older.' Do you want a minimum-age field?"
+    ]
+  },
+  {
+    "model": "Super73-S2 (plain S2 / S2 Core)",
+    "maker": "SUPER73",
+    "maker_sites": ["https://super73.com", "https://support.super73.com"],
+    "model_years": "There is no live product page: super73.com/products/super73-s2 and /products/super73-s2-core both redirect to the S-Series collection. The MY25 handbook ('V.5 2025') covers 'CORE MODEL, SPECIAL EDITION, LIMITED EDITION'. The maker's current non-SE S2 is the S2 Laguna, which has its own entry below.",
+    "names_the_maker_uses": ["SUPER73-S2", "SUPER73-S2 CORE", "CORE MODEL"],
+    "specs": {
+      "motor_watts": {"value": null, "url": "https://super73.com/collections/s-series-bikes", "quote": "", "note": "No live maker page gives the S2 Core's motor, and the current trims differ: S2 SE 'Motor | 750w nominal', S2 Laguna 'Motor | 500w nominal'. I didn't fill it from another trim.", "via": ""},
+      "peak_watts": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "max_speed_mph": {"value": null, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.", "note": "The quote is from the current S2 SE page. The only stated speed is 20mph in Class-2 mode. Other modes exist but have no stated speeds; see the S2 SE entry.", "via": "page_dom"},
+      "advertised_speed_mph": {"value": 20, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "Each Super73-S2 comes programmed in the Class-2 ride mode, which allows for throttle operation and pedal assist riding up to 20mph.", "note": "Linked from https://support.super73.com/hc/en-us/articles/360050073154-SUPER73-S2-Owner-s-Handbook-and-Assembly-Video", "via": "pdf_text"},
+      "unlockable": {"value": null, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.", "note": "Same issue as the S2 SE: other modes exist, but no speeds are described.", "via": "page_dom"},
+      "has_pedals": {"value": true, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "Install and tighten the pedals using the 15 mm open wrench.", "note": "Linked from the support page above.", "via": "pdf_text"},
+      "has_throttle": {"value": true, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "Each Super73-S2 comes programmed in the Class-2 ride mode, which allows for throttle operation and pedal assist riding up to 20mph.", "note": "Linked from the support page above.", "via": "pdf_text"},
+      "weight_lbs": {"value": 73, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "The curb weight of the SUPER73-S2 CORE is 73 lbs (33kg).", "note": "Handbook p.8, linked from the support page above.", "via": "screenshot"},
+      "off_road_only": {"value": null, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "Your SUPER73 electric bike is designed for use on paved paths only.", "note": "Not an off-road-only statement and not a street-legal statement.", "via": "screenshot"},
+      "class_stated": {"value": 2, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_V6.pdf", "quote": "Each Super73-S2 comes programmed in the Class-2 ride mode, which allows for throttle operation and pedal assist riding up to 20mph.", "note": "Linked from the support page above.", "via": "pdf_text"}
+    },
+    "missing": ["motor_watts", "peak_watts", "max_speed_mph", "unlockable", "off_road_only"],
+    "questions_for_cy": [
+      "A listing that just says 'Super73-S2' could be an older S2 or S2 Core (no maker page now), an S2 SE (750w nominal) or an S2 Laguna (500w nominal). Should Frameline ask the seller for the trim and year?"
+    ]
+  },
+  {
+    "model": "Super73-S2 Laguna",
+    "maker": "SUPER73",
+    "maker_sites": ["https://super73.com", "https://support.super73.com"],
+    "model_years": "Current ('Legacy Series' page). The Laguna handbook is 'V.5.1 2025' and covers 'CORE MODEL, SPECIAL EDITION, LIMITED EDITION'. Laguna also appears as a trim choice on the S2 SE page ('Trim: SPECIAL EDITION | LAGUNA').",
+    "names_the_maker_uses": ["SUPER73-S2 Laguna", "SUPER73-S2 Laguna | Legacy Series", "LAGUNA"],
+    "specs": {
+      "motor_watts": {"value": 500, "url": "https://super73.com/products/super73-s2-laguna", "quote": "Motor | 500w nominal", "note": "", "via": "page_dom"},
+      "peak_watts": {"value": null, "url": "https://super73.com/products/super73-s2-laguna", "quote": "", "note": "Not stated.", "via": ""},
+      "max_speed_mph": {"value": null, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.", "note": "I saw this notice on the S2 SE and ZX pages but didn't check for it on the Laguna page. The only Laguna speed given is 'Top Speed | Class 2 20MPH'.", "via": "page_dom"},
+      "advertised_speed_mph": {"value": 20, "url": "https://super73.com/products/super73-s2-laguna", "quote": "Top Speed | Class 2 20MPH", "note": "", "via": "page_dom"},
+      "unlockable": {"value": null, "url": "https://super73.com/products/super73-s2-se-legacy", "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.", "note": "See the S2 SE entry.", "via": "page_dom"},
+      "has_pedals": {"value": true, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_S2_Laguna.pdf", "quote": "Install and tighten the pedals using the 15 mm open wrench.", "note": "Laguna handbook p.11, linked from https://support.super73.com/hc/en-us/articles/360050073154-SUPER73-S2-Owner-s-Handbook-and-Assembly-Video", "via": "screenshot"},
+      "has_throttle": {"value": true, "url": "https://super73.com/products/super73-s2-laguna", "quote": "Throttle | Thumb Throttle", "note": "", "via": "page_dom"},
+      "weight_lbs": {"value": 67, "url": "https://super73.com/products/super73-s2-laguna", "quote": "Vehicle Weight | 67 lbs", "note": "This disagrees with the Laguna handbook p.8: 'The curb weight of the SUPER73-S2 Laguna is 70 lbs (32kg).'", "via": "page_dom"},
+      "off_road_only": {"value": null, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_S2_MY25_S2_Laguna.pdf", "quote": "Your SUPER73 electric bike is designed for use on paved paths only.", "note": "", "via": "screenshot"},
+      "class_stated": {"value": 2, "url": "https://super73.com/products/super73-s2-laguna", "quote": "Top Speed | Class 2 20MPH", "note": "", "via": "page_dom"}
+    },
+    "missing": ["peak_watts", "max_speed_mph", "unlockable", "off_road_only"],
+    "questions_for_cy": ["The batch didn't ask for the Laguna, but it is the maker's current non-SE S2. Keep it or drop it?"]
+  },
+  {
+    "model": "Super73-ZX",
+    "maker": "SUPER73",
+    "maker_sites": ["https://super73.com", "https://support.super73.com"],
+    "model_years": "Current 'Legacy Series' ZX (Core trim). The ZX SE page says 'Returning Spring '27!'. The ZX handbook is 'V.5 2025' and covers 'CORE MODEL, SPECIAL EDITION, LIMITED EDITION'.",
+    "names_the_maker_uses": ["SUPER73-ZX", "SUPER73-ZX Core | Legacy Series", "SUPER73-ZX SE", "CORE", "SPECIAL EDITION"],
+    "specs": {
+      "motor_watts": {"value": 500, "url": "https://super73.com/products/super73-zx-core-legacy", "quote": "Motor | 500w nominal", "note": "The ZX SE page (https://super73.com/products/super73-zx-se-legacy) also says 'Motor | 500w nominal'.", "via": "page_dom"},
+      "peak_watts": {"value": null, "url": "https://super73.com/products/super73-zx-core-legacy", "quote": "", "note": "Not stated.", "via": ""},
+      "max_speed_mph": {"value": null, "url": "https://super73.com/products/super73-zx-core-legacy", "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.", "note": "The only stated speed is 'Top Speed | 20 MPH' (Core and SE). Other modes exist for pre-2025 pairings, with no stated speeds.", "via": "page_dom"},
+      "advertised_speed_mph": {"value": 20, "url": "https://super73.com/products/super73-zx-core-legacy", "quote": "Top Speed | 20 MPH", "note": "", "via": "page_dom"},
+      "unlockable": {"value": null, "url": "https://super73.com/products/super73-zx-core-legacy", "quote": "In light of newly implemented regulations, customers who download and pair the SUPER73 app after January 1, 2025, will not have the ability to access modes other than the Class 2 mode in which the product is sold.", "note": "See the S2 SE entry.", "via": "page_dom"},
+      "has_pedals": {"value": true, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_ZX_MY25_V6.pdf", "quote": "Install and tighten the pedals using the 15 mm open wrench.", "note": "Handbook p.11, linked from https://support.super73.com/hc/en-us/articles/4402395104787-SUPER73-ZX-Owner-s-Handbook-and-Assembly-Video", "via": "screenshot"},
+      "has_throttle": {"value": true, "url": "https://super73.com/products/super73-zx-core-legacy", "quote": "Throttle | Thumb Throttle", "note": "", "via": "page_dom"},
+      "weight_lbs": {"value": 62, "url": "https://super73.com/products/super73-zx-core-legacy", "quote": "Vehicle Weight | 62 lbs", "note": "The ZX SE page says 'Vehicle Weight | 64 lbs'. The handbook p.8 says 'The curb weight of the SUPER73-ZX CORE is 63 lbs (28 kg).', so the Core figure disagrees by 1 lb.", "via": "page_dom"},
+      "off_road_only": {"value": null, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_ZX_MY25_V6.pdf", "quote": "Your SUPER73 electric bike is designed for use on paved paths only.", "note": "", "via": "screenshot"},
+      "class_stated": {"value": 2, "url": "https://cdn.shopify.com/s/files/1/1374/3231/files/US_ZX_MY25_V6.pdf", "quote": "Each Super73-ZX comes programmed in the Class-2 ride mode, which allows for throttle operation and pedal assist riding up to 20mph.", "note": "Handbook p.18, linked from the ZX support page above.", "via": "screenshot"}
+    },
+    "missing": ["peak_watts", "max_speed_mph", "unlockable", "off_road_only"],
+    "questions_for_cy": []
+  },
+  {
+    "model": "Lectric XP4 750",
+    "maker": "Lectric eBikes",
+    "maker_sites": ["https://lectricebikes.com", "https://help.lectricebikes.com"],
+    "model_years": "Current model (US manual XP4-Manual-v1.3). Versions: XP4 (500W), XP4 750, and XP4 750 Limited Edition ('Upgraded Motor & Battery', 'Matte Paint Finish'). Each comes in Step-Over and Step-Thru frames.",
+    "names_the_maker_uses": ["XP4", "XP4 750", "XP4 750 Tempest Grey eBike", "XP4 750 Step-Thru", "XP4 750 Limited Edition", "XP4 LE"],
+    "specs": {
+      "motor_watts": {"value": 750, "url": "https://lectricebikes.com/products/xp-black-long-range", "quote": "A 750W rear hub motor (1310W peak) with 85Nm of torque supplies power and speed quicker than ever before.", "note": "Not labeled rated or peak; rated power can't be above it. Other version: the standard XP4 page (https://lectricebikes.com/products/xp-black) says 'A 500W rear hub motor (1092W peak) with 55Nm of torque' and its battery is '48V, 10.4Ah (500Wh)'. The 750's battery is 48V, 17.5Ah (840Wh).", "via": ""},
+      "peak_watts": {"value": 1310, "url": "https://lectricebikes.com/products/xp-black-long-range", "quote": "MOTOR POWER 1310W peak", "note": "The standard XP4 says 'MOTOR POWER 1092W peak'.", "via": ""},
+      "max_speed_mph": {"value": 28, "url": "https://lectricebikes.com/products/xp-black-long-range", "quote": "TOP SPEED 28 mph", "note": "The manual's settings table lists every mode: 'Bike Classification | Class 2 (default) | Class 1: 20mph PAS, no throttle; Class 2 - 20mph PAS, 20mph throttle; Class 3 - 28mph PAS, 20mph throttle; California Mode - 28mph PAS, no throttle' (pdf_text, https://cdn.shopify.com/s/files/1/0229/0735/5214/files/XP4-Manual-v1.3.pdf). The throttle is never above 20 mph. The 500W XP4 also says 'TOP SPEED 28 mph'.", "via": ""},
+      "advertised_speed_mph": {"value": 20, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/XP4-Manual-v1.3.pdf", "quote": "Class 2 - 20mph PAS, 20mph throttle", "note": "Linked from https://help.lectricebikes.com/article/lzlpwtbyer-lectric-user-manuals, which is the product page's 'Product Manual' link. Class 2 is the default, but the product page headline is 'TOP SPEED 28 mph' (Class 3 pedal assist).", "via": "pdf_text"},
+      "unlockable": {"value": true, "url": "https://lectricebikes.com/products/xp-black-long-range", "quote": "Five riding modes deliver the speed and power to own the road as a Class 1, 2, or 3 eBike.*", "note": "The asterisk reads '* Where permitted by state law.' The bike ships as Class 2, and the display's 'Bike Classification' setting can switch it to Class 3 or California Mode (28 mph pedal assist). That stays inside Class 3 limits. No off-road or unlimited mode is described.", "via": ""},
+      "has_pedals": {"value": true, "url": "https://lectricebikes.com/products/xp-black-long-range", "quote": "Custom-designed 6000 Series Aluminum quick-release pedals with splined inserts allow for easy, tool-free removal and installation.", "note": "This is the 'Quick-Release Pedals' spec entry. There is also a 'Crankset' entry.", "via": ""},
+      "has_throttle": {"value": true, "url": "https://lectricebikes.com/products/xp-black-long-range", "quote": "An ergonomic below-the-bar trigger throttle on the left-hand side is easily engaged with your thumb while simultaneously eliminating joint fatigue.", "note": "", "via": ""},
+      "weight_lbs": {"value": 62, "url": "https://lectricebikes.com/products/xp-black-long-range", "quote": "Total bike weight is 62lbs without the battery installed. The XP4 long-range battery weighs 9lbs.", "note": "This is without the battery. The maker gives no combined figure (62 + 9 = 71 by my addition). The standard XP4 page says 'The XP4 battery weighs 7lbs.'", "via": ""},
+      "off_road_only": {"value": null, "url": "https://lectricebikes.com/products/xp-black-long-range", "quote": "", "note": "No street-legal or off-road-only statement found.", "via": ""},
+      "class_stated": {"value": 2, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/XP4-Manual-v1.3.pdf", "quote": "Your bicycle comes as a Class 2 bicycle by default and has a label with this information posted under the carry handle, near the seat post on the bicycle.", "note": "Linked from the help page above. Class 3 and California Mode (28 mph pedal assist) go past Class 2.", "via": "pdf_text"}
+    },
+    "missing": ["off_road_only"],
+    "questions_for_cy": ["The product page says '⚠ Disclaimer: Must be 16 years of age or older to ride.'"]
+  },
+  {
+    "model": "Lectric XP 3.0",
+    "maker": "Lectric eBikes",
+    "maker_sites": ["https://lectricebikes.com", "https://help.lectricebikes.com"],
+    "model_years": "The previous generation, replaced by the XP4. The XP 3.0 product pages now 404, and the XP 3.0 page and collection redirect to the XP4. The maker's help site still has two XP 3.0 manuals: mechanical disc brakes (v1.4) and hydraulic disc brakes (v1.5). Lectric's blog also lists an 'XP 3.0 Long-Range' (14Ah battery).",
+    "names_the_maker_uses": ["XP 3.0", "XP 3.0 Long-Range", "XP 3.0 With Mechanical Disc Brakes", "XP 3.0 With Hydraulic Disc Brakes"],
+    "specs": {
+      "motor_watts": {"value": 500, "url": "https://lectricebikes.com/blogs/blog/xp4-feature-upgrades", "quote": "Motor 500W (1000W peak) with 55Nm torque", "note": "From the XP 3.0 column of the maker's XP 3.0 vs. XP4 table. Not labeled rated or peak; rated power can't be above it.", "via": "page_dom"},
+      "peak_watts": {"value": 1000, "url": "https://lectricebikes.com/blogs/blog/xp4-feature-upgrades", "quote": "Motor 500W (1000W peak) with 55Nm torque", "note": "", "via": "page_dom"},
+      "max_speed_mph": {"value": 28, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf", "quote": "Class | Pedal Assist Speed Limit | Throttle Speed Limit: 3 | 28 mph | 20 mph", "note": "Linked from https://help.lectricebikes.com/article/lzlpwtbyer-lectric-user-manuals. Every mode in the table: Class 1 '20 mph', 'Throttle not allowed'; 2 (Default) '20 mph' / '20 mph'; 3 '28 mph' / '20 mph'. The manual also says 'PAS automatically switches off at the maximum speed set for your Lectric eBike (up to 28 mph).' The settings table lists 'P08 Speed Limit 32: Class 2, 100: Class 3', and the units of those setting values aren't given.", "via": "pdf_text"},
+      "advertised_speed_mph": {"value": 20, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf", "quote": "Your Lectric eBike ships with a maximum speed set at 20 miles per hour (mph).", "note": "Linked from the help page above.", "via": "pdf_text"},
+      "unlockable": {"value": true, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf", "quote": "If you increase your bicycle’s top speed, you must remove the Class 2 label that displays your Lectric eBike class, top pedal assisted speed, and motor wattage.", "note": "Changing setting P08 moves the bike from Class 2 (default, 20 mph) to Class 3 (28 mph pedal assist, 20 mph throttle). That stays inside Class 3 limits.", "via": "pdf_text"},
+      "has_pedals": {"value": true, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf", "quote": "Pull each pedal out until you hear an audible click as they lock into position.", "note": "The pedals fold. Linked from the help page above.", "via": "pdf_text"},
+      "has_throttle": {"value": true, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf", "quote": "The right handlebar features a half-twist throttle.", "note": "", "via": "pdf_text"},
+      "weight_lbs": {"value": null, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf", "quote": "", "note": "The XP 3.0 product pages are gone (404). The manual gives only load limits ('NEVER exceed the maximum total weight limit of 330 lbs.').", "via": ""},
+      "off_road_only": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "class_stated": {"value": 2, "url": "https://cdn.shopify.com/s/files/1/0229/0735/5214/files/3.0-Manual-Hydraulic-v1.5.pdf", "quote": "This means it is a Class 2 electric bicycle in states that recognize three classes of eBikes.", "note": "Class 3 setting (28 mph pedal assist) goes past Class 2.", "via": "pdf_text"}
+    },
+    "missing": ["weight_lbs", "off_road_only"],
+    "questions_for_cy": ["The manual says 'Bicycles are only for use by persons 16 years of age and above.'"]
+  },
+  {
+    "model": "Solé e-24",
+    "maker": "Solé Bicycles",
+    "maker_sites": ["https://www.solebicycles.com"],
+    "model_years": "Current. The page says '**THE REGULAR OVERTHROW & THE REGULAR EL TIGRE ARE PRESALES SHIPPING DECEMBER 2026**'. Sizes: Regular and Large. No model year is stated.",
+    "names_the_maker_uses": ["e-24", "E(24)", "e(24)", "the Solé e-24", "the Overthrow e-24", "el Tigre e-24", "the Duke e-24", "the Whaler e-24", "the Ballona e-24"],
+    "specs": {
+      "motor_watts": {"value": 750, "url": "https://solebicycles.com/products/e24", "quote": "POWER/MOTOR: 48v 750W", "note": "Not labeled rated or peak; rated power can't be above it. The feature tile says 'POWER/MOTOR + LIGHTS 48v 750W + integrated front & brake lights'.", "via": "page_dom"},
+      "peak_watts": {"value": null, "url": "https://solebicycles.com/products/e24", "quote": "", "note": "Not stated.", "via": ""},
+      "max_speed_mph": {"value": 28, "url": "https://solebicycles.com/products/e24", "quote": "The e-24 electric bike can reach top speeds of up to 28 mph with a range of 25 to 40 miles", "note": "The spec list says 'TOP SPEED: 28mph'. No per-class speeds and nothing above 28 is described.", "via": ""},
+      "advertised_speed_mph": {"value": 28, "url": "https://solebicycles.com/products/e24", "quote": "TOP SPEED: 28 MPH", "note": "This is the only speed the maker gives. It doesn't say which class mode it is for or which class is the default.", "via": ""},
+      "unlockable": {"value": null, "url": "https://solebicycles.com/products/e24", "quote": "Three-Class e-bike system. Riders have the option to use classes 1, 2, 3.", "note": "Selectable classes are described, but with no default and no per-class speeds I can't tell whether a setting goes faster than the default.", "via": ""},
+      "has_pedals": {"value": true, "url": "https://solebicycles.com/products/e24", "quote": "CRANKSET: Aluminum 46T", "note": "The spec list has a Crankset row but no Pedals row.", "via": "page_dom"},
+      "has_throttle": {"value": null, "url": "https://solebicycles.com/products/e24", "quote": "", "note": "No throttle line in the spec list or the page text. Class 2 is offered, which normally implies a throttle, but the maker never names one.", "via": ""},
+      "weight_lbs": {"value": 57, "url": "https://solebicycles.com/products/e24", "quote": "TOTAL WEIGHT OF BIKE: 57 LBS", "note": "This disagrees with the same page's frame tile: 'An e-bike at only 55 lbs!'", "via": "page_dom"},
+      "off_road_only": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "class_stated": {"value": null, "url": "https://solebicycles.com/products/e24", "quote": "Riders have the option to use classes 1, 2, 3.", "note": "The maker gives no single class, just three selectable ones.", "via": ""}
+    },
+    "missing": ["peak_watts", "unlockable", "has_throttle", "off_road_only", "class_stated"],
+    "questions_for_cy": []
+  },
+  {
+    "model": "Elby S2",
+    "maker": "Elby (Elby Mobility)",
+    "maker_sites": ["https://elbymobility.com"],
+    "model_years": "Not stated. The home page lists 'Elby | S2 SPEED' as 'New'. Its S2 product page (/products/elby-s2-speed, also via elby-3.myshopify.com) returns 404. The old domain elbybike.com shows a browser error page.",
+    "names_the_maker_uses": ["S2", "S2 SPEED", "S2 User Guide"],
+    "specs": {
+      "motor_watts": {"value": null, "url": "https://elbymobility.com/", "quote": "", "note": "No live maker page gives S2 specs. The home page says 'every pedal stroke you make is met with up to 500 watts(!) of power', but that is about Elby bikes in general, not the S2, so I didn't use it.", "via": ""},
+      "peak_watts": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "max_speed_mph": {"value": null, "url": "https://cdn.shopify.com/s/files/1/0550/0813/3288/files/S2UserManual.pdf", "quote": "The e-Bike drive output only supports a speed below 25/45 km/h, as soon as you have reached 25/45 km/h, e-system suspends the motor support, then automatically reactivated when your speed is below 25/45 km/h.", "note": "Linked from https://elbymobility.com/pages/user-guides-and-owners-manual. This generic display text gives two cut-offs (25 km/h = 15.5 mph, 45 km/h = 28.0 mph) without saying which one the US S2 uses, so I left it null.", "via": "screenshot"},
+      "advertised_speed_mph": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "unlockable": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "has_pedals": {"value": true, "url": "https://cdn.shopify.com/s/files/1/0550/0813/3288/files/S2UserManual.pdf", "quote": "Pedals | Check that the pedals are tight", "note": "From the maintenance schedule table on p.13. The manual is a scan with no text layer.", "via": "screenshot"},
+      "has_throttle": {"value": null, "url": "https://cdn.shopify.com/s/files/1/0550/0813/3288/files/S2UserManual.pdf", "quote": "", "note": "The S2 manual describes the display buttons (support level, walk assist) but no throttle. The home page's throttle line is about Elby bikes in general.", "via": ""},
+      "weight_lbs": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "off_road_only": {"value": null, "url": "https://cdn.shopify.com/s/files/1/0550/0813/3288/files/S2UserManual.pdf", "quote": "Elby and its components are designed around general purpose riding on paved roads, smooth gravel roads and improved trails only. It is recommended for commuting and/or recreational use and not intended for off-road or any kind of jumping or extreme riding.", "note": "Neither an off-road-only statement nor a street-legal statement.", "via": "screenshot"},
+      "class_stated": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""}
+    },
+    "missing": ["motor_watts", "peak_watts", "max_speed_mph", "advertised_speed_mph", "unlockable", "has_throttle", "weight_lbs", "off_road_only", "class_stated"],
+    "questions_for_cy": [
+      "Which site is Elby's? elbybike.com doesn't load. The S2 manual names 'www.elbymobility.com' and 'info@elbymobility.com', so I used that site (rule 11, manual names it). The @elbymobility Instagram also links there but is not verified. With the S2 product page gone, almost nothing is recordable. Is there a US distributor the maker names, or should Frameline ask the seller?",
+      "Is a listing's 'Elby S2' the same bike the maker calls 'S2 SPEED'?"
+    ]
+  },
+  {
+    "model": "REI Co-op Cycles Generation e1.1",
+    "maker": "REI Co-op (Co-op Cycles)",
+    "maker_sites": ["https://www.rei.com"],
+    "model_years": "Launched June 2022 (REI Newsroom, Jun 9, 2022). The product page (rei.com/product/189967/co-op-cycles-generation-e11-electric-bike) now redirects to the Cargo Bikes category, which suggests it is discontinued.",
+    "names_the_maker_uses": ["Co-op Cycles Generation e1.1", "Generation e1.1", "Generation e"],
+    "specs": {
+      "motor_watts": {"value": 350, "url": "https://www.rei.com/blog/cycle/first-look-co-op-cycles-generation-e-electric-bikes", "quote": "Motor Bafang 350W with Bafang 417Wh removable battery (max torque output 80Nm)", "note": "From the spec table in REI's own 'First Look' article. Not labeled rated or peak; rated power can't be above it.", "via": "page_dom"},
+      "peak_watts": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "max_speed_mph": {"value": 20, "url": "https://www.rei.com/blog/cycle/first-look-co-op-cycles-generation-e-electric-bikes", "quote": "E-Bike Classification Class 1: pedal assist up to 20mph", "note": "No other mode is described.", "via": "page_dom"},
+      "advertised_speed_mph": {"value": 20, "url": "https://www.rei.com/blog/cycle/first-look-co-op-cycles-generation-e-electric-bikes", "quote": "Both Generation e models are class 1 e-bikes, meaning that the motor kicks into aid pedaling up until the bike reaches 20 mph.", "note": "", "via": "page_dom"},
+      "unlockable": {"value": null, "url": "", "quote": "", "note": "None of the REI pages I could read describe a faster mode, and the product page itself is gone.", "via": ""},
+      "has_pedals": {"value": true, "url": "https://www.rei.com/blog/cycle/first-look-co-op-cycles-generation-e-electric-bikes", "quote": "Both Generation e models are class 1 e-bikes, meaning that the motor kicks into aid pedaling up until the bike reaches 20 mph.", "note": "The text says the rider pedals, and the newsroom lists 'Shimano 7-speed drivetrains'. No Pedals or Crankset row was reachable because the product page is gone.", "via": "page_dom"},
+      "has_throttle": {"value": null, "url": "", "quote": "", "note": "No throttle line on the REI pages I could reach. Class 1 normally means no throttle, but REI doesn't say so in words.", "via": ""},
+      "weight_lbs": {"value": 54, "url": "https://www.rei.com/newsroom/article/co-op-cycles-gen-e-bikes", "quote": "54 lbs.", "note": "Listed under 'Generation e1.1 ($1,499.00)'. The e1.2 is also listed at 54 lbs.", "via": ""},
+      "off_road_only": {"value": null, "url": "", "quote": "", "note": "Not stated.", "via": ""},
+      "class_stated": {"value": 1, "url": "https://www.rei.com/blog/cycle/first-look-co-op-cycles-generation-e-electric-bikes", "quote": "Class 1: pedal assist up to 20mph", "note": "", "via": "page_dom"}
+    },
+    "missing": ["peak_watts", "unlockable", "has_throttle", "off_road_only"],
+    "questions_for_cy": []
+  }
+]

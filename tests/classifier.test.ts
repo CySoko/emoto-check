@@ -277,3 +277,28 @@ test("speed mods don't change an off-road e-moto's answer", () => {
   const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: true, mod_signs: [controllerSwap] }), 16, sampleLaw);
   expect(r.verdict).toBe('off_road_only');
 });
+
+// Nov 29 (Cy): bolt-on pedals don't make an off-road-only e-moto an e-bike. Talaria's US distributor:
+// "fitting pedals does not make this vehicle a bicycle or an e-bike, and does not make it street legal."
+test('an off-road-only e-moto with bolt-on pedals still gets the off-highway answer', () => {
+  const r = classify(makeSpecs({ has_pedals: true, off_road_only: true, max_speed_mph: 46.6, advertised_speed_mph: 20, motor_watts: 2500, has_throttle: null }), 16, sampleLaw);
+  expect(r.verdict).toBe('off_road_only');
+  expect(r.category).toBe('off_highway');
+  expect(r.where_ride.streets).toBe(false);
+  expect(r.reasons[0].text).toMatch(/pedals don't change that/);
+});
+
+test('a pedal bike within the e-bike limits stays an e-bike even if its maker calls it off-road only', () => {
+  const r = classify(makeSpecs({ has_pedals: true, off_road_only: true, max_speed_mph: 20, motor_watts: 250, has_throttle: false }), 16, sampleLaw);
+  expect(r.category).toBe('ebike_class_1');
+  expect(r.verdict).toBe('legal');
+});
+
+// Nov 29 (Cy): a 28 mph setting that keeps the throttle on fits no class (Class 3 is pedal-assist only), so it
+// isn't an e-bike: registration and a license, with the reason in plain words.
+test('a throttle bike with a 28 mph mode fits no class, and the reason says why', () => {
+  const r = classify(makeSpecs({ has_pedals: true, has_throttle: true, max_speed_mph: 28, advertised_speed_mph: 20, unlockable: true, motor_watts: 750 }), 16, sampleLaw);
+  expect(r.category).not.toMatch(/^ebike/);
+  expect(r.reasons[0].text).toMatch(/throttle/);
+  expect(r.reasons[0].text).toMatch(/only while the rider pedals/);
+});

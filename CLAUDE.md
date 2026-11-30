@@ -4,13 +4,35 @@ A web tool that gives parents a clear, sourced verdict on whether an electric tw
 
 This project runs in loops (see `loop/ACTIVE/0_LOOP-MAP.md`). The docs in `loop/ACTIVE` are the one copy of the project's goals, rules and current state.
 
+## Where things live
+
+The repo's `main` branch is the one copy of everything except Cy's raw uploads. Go straight to the path below; don't search Drive or the Claude Project for anything listed here. If newer work sits on a branch that isn't merged yet, `6_NEXT-STEP.md` names the branch.
+
+| What | Where |
+|---|---|
+| Goals, rules and current state | `loop/ACTIVE/` (docs 0 to 6); closed loops in `loop/ARCHIVE/` |
+| What parent sessions and other work taught us | `loop/ACTIVE/5_LEARNINGS.md` |
+| What's next, Cy's to-dos, questions for Cy | `loop/ACTIVE/6_NEXT-STEP.md` |
+| The app | `app/`, `lib/`, `scripts/`, `tests/`; how it's built in `docs/spec.md`; the live site deploys from `main` |
+| Law the app uses | `data/laws.json`, built by `npm run build-laws` from the checked drafts in `data/law-drafts/` |
+| Bike specs the app uses | `data/catalog.json`, built by `scripts/catalog-from-clerk.ts` from the Clerk's batches in `data/catalog-clerk/` |
+| Test listings and their labels | `data/listings/`: one CSV per batch, `labels.csv` (the answer key), `runs/` (scored runs) |
+| Prompts for Chrome sessions (Clerk, law checks, listing searches) | `docs/chrome-prompts.md`; briefs in `docs/handoffs/` |
+| Build plans | `docs/superpowers/plans/` |
+| UI references and Cy's notes on them | `docs/ui-references.md` |
+
+Outside the repo, on purpose:
+- **INBOX** (a folder in Cy's Google Drive, inside the Frameline folder) is only the drop box for new raw material: parent-session notes, screenshots, recordings, listing links and law links. It stays in Drive because adding things from a phone is easy there. Each session sorts what's new into the repo (Open, step 4) and logs it in the INBOX notes doc. After that, the repo copy is the current one.
+- The **Parent session guide** is in Drive's Frameline folder, and each session's full notes stay in INBOX. What they change goes into `5_LEARNINGS.md` and `6_NEXT-STEP.md`.
+- **Research** (interviews, legal research, pitch work) stays in the Claude Project and is pulled in only when a task needs it.
+
 ## Every session
 
 **Open.** Before anything else:
 1. Read `loop/ACTIVE` 0 to 6 in order: `0_LOOP-MAP.md`, `1_CONSTITUTION.md`, `2_STANDING-LESSONS.md`, `3_DELIVERABLE.md`, `4_WHO-I-AM.md`, `5_LEARNINGS.md`, `6_NEXT-STEP.md`.
 2. If `3_DELIVERABLE.md` or `4_WHO-I-AM.md` is missing, stop before any app work and write it with Cy. Never invent a deliverable or a cast. Still do step 4.
 3. Restate the deliverable and the next action in two sentences. Flag any contradiction between the docs before working.
-4. Read new items in the INBOX folder in Cy's Google Drive (inside the Frameline folder). Sort each one into the listing set, the law watch list or `5_LEARNINGS.md`, and log it under "Sorted" in the INBOX notes doc. Until the listing set and the law watch list exist, log new listings and law links in `5_LEARNINGS.md` and list them in `6_NEXT-STEP.md`. If Google Drive isn't reachable, note that in `6_NEXT-STEP.md` and carry on.
+4. Read new items in INBOX (see Where things live). Sort each one into the repo: new listings into `data/listings/`; law links into `5_LEARNINGS.md` until a law watch list exists; parent-session notes into `5_LEARNINGS.md` as lessons and into `6_NEXT-STEP.md` as the changes to make. Log each item under "Sorted" in the INBOX notes doc. If Google Drive isn't reachable, note that in `6_NEXT-STEP.md` and carry on.
 
 Exception: A Critic or verification session starts fresh and reads only `1_CONSTITUTION.md`, `3_DELIVERABLE.md` and the work it is checking (for a law check, the state's entry and its sources). It skips the rest of this routine, so the builder's notes can't steer it. A Clerk session (doc 4) is the same: it reads only its prompt from `docs/chrome-prompts.md` and the official or maker pages it records from, never the repo's data, labels or loop docs.
 
