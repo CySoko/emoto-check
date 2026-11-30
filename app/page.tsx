@@ -8,17 +8,26 @@ export default function Home() {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-10 sm:py-14">
-      <header className="mb-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-stone-500">E-Moto Check</p>
-        <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Is that &ldquo;e-bike&rdquo; really a motorcycle?</h1>
-        <p className="mt-3 text-lg leading-relaxed text-stone-600">
-          Paste the listing your kid sent you. You&rsquo;ll get a straight, sourced answer: how fast it really goes, what it legally is in your state, where
-          they can ride it, and what your family is on the hook for.
-        </p>
-      </header>
-      <CheckForm states={states} />
-      <footer className="mt-14 border-t border-stone-300 pt-6 text-sm text-stone-500">
+    <main className="mx-auto w-full max-w-[1200px] px-6 py-10 sm:py-14 md:px-12">
+      <div className="md:flex md:items-start md:gap-12">
+        {/* Left column: branding + intro */}
+        <header className="mb-8 md:mb-0 md:sticky md:top-14 md:w-1/2 md:max-w-[520px] md:shrink-0">
+          <p className="type-wordmark text-ink">Frameline</p>
+          <h1 className="type-home-question mt-4 text-ink">
+            Is that &ldquo;e-bike&rdquo; really a motorcycle?
+          </h1>
+          <p className="type-body mt-4 text-slate">
+            Paste the listing your kid sent you. You&rsquo;ll get a straight, sourced answer: how fast it really goes, what it legally is in your state, where they can ride it, and what your family is on the hook for.
+          </p>
+        </header>
+
+        {/* Right column: form */}
+        <div className="md:w-1/2 md:max-w-[600px]">
+          <CheckForm states={states} />
+        </div>
+      </div>
+
+      <footer className="mt-14 border-t border-divider pt-6 type-secondary text-slate">
         General information, not legal advice. Laws are changing fast, so every answer shows its sources and the date they were checked.
       </footer>
     </main>
