@@ -34,7 +34,7 @@ Everything is on `main`; there is no unmerged branch. The 19 new labels (rows 22
 ## Next action
 
 1. **Cy checks the 19 proposed labels**, rows 22–40 of `data/listings/labels.csv`. Row 35 needs his ruling (below).
-2. **Live run of rows 22–40** through the site, scored with `npx tsx scripts/score.ts <run.csv>`: Craigslist and product pages by link, Facebook and OfferUp by screenshots. It uses the Anthropic API, so get Cy's OK first.
+2. **Live run of rows 22–40** through the site, scored with `npx tsx scripts/score.ts <run.csv>`: Craigslist and product pages by link, Facebook and OfferUp by screenshots. Cy approved it (API use included), and it's set as a one-time scheduled task, "Frameline live run: listing batch 2", running on Cy's computer at 6:50 pm Mountain on Nov 29 with automatic approval. Its results go to `data/listings/runs/2026-11-29-live-batch2.*`. If they aren't there, check that task's run.
 3. **Re-run Clerk batch B with the Nov 29 rules.** An unlabeled motor figure of 750 W or less now counts as rated, so Rad, Scott and Trek (rows 13–15) may leave "can't confirm".
 4. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Any listing works now; a Talaria gets the off-road answer.
 5. **The UI pass**, when Cy asks: rewrite the UI prompt using `docs/ui-references.md`, then run it in a terminal session on a branch.
