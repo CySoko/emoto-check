@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026, after merging main (with `final-ui`, PR #1) into `co-verified-2026-12-02` (Colorado verified).*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026: form-fixes session on main, then main merged into `co-verified-2026-12-02` (Colorado verified, PR #2).*
 
 ## Done
 
@@ -40,6 +40,8 @@
   - Pushed `final-ui`. Vercel building preview.
 - [x] **Dec 2 (Colorado verified):** Cy ruled the Dec 1 re-check counts for Colorado (his call; the final-ui session had recommended one more clean-room pass) and reviewed CO rulings 6–15 (in the draft's `rulings.reviewed_by_cy_2026_12_02`). The draft's new `verification` block marks Colorado verified by Cy on 2026-12-02; `coloradoFromDraft` reads it (test-first). `laws.json` rebuilt: 2 states, 1 verified. Chrome prompt 5 written for rulings 11 and 13.
 
+- [x] **Dec 2 (form-fixes, from a tester's session):** form asks for the link first, then a screenshot of the whole listing; "Choose file"; blinking caret in the screenshot box; images pasted into the link box go to screenshots; tall screenshots are sliced into readable parts instead of shrunk (the cause of a tester's full-Facebook-listing screenshot reading as unverified). Cy checked the preview; merged to `main`. 301 tests pass.
+
 ## Where work stopped
 
 `final-ui` merged to `main` (PR #1) and live. Colorado's sign-off is on `co-verified-2026-12-02` (PR #2), with main merged in; the only conflicts were in docs 5 and 6, combined by hand. Once PR #2 merges, the live Colorado answer page shows "Verified by Frameline · Dec 2, 2026"; California still says "Not verified yet."
@@ -58,6 +60,10 @@ The production build can't run in the sandbox (Google Fonts unreachable), so Ver
 8. Reported specs for the other 33 catalog models; catalog gaps for the next Clerk pass (Talaria Sting R MX4 weight only; Super73 S2, Elby S2, Ride1Up Revv 1 no watts or top speed; Arctic Leopard XE Pro S no off-road status; Sur-Ron Ultra Bee mixes three model years); re-run Clerk batch B with the Nov 29 rules.
 9. The scored after run on all listings (check 14); parent sessions 2 and 3 scored (check 15).
 10. The close, with a fresh Critic.
+
+## Open from form-fixes
+
+- Tester saw "Something went wrong" often with screenshot-only checks. That message is the AI step failing (`ai_unavailable`). Pull the Vercel function log ("check failed at …") from a failed check to find the cause.
 
 ## Questions for Cy
 

@@ -113,7 +113,7 @@ export async function runCheck(body: unknown, deps: PipelineDeps): Promise<Check
   if (age == null) return err(400, 'bad_input', "Enter your kid's age as a whole number from 0 to 25.");
 
   const images = parseImages(b.images);
-  if (images == null) return err(400, 'bad_input', 'Upload up to 4 screenshots (JPG, PNG or WebP).');
+  if (images == null) return err(400, 'bad_input', 'Upload up to 10 screenshots (JPG, PNG or WebP).');
 
   const bike = typeof b.bike === 'string' ? b.bike.trim() : '';
   if (!bike && !images.length) return err(400, 'bad_input', 'Paste a link, the listing text, or a brand and model, or upload screenshots.');
