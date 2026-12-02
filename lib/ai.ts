@@ -40,7 +40,7 @@ async function callStructured<T>(args: {
   schema: Record<string, unknown>;
   maxTokens: number;
 }): Promise<T> {
-  const msg = await getClient().messages.create({
+  const msg = await getClient().beta.messages.create({
     model: args.model,
     max_tokens: args.maxTokens,
     system: args.system,
