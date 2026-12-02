@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 1, 2026, after the ui-fix session.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 1, 2026 (evening), after the standing-note session.*
 
 ## Done
 
@@ -43,6 +43,8 @@ What the ui-fix branch changed:
 7. **Risk box.** `type-section`-size heading in red with a warning icon. One bullet per sentence. "From police and news reports, not the law." at the bottom.
 8. **Home intro copy.** Updated to spec: "Add the listing your kid sent you. You'll see what it legally is in your state, where they can ride it, and what to do next."
 
+9. **Standing note (Dec 1 evening, Cy's wording).** Every answer's footer note now opens with: "Frameline tells you what the law says and what this vehicle can actually do. What you do with that is your call. We're here to make sure it's an informed one." Copy only; 276 tests still pass.
+
 Also fixed on this branch: `lib/ai.ts` changed from `client.messages.create` to `client.beta.messages.create` (the structured-outputs beta header was missing, causing all AI calls to return "something went wrong").
 
 ## Next action
@@ -64,6 +66,8 @@ Also fixed on this branch: `lib/ai.ts` changed from `client.messages.create` to 
 
 ## Questions for Cy (carried forward)
 
+- **Row 10 (Nireeka Spectrx): a fit-for-a-kid line up front?** It scores right ("registration and a license") but Cy says the answer misses that it's a poor choice for a kid. The proposed amendment and its open questions (who makes the call, voice, check 8) are in `5_LEARNINGS.md` Dec 1. Rule on it at loop 1's close, or confirm a change to doc 3 now if it should be in the Dec 2 version.
+
 - **Row 35, a used Super73 S2.** Super73 says bikes paired with its app before Jan 1, 2025 can reach modes beyond Class 2, but never says how fast. Label it "ask the seller" (legal unless modified, as proposed) or "not an e-bike" under the Nov 29 ruling?
 - **The 19 proposed labels** (rows 22–40 of `data/listings/labels.csv`). Row 24 matters most: a Jasion "Electric Dirt Bike" with pedals, no plate or lights, and the seller says it tops 40 mph. The live answer was "registration and a license" with streets "Yes" once registered — right under its proposed over-the-cutoff label. If Cy calls it an off-road build, that answer is a wrong "legal."
 - **E-motos that nobody calls "off-road only."** Should a pedal-less e-moto with a dirt-bike build (no lights, no plate) get the off-highway answer from what the listing shows, or stay "can't confirm" with streets "No"? Covers 6 of the 9 "can't confirm" rows in batch 2.
@@ -75,7 +79,7 @@ Also fixed on this branch: `lib/ai.ts` changed from `client.messages.create` to 
 
 ## Cy's to-dos
 
-- **Review the Vercel preview** (laptop and phone) and say when to merge `ui-fix` → `main`.
+- **Review the Vercel preview** (laptop and phone), including the new standing note at the bottom of an answer, and say when to merge `ui-fix` → `main`.
 - Confirm or fix the 19 proposed labels (rows 22–40).
 - Close any tabs the Clerk left in Chrome.
 - The class writeup, demo video and deck, due with the Dec 2 presentation.

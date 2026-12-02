@@ -542,6 +542,10 @@ export default function VerdictCard({ data, ageRangeLabel }: { data: CheckOk; ag
                   Not verified yet: drafted with AI help, not yet checked by hand
                 </span>
               )}
+              <p className="type-secondary text-ink">
+                Frameline tells you what the law says and what this vehicle can actually do. What
+                you do with that is your call. We&rsquo;re here to make sure it&rsquo;s an informed one.
+              </p>
               <p className="type-secondary text-slate">
                 Assumes your kid has no motorcycle license or permit.
               </p>
