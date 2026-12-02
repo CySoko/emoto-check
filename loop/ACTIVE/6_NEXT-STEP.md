@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026: form-fixes session on main, then main merged into `co-verified-2026-12-02` (Colorado verified, PR #2).*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026: final-polish session. Branch `final-polish` pushed; waiting for Cy to review the Vercel preview and say when to merge.*
 
 ## Done
 
@@ -31,47 +31,38 @@
 - [x] **Dec 1 (ui-fix):** All 8 answer-page items from the Nov 29 spec fixed. Blue verdict block, two-column desktop layout, options box, enforcement, risk box. Standing note added. Fit-for-a-kid line built (check 8 widened with Cy's confirmation). 289 tests pass.
 - [x] **Dec 1 (fix):** `lib/ai.ts` changed to `client.beta.messages.create` — structured-outputs beta header was missing, causing all AI calls to return 503.
 - [x] **Dec 1 (merge):** both `ui-fix` and `law-recheck-2026-12-01` merged to `main` and pushed. Vercel deployed.
-- [x] **Dec 2 (final-ui session):**
-  - Synced to main (at "Merge law-recheck-2026-12-01"). Read loop docs 0–6.
-  - Confirmed Dec 1 rulings all in place. Sur-Ron Light Bee X off_road_only vs. not_legal label: not a real mismatch — both mean "no street." Label should be updated.
-  - Created `final-ui` off main. Merged `origin/ui-fix` (3 commits: standing note, fit-for-a-kid line, check 8 widened). Resolved conflicts: kept both `reported`/`best_read` (checks 16/17) and `fit_note` (check 8) in `CheckResponse` and `runCheck`.
-  - Rebalanced answer page (desktop): CSS grid, right col sticky (`lg:row-span-2 lg:sticky lg:top-6 lg:self-start`), dropdowns at row 2 col 1, full-width footer. Mobile order unchanged.
-  - 301 tests pass, TypeScript clean, replay 0 wrong "legal" verdicts.
-  - Pushed `final-ui`. Vercel building preview.
-- [x] **Dec 2 (Colorado verified):** Cy ruled the Dec 1 re-check counts for Colorado (his call; the final-ui session had recommended one more clean-room pass) and reviewed CO rulings 6–15 (in the draft's `rulings.reviewed_by_cy_2026_12_02`). The draft's new `verification` block marks Colorado verified by Cy on 2026-12-02; `coloradoFromDraft` reads it (test-first). `laws.json` rebuilt: 2 states, 1 verified. Chrome prompt 5 written for rulings 11 and 13.
-
-- [x] **Dec 2 (form-fixes, from a tester's session):** form asks for the link first, then a screenshot of the whole listing; "Choose file"; blinking caret in the screenshot box; images pasted into the link box go to screenshots; tall screenshots are sliced into readable parts instead of shrunk (the cause of a tester's full-Facebook-listing screenshot reading as unverified). Cy checked the preview; merged to `main`. 301 tests pass.
+- [x] **Dec 2 (final-ui):** Rebalanced answer page (desktop): CSS grid, right col sticky, dropdowns at row 2, full-width footer. 301 tests pass, replay 0 wrong "legal". Merged to main (PR #1).
+- [x] **Dec 2 (Colorado verified):** Cy ruled the Dec 1 re-check counts for Colorado. Draft's `verification` block marks Colorado verified by Cy on 2026-12-02. `laws.json` rebuilt: 2 states, 1 verified. Merged to main (PR #2).
+- [x] **Dec 2 (form-fixes):** form asks for link first, then screenshot; tall screenshots sliced; paste caret; images pasted into link box go to screenshots. Merged to main.
+- [x] **Dec 2 (API key):** `lib/ai.ts` reads `ANTHROPIC_API_KEY2` as fallback. Merged to main (PR #3).
+- [x] **Dec 2 (final-polish, this session):**
+  - Branch `final-polish` off main (at "Merge PR #3: read the API key from ANTHROPIC_API_KEY2").
+  - **Change 1:** paste-caret hidden by default (`opacity: 0`), visible only while the screenshot box has focus (`.group:focus .paste-caret`). Keeps the reduced-motion rule.
+  - **Change 2:** loading animation replaces the form panel while a check runs. Three bike silhouettes (e-moto, moto-style e-bike, pedal e-bike) cycle every 3 s on a scrolling dashed ground line. Four timed status steps (0 s / 3 s / 7 s / 10 s); the last step holds until the response arrives. On error, the form reappears with all inputs intact (hidden, not unmounted). `aria-live="polite"` on steps; `aria-hidden` on the stage; `prefers-reduced-motion` stops all animation. Timing line: "This can take up to 30 seconds."
+  - 302 tests pass. `npm run build` clean. Replay unchanged (wrong "legal" 0).
+  - Timed 4 checks on Vercel preview: Craigslist link 16–25 s, name only 15–17 s.
+  - Pushed `final-polish`. Vercel preview: `https://emoto-check-git-final-polish-soko11.vercel.app`
 
 ## Where work stopped
 
-`final-ui` merged to `main` (PR #1) and live. Colorado's sign-off is on `co-verified-2026-12-02` (PR #2), with main merged in; the only conflicts were in docs 5 and 6, combined by hand. Once PR #2 merges, the live Colorado answer page shows "Verified by Frameline · Dec 2, 2026"; California still says "Not verified yet."
-
-The production build can't run in the sandbox (Google Fonts unreachable), so Vercel's build is the build check.
+`final-polish` is pushed with 2 commits. The Vercel preview is live. Cy needs to review it and say when to merge to main.
 
 ## Next action
 
-1. **Merge PR #2 (`co-verified-2026-12-02`)** and confirm the Colorado badge live.
-2. **California and New Jersey to verified.** First build their whole entries from their drafts (check 1): today `build-laws.ts` takes only CA's off-highway part, and NJ isn't in `laws.json` despite the Dec 1 merge message. Then Cy answers the open law items below.
-3. **Run Chrome prompt 5** (Colorado rulings 11 and 13). For each DIRECT or CLOSE answer, Cy rules; the fact goes into the CO draft with its sentences, gets a fresh check, and Colorado's `verification` is re-signed. Until then those cells stay `missing`.
-4. Passed-but-not-started laws with start dates (check 4).
-5. Conditions on every row in every state (check 7).
-6. Age ranges with a split answer (check 9); helmets (check 10); listing instructions (check 11).
-7. Live run on rows 22, 23, 27, 28, 31 and 39 (the dirt-bike rows that need screenshots).
-8. Reported specs for the other 33 catalog models; catalog gaps for the next Clerk pass (Talaria Sting R MX4 weight only; Super73 S2, Elby S2, Ride1Up Revv 1 no watts or top speed; Arctic Leopard XE Pro S no off-road status; Sur-Ron Ultra Bee mixes three model years); re-run Clerk batch B with the Nov 29 rules.
-9. The scored after run on all listings (check 14); parent sessions 2 and 3 scored (check 15).
-10. The close, with a fresh Critic.
+1. **Cy reviews the `final-polish` preview** and says merge or fix.
+2. After merge: continue with the remaining loop 1 work (see Ahead below).
 
 ## Open from form-fixes
 
-- Tester saw "Something went wrong" often with screenshot-only checks. That message is the AI step failing (`ai_unavailable`). Pull the Vercel function log ("check failed at …") from a failed check to find the cause.
+- Tester saw "Something went wrong" often with screenshot-only checks. That message is the AI step failing (`ai_unavailable`). Pull the Vercel function log ("check failed at ...") from a failed check to find the cause.
 
 ## Questions for Cy
 
-- **Law items still open (California and New Jersey):** CA rulings 2–12 (proposed: ratify all, ruling 6 changed to "No state rule found; §§ 38503–38505 cover ATVs only"); CA eMoto age and helmet wording; CA SB 1167 as a pending change; NJ ruling 8 (`throttle_allowed: true` with the 28 mph note); NJ 39:3-13(d) official site or secondary copies; whether the Dec 1 re-check counts for CA and NJ. Colorado's items are answered (Dec 2). These can only mark a state verified after its full entry is built from its draft (next action 2).
+- **Law items still open (California and New Jersey):** CA rulings 2-12 (proposed: ratify all, ruling 6 changed to "No state rule found"); CA eMoto age and helmet wording; CA SB 1167 as a pending change; NJ ruling 8 (`throttle_allowed: true` with the 28 mph note); NJ 39:3-13(d) official site or secondary copies; whether the Dec 1 re-check counts for CA and NJ. Colorado's items are answered (Dec 2). These can only mark a state verified after its full entry is built from its draft.
 - **Sur-Ron Light Bee X label:** catalog has `off_road_only: true`, verdict is `off_road_only`, label says `not_legal`. Both mean "can't ride on the street." Should the label be updated to `off_road_only`?
 - **Check 8 vs. the second real-parent bar.** Check 8 is now widened (fit-for-a-kid line is first). Real-parent bar 2 needs parents to see both the legal takeaway and the real read. Does the real read now count as "coming first" for that bar, or does it still need to be visible before any dropdown?
 - **New Jersey's e-motos.** Ruling 1 maps pedal-less e-motos to motorcycle; check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before the NJ build step.
-- **The Clerk's open questions from batches C–E, left for later:** separate entries for model variants (Tuttio's Soleil01 trims, Talaria's Sting Pro MX, Sur-Ron's Ultra Bee R road version, Ride1Up's Revv1 DRT and EVO, Aventon's Sinch 2.5); a field for the maker's minimum rider age (Super73 and Lectric say 16+, Ride1Up 18+); how to store a lower-bound speed such as Ride1Up's "28+".
+- **The Clerk's open questions from batches C-E, left for later:** separate entries for model variants; a field for the maker's minimum rider age; how to store a lower-bound speed such as Ride1Up's "28+".
 
 ## Ahead (Part 2 of the plan)
 
@@ -84,13 +75,13 @@ The production build can't run in the sandbox (Google Fonts unreachable), so Ver
 
 ## Cy's to-dos
 
-- **Review the Vercel preview of `final-ui`** (1440px and 390px; try a not-legal answer and a plain "legal" answer). Say when to merge to main.
+- **Review the `final-polish` Vercel preview** and say when to merge.
 - **Answer the law items** (listed above) in one reply.
-- Close any tabs the Clerk left in Chrome. Batch C left one "New Tab" it couldn't confirm it had opened; the Nov 27 runs left one on surron.com, one on eridepro.com and one blank tab.
+- Close any tabs the Clerk left in Chrome.
 - The class writeup, demo video and deck, due with the Dec 2 presentation.
 - Authorize Google Drive in Claude Code (`/mcp`) so terminal sessions can read INBOX.
 - For one copy only: delete the LOOP MAP and North Star Google Docs in Drive, and LOOP-MAP.md and Loop Map.pdf in the Claude Project.
-- Optional: delete merged branches on GitHub (`loop-setup`, `loop-1-ship`, `listings-batch-2`, `batch-2`, `ui-fix`, `law-recheck-2026-12-01`).
+- Optional: delete merged branches on GitHub (`loop-setup`, `loop-1-ship`, `listings-batch-2`, `batch-2`, `ui-fix`, `law-recheck-2026-12-01`, `co-verified-2026-12-02`, `final-ui`, `form-fixes-2026-12-02`, `api-key-fallback`).
 
 ## Questions for interviews
 
