@@ -65,6 +65,8 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 
 ## Questions for Cy
 
+- **Reported specs in loop 1?** Proposed check 16 for doc 3: "For a model in the catalog, the answer shows what riders and reviewers report it really does (top speed, and power where reported), each with its source and labeled as reporting, beside the maker's numbers." Needs Cy's yes before doc 3 changes, and his call on whether it's before or after the Dec 2 demo.
+
 - ~~**Row 35, a used Super73 S2.**~~ Ruled Dec 1: option A. Super73 says bikes paired with its app before Jan 1, 2025 can reach modes beyond Class 2, but never says how fast. Label it "ask the seller" (legal unless modified, as proposed) or "not an e-bike" under the Nov 29 ruling?
 - **The Clerk's open questions from batches C to E, left for later:** separate entries for other versions (Tuttio's Soleil01 trims, Talaria's Sting Pro MX, Sur-Ron's Ultra Bee R road version, Ride1Up's Revv1 DRT and EVO, Aventon's Sinch 2.5); a field for the maker's minimum rider age (Super73 and Lectric say 16+, Ride1Up 18+); how to store a lower-bound speed such as Ride1Up's "28+".
 - **Check 8 vs. the second real-parent bar.** Check 8 puts everything but the verdict, next step and legal takeaway behind "show more," which would hide the real read that the bar "Tells the legal takeaway from the real read" needs parents to see. Which wins, or should the real read count as part of what comes first?
@@ -99,7 +101,6 @@ The labeled listing set lives in `data/listings/` (see its README): 40 listings 
 
 ## Later
 
-- A sourced `reported_speed` (what riders and reviews report), shown as reporting beside the maker's spec, never used by the classifier (Cy, Dec 1)
 
 - Police mode
 - Kid-already-rides and something-happened moments
