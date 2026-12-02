@@ -81,10 +81,23 @@ test('Colorado: every true or unknown where-to-ride cell carries a condition', (
 
 test('Colorado: built from its draft, passes the validator, keeps loop 0 reporting', () => {
   expect(co.drafted_from).toBe('data/law-drafts/CO-2026-11-27.json');
-  expect(co.verified).toBe(false);
   expect(validateLaws([co]).errors).toEqual([]);
   expect(co.enforcement_notes.length).toBe(loop0('CO').enforcement_notes.length);
   expect(co.pending_changes?.some((c) => c.starts === '2027-01-01')).toBe(true);
+});
+
+// Constitution, "What verified means": verified only once the draft records Cy's sign-off.
+test('Colorado: verified comes only from the sign-off recorded in its draft', () => {
+  expect(co.verified).toBe(true);
+  expect(co.verified_by).toBe('Cy');
+  expect(co.verified_date).toBe('2026-12-02');
+  const unsigned = structuredClone(coDraft) as Record<string, unknown>;
+  delete unsigned.verification;
+  const u = coloradoFromDraft(unsigned, loop0('CO'));
+  expect([u.verified, u.verified_date, u.verified_by]).toEqual([false, null, null]);
+  const partial = structuredClone(coDraft) as Record<string, unknown>;
+  partial.verification = { verified: true, date: '2026-12-02' }; // no "by": not a sign-off
+  expect(coloradoFromDraft(partial, loop0('CO')).verified).toBe(false);
 });
 
 test('California off-highway slice: eMoto from Veh. Code § 436.1, no streets, OHV ID for public land', () => {

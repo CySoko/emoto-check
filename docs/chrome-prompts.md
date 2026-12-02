@@ -200,3 +200,54 @@ One JSON array, one object per model, where every F is {"value": ..., "url": "",
 
 After the JSON, list in plain words anything you weren't sure about, and anywhere two of the maker's own pages disagree.
 ```
+
+## Prompt 5: find the official sentence for one rule (Colorado bike lanes and paths, Dec 2)
+
+Written Dec 2, 2026, for Colorado rulings 11 and 13. Cy believes the answers; the job is to find the sentence or report that there isn't one. Reuse it for another rule by changing the questions and the "where to look" list. A result graded DIRECT or CLOSE can become a fact once Cy rules on it; anything weaker stays `missing`.
+
+```
+You're researching Colorado law for Frameline, a site that tells parents whether an electric bike or e-moto is legal for their kid. Cy, who runs Frameline, believes the answers below are true. Your job is to find the exact official sentence that proves each one, or to report honestly that there isn't one. Don't bend a sentence to fit. A clear "not found" is a useful answer.
+
+Today is December 2, 2026. Only law in force today counts.
+
+THE QUESTIONS
+Q1. Is it illegal to ride a motorcycle (or any motor vehicle) in a bicycle lane in Colorado?
+Q2. Can class 1, 2 or 3 electric bikes ride in a bicycle lane in Colorado? (Colorado's term is "electrical assisted bicycle.")
+Q3. Is it illegal to ride a low-power scooter (Colorado's moped-type category) on a bike path or pedestrian path in Colorado?
+Q4 (bonus). Is it illegal to ride a motorcycle on a bike path or pedestrian path in Colorado?
+
+WHAT WE ALREADY HAVE (don't stop at this; find something stronger)
+C.R.S. 42-1-102(10.3): "Bicycle lane" means a portion of the roadway that has been designated by striping, signage, or pavement markings for the exclusive use of bicyclists and other authorized users of bicycle lanes. This only shows that bike lanes are for "authorized users." It doesn't say who those users are.
+
+WHERE TO LOOK
+- Colorado Revised Statutes, Title 42: the free LexisNexis access linked from leg.colorado.gov (Cy already accepted its terms). Start with 42-4-1007, 42-4-714, 42-4-1412, 42-4-109, 42-4-111, 42-4-1503, 42-4-117 and the definitions in 42-1-102 (look for "bike path," "bike or pedestrian path," "authorized user").
+- leg.colorado.gov bill texts and summaries (for example HB19-1221 and SB20-061).
+- dmv.colorado.gov pages and the official Colorado motorcycle operator manual.
+- codot.gov, including the Model Traffic Code (only as a lead: it's a model for towns, not state law).
+You can use Justia, FindLaw, public.law, city, county or sheriff pages to find section numbers. Never cite them. Always open the official page and quote from there.
+
+Watch for near-misses. For example, 42-4-117(3) bans EPAMDs (Segway-type devices) from bike and pedestrian paths. That's a different vehicle, so it doesn't answer Q3. Report a near-miss like that as context, not as the answer.
+
+HOW TO GRADE EACH ANSWER
+- DIRECT: one official sentence says it outright.
+- CLOSE: two or three official sentences that together leave no reasonable room. For example, a sentence limiting bike lanes to named users, plus one showing motorcycles aren't among them.
+- INFERENCE: you need an assumption the sentences don't state. Say what the assumption is.
+- NOT FOUND: say what you searched.
+Also report any official sentence that points the other way, such as a local option ("a local authority may...") or an exception.
+
+RULES
+Quotes must be word for word, copied from the page. Read only: don't sign in, submit anything or accept new terms. If a page won't load, say so and move on.
+
+OUTPUT
+First, one JSON block:
+{"state": "CO", "searched_on": "2026-12-02", "answers": [
+  {"question": "Q1", "grade": "DIRECT|CLOSE|INFERENCE|NOT FOUND",
+   "proposed_value": "prohibited | allowed | allowed_unless_locally_prohibited | prohibited_unless_locally_permitted | not found",
+   "quotes": [{"quote": "...", "url": "...", "section": "C.R.S. ..."}],
+   "why": "one line on how the quotes prove the value",
+   "assumption": "only for INFERENCE",
+   "against": [{"quote": "...", "url": "...", "section": "..."}],
+   "searched": ["sections and pages you checked"]}
+]}
+Then, in plain words, for each question: what you found, how sure you are, and anything Cy should know before ruling.
+```
