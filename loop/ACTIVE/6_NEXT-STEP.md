@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Nov 29, 2026, evening, after the live run of listing batch 2.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 1, 2026, evening, after the law re-check.*
 
 ## Done
 
@@ -28,7 +28,12 @@
   - **All of it merged to `main` and live.** 273 tests pass.
 - [x] **Nov 29 (live run):** listing batch 2 went through the live site, 18 of 19 rows (row 36 had sold). Links went in as links; Facebook and OfferUp listings went in as screenshots through the form. Against the proposed labels: wrong "legal" 0, machine class 8 of 18, mislabeled caught 3 of 5, "can't confirm" 9 of 18. Details: `data/listings/runs/2026-11-29-live-batch2.md`. Data and docs only; no code changed.
 
+- [x] **Dec 1 (law re-check):** the Nov 27 re-checks ran for Colorado, California and New Jersey. Results and proposals: `data/law-drafts/RECHECK-2026-12-01.md`. The drafts haven't been edited, and no state is marked verified yet.
+
 ## Where work stopped
+
+**Law (Dec 1):** every re-check passed, except New Jersey 39:3-13(d), which is confirmed only in secondary copies. What's left to mark the three states verified is Cy's: the rulings listed at the end of `RECHECK-2026-12-01.md`, then apply them to the drafts and rebuild `data/laws.json`.
+
 
 Everything is on `main`; there is no unmerged branch. The 19 new labels (rows 22–40 of `data/listings/labels.csv`) have status "proposed" and count once Cy confirms them.
 
@@ -41,6 +46,7 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 
 ## Next action
 
+0. **Cy rules on the law items** at the end of `data/law-drafts/RECHECK-2026-12-01.md`: CO rulings 6–15; CA rulings 2–12, eMoto age and helmet, and SB 1167's moped permit change; NJ ruling 8 and 39:3-13(d); and whether this session counts as the fresh re-check. Then write the rulings into the drafts, mark them verified and run `npm run build-laws`.
 1. **Cy checks the 19 proposed labels**, rows 22–40 of `data/listings/labels.csv`. Row 35 needs his ruling (below). Row 24 matters most now. It's a Jasion "Electric Dirt Bike" with pedals and no plate or lights, and the seller says it tops 40 mph. The live answer, "registration and a license" with streets "Yes" once registered, is right under its proposed over-the-cutoff label. If Cy calls it an off-road build, that answer is a wrong "legal."
 2. **Cy rules on e-motos that nobody calls "off-road only."** This is the live run's biggest gap. The labels follow his Nov 27 ruling: a pedal-less e-moto built for off-road use is an off-highway vehicle. The classifier gives that answer only when a maker, dealer or seller says "off-road only." The question: should such a bike get the off-highway answer from what the listing shows (dirt-bike build, no lights or plate), or stay "can't confirm" with streets "No"? It covers 6 of the 9 "can't confirm" rows. Any change is made test-first and re-run live.
 3. **Catalog gaps the run found**, for the next Clerk pass (with batch B below):
@@ -59,7 +65,7 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 - **The Clerk's open questions from batches C to E, left for later:** separate entries for other versions (Tuttio's Soleil01 trims, Talaria's Sting Pro MX, Sur-Ron's Ultra Bee R road version, Ride1Up's Revv1 DRT and EVO, Aventon's Sinch 2.5); a field for the maker's minimum rider age (Super73 and Lectric say 16+, Ride1Up 18+); how to store a lower-bound speed such as Ride1Up's "28+".
 - **Check 8 vs. the second real-parent bar.** Check 8 puts everything but the verdict, next step and legal takeaway behind "show more," which would hide the real read that the bar "Tells the legal takeaway from the real read" needs parents to see. Which wins, or should the real read count as part of what comes first?
 - **New Jersey's e-motos.** Ruling 1 in the New Jersey draft maps pedal-less e-motos to motorcycle; check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before Task 9.
-- **Before any state is marked verified:** the re-checks in `5_LEARNINGS.md` (Nov 27), and your review of the rulings you delegated (Colorado 6–15, California 2–12).
+- **Before any state is marked verified:** the re-checks are done (Dec 1). What's left is your rulings, listed at the end of `data/law-drafts/RECHECK-2026-12-01.md`.
 - Session 1's open questions are in `5_LEARNINGS.md`.
 
 ## Ahead (Part 2 of the plan)
