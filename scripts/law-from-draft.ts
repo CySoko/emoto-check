@@ -165,12 +165,16 @@ export function coloradoFromDraft(draftIn: unknown, loop0: StateLaw): StateLaw {
     quotes: toQuotes(p.sources as Src[]),
   }));
 
+  // Constitution, "What verified means": only Cy's sign-off, recorded in the draft, marks a state verified.
+  const v = (draft.verification ?? {}) as Obj;
+  const signedOff = v.verified === true && typeof v.date === 'string' && typeof v.by === 'string' && v.by.trim() !== '';
+
   return {
     state: 'CO',
     state_name: 'Colorado',
-    verified: false,
-    verified_date: null,
-    verified_by: null,
+    verified: signedOff,
+    verified_date: signedOff ? String(v.date) : null,
+    verified_by: signedOff ? String(v.by) : null,
     drafted_from: CO_DRAFT,
     law_as_of: String(draft.law_as_of),
     ebike_classes,

@@ -2,9 +2,9 @@
   {
     "state": "CO",
     "state_name": "Colorado",
-    "verified": false,
-    "verified_date": null,
-    "verified_by": null,
+    "verified": true,
+    "verified_date": "2026-12-02",
+    "verified_by": "Cy",
     "drafted_from": "data/law-drafts/CO-2026-11-27.json",
     "law_as_of": "2026-11-26",
     "ebike_classes": [

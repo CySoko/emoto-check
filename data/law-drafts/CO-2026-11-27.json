@@ -1668,8 +1668,27 @@
       "14. All five category mappings confirmed, including low-power scooter as Frameline's moped.",
       "15. Added: HB24-1021 reenactment date, HB26-1079 emancipated-minor exception, kei-vehicle 2028 applicability note."
     ],
-    "needs_recheck": [
-      "Five new quotes added in this revision: C.R.S. 42-1-102(28.8)(a)(II), (28.8)(a)(III), (28.8)(b), (103.5)(c), and the HB26-1079 summary line. All five were read on their pages during the check, but not run through the quote checker."
-    ]
+    "needs_recheck": [],
+    "reviewed_by_cy_2026_12_02": {
+      "recheck_counts": "Cy ruled that the Dec 1 re-check (data/law-drafts/RECHECK-2026-12-01.md) counts as the fresh-session re-check for Colorado, although it read loop docs 5 and 6 first. All five quotes in needs_recheck were found word for word on the official pages.",
+      "delegated_rulings": [
+        "6. Ratified.",
+        "7. Ratified: today's DMV conditions now, HB24-1021's conditions from 2027-01-01 (shown as a pending change, not as today's rule).",
+        "8. Ratified.",
+        "9. Ratified.",
+        "10. Ratified, with Cy's addition: the seller disclosure label is required wording, and when the label isn't good enough to go by, Frameline says so. (The UI part is under Later in 6_NEXT-STEP.md.)",
+        "11. E-bike bike lanes stay null (missing) until sourced. Cy's view: anything above class 3 is illegal in bike lanes. A Chrome search for the official sentence is out (docs/chrome-prompts.md, prompt 5).",
+        "12. Ratified: throttle false for class 1 and 3, as the statute defines them. Cy's note: many bikes sold as class 1 or 3 do have a throttle; under Colorado law that makes them class 2 (20 mph) or not an e-bike (28 mph). The verdict explains why (lib/classifier.ts).",
+        "13. Low-power scooter bike paths and motorcycle bike lanes/paths stay null (missing) until sourced. Cy's view: scooters are illegal on bike paths and motorcycles in bike lanes. Same Chrome search as 11.",
+        "14. Ratified. Low-power scooter is Frameline's moped class.",
+        "15. Ratified."
+      ]
+    }
+  },
+  "verification": {
+    "verified": true,
+    "date": "2026-12-02",
+    "by": "Cy",
+    "basis": "Independent check 2026-11-26 (all 97 quotes found); Dec 1 re-check of the five added quotes passed; Cy ruled on rulings 1-5 (Nov 27) and reviewed 6-15 (Dec 2)."
   }
 }

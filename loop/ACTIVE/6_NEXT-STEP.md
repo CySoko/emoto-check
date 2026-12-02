@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026, form-fixes session.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026: form-fixes session on main, then main merged into `co-verified-2026-12-02` (Colorado verified, PR #2).*
 
 ## Done
 
@@ -38,41 +38,26 @@
   - Rebalanced answer page (desktop): CSS grid, right col sticky (`lg:row-span-2 lg:sticky lg:top-6 lg:self-start`), dropdowns at row 2 col 1, full-width footer. Mobile order unchanged.
   - 301 tests pass, TypeScript clean, replay 0 wrong "legal" verdicts.
   - Pushed `final-ui`. Vercel building preview.
+- [x] **Dec 2 (Colorado verified):** Cy ruled the Dec 1 re-check counts for Colorado (his call; the final-ui session had recommended one more clean-room pass) and reviewed CO rulings 6–15 (in the draft's `rulings.reviewed_by_cy_2026_12_02`). The draft's new `verification` block marks Colorado verified by Cy on 2026-12-02; `coloradoFromDraft` reads it (test-first). `laws.json` rebuilt: 2 states, 1 verified. Chrome prompt 5 written for rulings 11 and 13.
 
 - [x] **Dec 2 (form-fixes, from a tester's session):** form asks for the link first, then a screenshot of the whole listing; "Choose file"; blinking caret in the screenshot box; images pasted into the link box go to screenshots; tall screenshots are sliced into readable parts instead of shrunk (the cause of a tester's full-Facebook-listing screenshot reading as unverified). Cy checked the preview; merged to `main`. 301 tests pass.
 
 ## Where work stopped
 
-`final-ui` pushed to origin. Vercel is building the preview.
+`final-ui` merged to `main` (PR #1) and live. Colorado's sign-off is on `co-verified-2026-12-02` (PR #2), with main merged in; the only conflicts were in docs 5 and 6, combined by hand. Once PR #2 merges, the live Colorado answer page shows "Verified by Frameline · Dec 2, 2026"; California still says "Not verified yet."
 
-Replay of rows 1–21 (the only automated replay; rows 22–40 need a live run):
-
-| Bar | Target | Result |
-|---|---|---|
-| Wrong "legal" verdicts | 0 | **0** ✅ |
-| Correct machine class | 95%+ | 13 of 21 (62%) — existing gap, not new |
-| Mislabeled listings caught | 95%+ | 6 of 7 (86%) — existing gap |
-| "Can't confirm" | 12% or less | 33% — existing gap |
-
-No new wrong "legal" verdicts introduced.
-
-Law items listed in this session for Cy's ruling (see below). No state marked verified, no `build-laws` run.
+The production build can't run in the sandbox (Google Fonts unreachable), so Vercel's build is the build check.
 
 ## Next action
 
-**Cy reviews the Vercel preview of `final-ui`** (laptop at 1440px and phone at 390px, with a not-legal answer and a plain "legal" answer), then says yes or no to merge.
-
-**Cy answers the law items** (listed in this session's output). Once answered:
-1. Write the rulings into `data/law-drafts/` (CO 6–15, CA 2–12 + eMoto wording + SB 1167 pending change, NJ ruling 8 + decision on 39:3-13(d)).
-2. Run one more clean-room re-check for each state (fresh session, no loop docs, only the draft and the statute pages).
-3. Mark the states verified in `data/laws.json` and run `npm run build-laws`.
-
-After verification:
-4. CA and NJ built from their checked drafts (check 1); NJ added to the form.
-5. Passed-but-not-started laws with start dates (check 4).
-6. Conditions on every row in every state (check 7); show more (check 8, resolved by ui-fix).
-7. Age ranges with a split answer (check 9); helmets (check 10); listing instructions (check 11).
-8. Live run on rows 22, 23, 27, 28, 31 and 39 (the dirt-bike rows that need screenshots).
+1. **Merge PR #2 (`co-verified-2026-12-02`)** and confirm the Colorado badge live.
+2. **California and New Jersey to verified.** First build their whole entries from their drafts (check 1): today `build-laws.ts` takes only CA's off-highway part, and NJ isn't in `laws.json` despite the Dec 1 merge message. Then Cy answers the open law items below.
+3. **Run Chrome prompt 5** (Colorado rulings 11 and 13). For each DIRECT or CLOSE answer, Cy rules; the fact goes into the CO draft with its sentences, gets a fresh check, and Colorado's `verification` is re-signed. Until then those cells stay `missing`.
+4. Passed-but-not-started laws with start dates (check 4).
+5. Conditions on every row in every state (check 7).
+6. Age ranges with a split answer (check 9); helmets (check 10); listing instructions (check 11).
+7. Live run on rows 22, 23, 27, 28, 31 and 39 (the dirt-bike rows that need screenshots).
+8. Reported specs for the other 33 catalog models; catalog gaps for the next Clerk pass (Talaria Sting R MX4 weight only; Super73 S2, Elby S2, Ride1Up Revv 1 no watts or top speed; Arctic Leopard XE Pro S no off-road status; Sur-Ron Ultra Bee mixes three model years); re-run Clerk batch B with the Nov 29 rules.
 9. The scored after run on all listings (check 14); parent sessions 2 and 3 scored (check 15).
 10. The close, with a fresh Critic.
 
@@ -82,14 +67,7 @@ After verification:
 
 ## Questions for Cy
 
-- **Law items (answered in one reply):**
-  - CO rulings 6–15: proposed answer is ratify all 10. Do you?
-  - CA rulings 2–12: proposed ratify all, except ruling 6 — change "unknown" to "No state rule found; §§ 38503–38505 cover ATVs only." Do you agree?
-  - CA eMoto age and helmet: use "No state rule found; §§ 38503–38505 cover ATVs only. Parks and land managers may set their own." Yes or no?
-  - CA SB 1167: add as a pending change (moped requires motorcycle permit from Jan 1, 2027). Yes or no?
-  - NJ ruling 8: accept `throttle_allowed: true` with the note "a throttle doesn't change the category; over 28 mph on motor power it isn't a motorized bicycle." Yes or no?
-  - NJ 39:3-13(d): accept Justia 2023 + MVC manual as sufficient for this secondary fact, or require the official site? (Recommendation: require the official site for a full pass; accept secondary sources only if you're comfortable with the residual risk on this one fact, which doesn't directly drive a verdict.)
-  - Does the Dec 1 re-check count? (Recommendation: no — it read loop docs 5 and 6 first. One more clean-room pass needed per the Constitution.)
+- **Law items still open (California and New Jersey):** CA rulings 2–12 (proposed: ratify all, ruling 6 changed to "No state rule found; §§ 38503–38505 cover ATVs only"); CA eMoto age and helmet wording; CA SB 1167 as a pending change; NJ ruling 8 (`throttle_allowed: true` with the 28 mph note); NJ 39:3-13(d) official site or secondary copies; whether the Dec 1 re-check counts for CA and NJ. Colorado's items are answered (Dec 2). These can only mark a state verified after its full entry is built from its draft (next action 2).
 - **Sur-Ron Light Bee X label:** catalog has `off_road_only: true`, verdict is `off_road_only`, label says `not_legal`. Both mean "can't ride on the street." Should the label be updated to `off_road_only`?
 - **Check 8 vs. the second real-parent bar.** Check 8 is now widened (fit-for-a-kid line is first). Real-parent bar 2 needs parents to see both the legal takeaway and the real read. Does the real read now count as "coming first" for that bar, or does it still need to be visible before any dropdown?
 - **New Jersey's e-motos.** Ruling 1 maps pedal-less e-motos to motorcycle; check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before the NJ build step.
@@ -142,3 +120,5 @@ The labeled listing set lives in `data/listings/` (see its README): 40 listings 
 - Whether a low-power scooter or moped answer should check "designed primarily for use on the roadways"
 - A maker that states Class 1 means no throttle (REI's Generation e1.1)
 - EBOX and other rolling-chassis bikes: identify the motor kit from the listing
+- Dec 2 (Cy, ruling 10): when the seller's required disclosure label isn't good enough to go by, the answer page says so
+- Dec 2 (Cy, ruling 14): call Colorado's low-power scooter "Frameline's moped class" on the page (today's wording is "moped / low-power scooter")
