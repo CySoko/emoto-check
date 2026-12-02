@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 1, 2026, evening, after the law re-check.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 1, 2026, about 10 pm, after building checks 16 and 17.*
 
 ## Done
 
@@ -30,6 +30,7 @@
 
 - [x] **Dec 1 (labels):** Cy confirmed rows 22–40 (row 35: option A). Every label in the set is now confirmed (check 13).
 - [x] **Dec 1 (dirt-bike ruling, on branch `law-recheck-2026-12-01`, not merged):** a pedal-less e-moto built like a dirt bike gets "Off-road only" even when nobody says so. Tests pass; not yet run on real listings.
+- [x] **Dec 1 (checks 16 and 17, on branch `law-recheck-2026-12-01`, not merged):** reported specs for 9 catalog models and Frameline's best read for an over-the-cutoff pedal bike in CO, CA and NJ, every quote checked on its page. 285 tests pass.
 - [x] **Dec 1 (law re-check):** the Nov 27 re-checks ran for Colorado, California and New Jersey. Results and proposals: `data/law-drafts/RECHECK-2026-12-01.md`. The drafts haven't been edited, and no state is marked verified yet.
 
 ## Where work stopped
@@ -48,8 +49,8 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 
 ## Next action
 
-0a. **Merge branch `law-recheck-2026-12-01`, then run rows 22, 23, 27, 28, 31 and 39 live** to see the dirt-bike change on real listings. Live runs need the API key, so they go through the deployed site or Cy's machine.
-0b. **Cy picks how the over-the-cutoff real read is sourced** (5_LEARNINGS, Dec 1).
+0a. **Push and merge branch `law-recheck-2026-12-01` (Cy's OK), check the Vercel build, then run rows 22, 23, 27, 28, 31 and 39 live, plus one over-the-cutoff pedal bike (row 32, 36 or 37) to see the best read** to see the dirt-bike change on real listings. Live runs need the API key, so they go through the deployed site or Cy's machine.
+0b. **Reported specs for the other 33 catalog models**, from reviews that tested the bike (5_LEARNINGS, Dec 1).
 0. **Cy rules on the law items** at the end of `data/law-drafts/RECHECK-2026-12-01.md`: CO rulings 6–15; CA rulings 2–12, eMoto age and helmet, and SB 1167's moped permit change; NJ ruling 8 and 39:3-13(d); and whether this session counts as the fresh re-check. Then write the rulings into the drafts, mark them verified and run `npm run build-laws`.
 1. ~~Cy checks the 19 proposed labels~~ (done Dec 1). Old note:, rows 22–40 of `data/listings/labels.csv`. Row 35 needs his ruling (below). Row 24 matters most now. It's a Jasion "Electric Dirt Bike" with pedals and no plate or lights, and the seller says it tops 40 mph. The live answer, "registration and a license" with streets "Yes" once registered, is right under its proposed over-the-cutoff label. If Cy calls it an off-road build, that answer is a wrong "legal."
 2. ~~Cy rules on e-motos that nobody calls "off-road only."~~ (ruled Dec 1: dirt-bike build means off-road only). Old note: This is the live run's biggest gap. The labels follow his Nov 27 ruling: a pedal-less e-moto built for off-road use is an off-highway vehicle. The classifier gives that answer only when a maker, dealer or seller says "off-road only." The question: should such a bike get the off-highway answer from what the listing shows (dirt-bike build, no lights or plate), or stay "can't confirm" with streets "No"? It covers 6 of the 9 "can't confirm" rows. Any change is made test-first and re-run live.
@@ -65,7 +66,7 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 
 ## Questions for Cy
 
-- **Reported specs in loop 1?** Proposed check 16 for doc 3: "For a model in the catalog, the answer shows what riders and reviewers report it really does (top speed, and power where reported), each with its source and labeled as reporting, beside the maker's numbers." Needs Cy's yes before doc 3 changes, and his call on whether it's before or after the Dec 2 demo.
+- ~~**Reported specs in loop 1?**~~ Yes (Cy, Dec 1): built now as check 16, plus check 17 for the best read. Old note: Proposed check 16 for doc 3: "For a model in the catalog, the answer shows what riders and reviewers report it really does (top speed, and power where reported), each with its source and labeled as reporting, beside the maker's numbers." Needs Cy's yes before doc 3 changes, and his call on whether it's before or after the Dec 2 demo.
 
 - ~~**Row 35, a used Super73 S2.**~~ Ruled Dec 1: option A. Super73 says bikes paired with its app before Jan 1, 2025 can reach modes beyond Class 2, but never says how fast. Label it "ask the seller" (legal unless modified, as proposed) or "not an e-bike" under the Nov 29 ruling?
 - **The Clerk's open questions from batches C to E, left for later:** separate entries for other versions (Tuttio's Soleil01 trims, Talaria's Sting Pro MX, Sur-Ron's Ultra Bee R road version, Ride1Up's Revv1 DRT and EVO, Aventon's Sinch 2.5); a field for the maker's minimum rider age (Super73 and Lectric say 16+, Ride1Up 18+); how to store a lower-bound speed such as Ride1Up's "28+".
