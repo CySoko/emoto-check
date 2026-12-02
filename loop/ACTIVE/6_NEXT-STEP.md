@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026, final-ui session.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026, form-fixes session.*
 
 ## Done
 
@@ -39,6 +39,8 @@
   - 301 tests pass, TypeScript clean, replay 0 wrong "legal" verdicts.
   - Pushed `final-ui`. Vercel building preview.
 
+- [x] **Dec 2 (form-fixes, from a tester's session):** form asks for the link first, then a screenshot of the whole listing; "Choose file"; blinking caret in the screenshot box; images pasted into the link box go to screenshots; tall screenshots are sliced into readable parts instead of shrunk (the cause of a tester's full-Facebook-listing screenshot reading as unverified). Cy checked the preview; merged to `main`. 301 tests pass.
+
 ## Where work stopped
 
 `final-ui` pushed to origin. Vercel is building the preview.
@@ -73,6 +75,10 @@ After verification:
 8. Live run on rows 22, 23, 27, 28, 31 and 39 (the dirt-bike rows that need screenshots).
 9. The scored after run on all listings (check 14); parent sessions 2 and 3 scored (check 15).
 10. The close, with a fresh Critic.
+
+## Open from form-fixes
+
+- Tester saw "Something went wrong" often with screenshot-only checks. That message is the AI step failing (`ai_unavailable`). Pull the Vercel function log ("check failed at …") from a failed check to find the cause.
 
 ## Questions for Cy
 
