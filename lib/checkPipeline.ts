@@ -3,12 +3,15 @@ import { classify } from './classifier';
 import { explain, type AiWrite } from './verdictWriter';
 import { nextStep, type NextStep } from './nextStep';
 import type { ImageInput, ReaderInput, ReadResult } from './bikeReader';
+import { bestReadFor, reportedFor, type BestRead, type BestReads, type ReportedEntry, type ReportedSpec } from './reporting';
 import type { BikeSpecs, ClassifierResult, Explanation, StateLaw } from './types';
 
 export interface PipelineDeps {
   read: (input: ReaderInput) => Promise<ReadResult>;
   write: AiWrite;
   laws: StateLaw[];
+  reported?: ReportedEntry[]; // what riders and reviewers report (check 16)
+  bestReads?: BestReads; // Frameline's best read per state (check 17)
   onError?: (stage: 'read' | 'write', e: unknown) => void;
 }
 
@@ -22,6 +25,8 @@ export type CheckResponse =
         result: ClassifierResult;
         explanation: Explanation;
         next_step: NextStep | null; // written by code from the law entry (check 5)
+        reported: ReportedSpec[]; // reporting, not the maker's spec; never read by the classifier
+        best_read: BestRead | null; // Frameline's best read, from state reporting, for a pedal bike over the cutoff
         fallback: boolean;
         law: {
           state: string;
@@ -144,6 +149,8 @@ export async function runCheck(body: unknown, deps: PipelineDeps): Promise<Check
       result,
       ...explained,
       next_step: nextStep(result, law, age),
+      reported: reportedFor(read.specs.model, deps.reported ?? []),
+      best_read: bestReadFor(law.state, read.specs, result, deps.bestReads ?? {}),
       law: {
         state: law.state,
         state_name: law.state_name,

@@ -4,6 +4,9 @@ import { fetchPageText } from '@/lib/pageText';
 import { extractSpecs, writeExplanation } from '@/lib/ai';
 import laws from '@/data/laws.json';
 import catalog from '@/data/catalog.json';
+import reported from '@/data/reported-specs.json';
+import bestReads from '@/data/best-read.json';
+import type { BestReads, ReportedEntry } from '@/lib/reporting';
 import type { CatalogEntry, StateLaw } from '@/lib/types';
 import { clientKey, createRateLimiter } from '@/lib/rateLimit';
 
@@ -30,6 +33,8 @@ export async function POST(request: Request) {
     read: (input) => readBike(input, { extract: extractSpecs, fetchText: fetchPageText, catalog: catalog as CatalogEntry[] }),
     write: writeExplanation,
     laws: laws as StateLaw[],
+    reported: reported as ReportedEntry[],
+    bestReads: bestReads as unknown as BestReads,
     onError: (stage, e) => console.error(`check failed at ${stage}:`, e),
   });
   return Response.json(res.body, { status: res.status });

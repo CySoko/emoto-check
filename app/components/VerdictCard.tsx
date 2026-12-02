@@ -58,6 +58,8 @@ function splitBullets(text: string): string[] {
 
 export default function VerdictCard({ data }: { data: CheckOk }) {
   const { specs, result, explanation, law, next_step } = data;
+  const reported = data.reported ?? [];
+  const bestRead = data.best_read ?? null;
   const v = result.verdict;
   const speedGap =
     specs.max_speed_mph != null && specs.advertised_speed_mph != null && specs.max_speed_mph > specs.advertised_speed_mph
@@ -90,6 +92,24 @@ export default function VerdictCard({ data }: { data: CheckOk }) {
           </p>
         )}
         <p className="type-secondary mt-1 opacity-70">The law goes by what the bike can do, not what the sticker says.</p>
+
+        {/* Reported by riders and reviewers (check 16): reporting, beside the maker's numbers */}
+        {reported.length > 0 && (
+          <div className="mt-4 rounded-[14px] bg-white/10 px-4 py-3">
+            <p className="type-secondary font-semibold opacity-90">What reviewers report it really does</p>
+            <ul className="mt-1 space-y-1">
+              {reported.map((r) => (
+                <li key={r.url} className="type-body">
+                  {r.summary}{' '}
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="type-secondary underline opacity-80">
+                    ({r.source}{r.date ? `, ${r.date.slice(0, 4)}` : ''})
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-1 type-secondary opacity-70">Reporting, not the maker&rsquo;s spec. The legal answer goes by the maker&rsquo;s numbers and the law.</p>
+          </div>
+        )}
 
         {/* Verified badge */}
         {law.verified && (
@@ -189,6 +209,22 @@ export default function VerdictCard({ data }: { data: CheckOk }) {
               <h3 className="type-section text-ink">What&rsquo;s actually happening?</h3>
               <p className="mt-1 type-secondary text-slate">From news and police reports. Reporting, not law.</p>
               <p className="mt-2 type-body text-ink">{explanation.enforcement}</p>
+              {bestRead && (
+                <div className="mt-3 rounded-[14px] border border-dashed border-slate px-4 py-3">
+                  <p className="type-secondary font-semibold text-ink">Frameline&rsquo;s best read</p>
+                  <p className="type-secondary text-slate">Our read of the reporting in {law.state_name}. Not law, and not a promise.</p>
+                  <p className="mt-2 type-body text-ink">{bestRead.text}</p>
+                  <ul className="mt-2 space-y-1">
+                    {bestRead.sources.map((s) => (
+                      <li key={s.url} className="type-secondary">
+                        <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-slate">
+                          {s.source}{s.date ? `, ${s.date.slice(0, 7)}` : ''}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </section>
 
             {/* 7. Red risk box */}

@@ -164,3 +164,10 @@ CLAUDE.md
 
 - **States to hand-verify:** Colorado, New Jersey, California (decided Nov 3).
 - **Final product name.** Not needed for building; needed before the presentation.
+
+## Reporting beside the answer (added Dec 1, 2026; doc 3 checks 16 and 17)
+
+- `data/reported-specs.json`: what reviewers and riders report a catalog model really does (top speed, with the condition, such as "once unlocked"). Each report keeps its exact sentence, link, outlet and the day the sentence was found on the page. Matched to the bike by catalog model name (`lib/reporting.ts`). Shown in the verdict block as "What reviewers report it really does," labeled as reporting. **Never read by the classifier**: the legal call still goes by the maker's numbers and the law.
+- `data/best-read.json`: Frameline's best read per state for a pedal bike the classifier put past the e-bike limits (moped / low-power scooter or motorcycle). Written from news and consumer reporting in that state, with each source's exact sentence. Shown under "What's actually happening?" as "Frameline's best read," labeled as not law and not a promise.
+- Both ride along in the check response as `reported` and `best_read`.
+
