@@ -7,6 +7,7 @@ import laws from '@/data/laws.json';
 import catalog from '@/data/catalog.json';
 import type { CatalogEntry, StateLaw } from '@/lib/types';
 import { readBike } from '@/lib/bikeReader';
+import { fitForKid } from '@/lib/fitForKid';
 
 const law = (s: string) => (laws as StateLaw[]).find((l) => l.state === s)!;
 const specsFor = async (name: string) => {
@@ -59,4 +60,12 @@ test("CO: Super73-R → can't confirm until the maker's other modes have a top s
   const r = classify(await specsFor('Super73 R'), 14, law('CO'));
   expect(r.verdict).toBe('cannot_determine');
   expect(r.missing_facts).toContain('max_speed_mph');
+});
+
+// Dec 1 (Cy; check 8): row 10 scored right but led with "legal with registration." The answer
+// now opens with the fit-for-a-kid line; a real Class 1 or 2 e-bike gets none.
+test('CO: Nireeka Spectrx (catalog: 50 mph) → "A poor choice for a kid", by its speed against Colorado\'s 28 mph', async () => {
+  const f = fitForKid(await specsFor('Nireeka Spectrx'), law('CO'))!;
+  expect(f.title).toBe('A poor choice for a kid');
+  expect(f.text).toBe('It can reach 50 mph. The fastest e-bike Colorado allows tops out at 28 mph, so whatever the listing calls it, this is closer to a motorcycle than a bicycle.');
 });
