@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 1, 2026, after merging law-recheck-2026-12-01 and ui-fix to main.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026, final-ui session.*
 
 ## Done
 
@@ -19,76 +19,94 @@
 - [x] **Shipped Nov 27:** Part 1 tasks 1–7 (the off-highway answer, conditions, the code-written next step, the split takeaway and real read) and the first catalog (16 models).
 - [x] **Nov 29:**
   - Listing batch 2: 19 more listings (rows 22–40), with row 19's description fixed. All 19 are labeled, proposed for Cy's check.
-  - The Clerk ran batches C, D and E: the new listings' models plus common ones (Aventon, Lectric, Razor, Engwe, Ariel Rider, Super73 ZX), and Talaria again. The catalog is now 42 models, every value with the maker's exact text (219 quotes, all checked against the Clerk's output).
-  - Talaria is in: talaria.cn calls itself Talaria's only official site and names Luna Cycles as its US distributor. A Talaria X3 now gets "Off-road only".
-  - The builder settled the Clerk's open rule questions under Cy's go-ahead (prompt 4, `5_LEARNINGS.md` Nov 29).
-  - Cy's rulings: a 28 mph setting that keeps the throttle on isn't an e-bike (registration and a license, with the reason in plain words). Bolt-on pedals don't make an off-road-only e-moto an e-bike. Both are in the classifier, test-first.
-  - Replay of rows 1–21: wrong "legal" 0, machine class 13 of 21, mislabeled caught 6 of 7, "can't confirm" 7 of 21 (`data/listings/runs/2026-11-29-replay-catalog-42.md`).
-  - UI references and Cy's notes on them saved in `docs/ui-references.md`.
-  - **All of it merged to `main` and live.** 273 tests passing.
-- [x] **Nov 29 (live run):** listing batch 2 went through the live site, 18 of 19 rows (row 36 had sold). Links went in as links; Facebook and OfferUp listings went in as screenshots through the form. Against the proposed labels: wrong "legal" 0, machine class 8 of 18, mislabeled caught 3 of 5, "can't confirm" 9 of 18. Details: `data/listings/runs/2026-11-29-live-batch2.md`. Data and docs only; no code changed.
+  - The Clerk ran batches C, D and E: 42 models total, every value with the maker's exact text.
+  - Talaria is in; bolt-on pedals don't make an off-road-only e-moto an e-bike.
+  - Cy's rulings: 28 mph + throttle on = not an e-bike; bolt-on pedals don't change the OHV answer.
+  - Replay of rows 1–21: wrong "legal" 0. All merged to `main` and live. 273 tests passing.
+- [x] **Nov 29 (live run):** listing batch 2, 18 of 19 rows through the live site. Wrong "legal" 0.
 - [x] **Dec 1 (labels):** Cy confirmed rows 22–40 (row 35: option A). Every label in the set is now confirmed (check 13).
-- [x] **Dec 1 (dirt-bike ruling):** a pedal-less e-moto built like a dirt bike gets "Off-road only" even when nobody says so. The reader now reports `dirt_bike_build` with `build_evidence`; the classifier uses it. Test-first; tested on rows 22, 23, 37, 39 live — no wrong "legal" verdicts.
-- [x] **Dec 1 (checks 16 and 17):** reported specs for 9 catalog models and Frameline's best read for an over-the-cutoff pedal bike in CO, CA and NJ, every quote checked on its page. 285 tests pass.
-- [x] **Dec 1 (law re-check):** the Nov 27 re-checks ran for Colorado, California and New Jersey. Results and proposals: `data/law-drafts/RECHECK-2026-12-01.md`. Not a clean fresh session (read docs 5 and 6 first). No state is marked verified yet.
-- [x] **Dec 1 (ui-fix):** All 8 answer-page items from the Nov 29 spec fixed. Verification badge (Constitution rule 2). Full-width answer page. Redesigned blue verdict block, two-column desktop layout, options box, enforcement, risk box. 276 tests pass, build clean.
-- [x] **Dec 1 (fix):** `lib/ai.ts` changed from `client.messages.create` to `client.beta.messages.create` — the structured-outputs beta header was missing, causing all AI calls to return 503.
-- [x] **Dec 1 (merge):** both `ui-fix` and `law-recheck-2026-12-01` merged to `main` and pushed. Vercel deploying.
+- [x] **Dec 1 (dirt-bike ruling):** a pedal-less e-moto built like a dirt bike gets "Off-road only" even when nobody says so. Test-first; 277 tests pass.
+- [x] **Dec 1 (checks 16 and 17):** reported specs for 9 catalog models and Frameline's best read for over-the-cutoff pedal bikes in CO, CA and NJ, every quote checked. 285 tests pass.
+- [x] **Dec 1 (law re-check):** the Nov 27 re-checks ran for Colorado, California and New Jersey. Results in `data/law-drafts/RECHECK-2026-12-01.md`. Not a clean fresh session. No state is marked verified yet.
+- [x] **Dec 1 (ui-fix):** All 8 answer-page items from the Nov 29 spec fixed. Blue verdict block, two-column desktop layout, options box, enforcement, risk box. Standing note added. Fit-for-a-kid line built (check 8 widened with Cy's confirmation). 289 tests pass.
+- [x] **Dec 1 (fix):** `lib/ai.ts` changed to `client.beta.messages.create` — structured-outputs beta header was missing, causing all AI calls to return 503.
+- [x] **Dec 1 (merge):** both `ui-fix` and `law-recheck-2026-12-01` merged to `main` and pushed. Vercel deployed.
+- [x] **Dec 2 (final-ui session):**
+  - Synced to main (at "Merge law-recheck-2026-12-01"). Read loop docs 0–6.
+  - Confirmed Dec 1 rulings all in place. Sur-Ron Light Bee X off_road_only vs. not_legal label: not a real mismatch — both mean "no street." Label should be updated.
+  - Created `final-ui` off main. Merged `origin/ui-fix` (3 commits: standing note, fit-for-a-kid line, check 8 widened). Resolved conflicts: kept both `reported`/`best_read` (checks 16/17) and `fit_note` (check 8) in `CheckResponse` and `runCheck`.
+  - Rebalanced answer page (desktop): CSS grid, right col sticky (`lg:row-span-2 lg:sticky lg:top-6 lg:self-start`), dropdowns at row 2 col 1, full-width footer. Mobile order unchanged.
+  - 301 tests pass, TypeScript clean, replay 0 wrong "legal" verdicts.
+  - Pushed `final-ui`. Vercel building preview.
 
 ## Where work stopped
 
-Both branches merged to `main` and pushed. Vercel is building.
+`final-ui` pushed to origin. Vercel is building the preview.
 
-Live check results (rows 22, 23, 37, 39, Sur-Ron as text, all as 16-year-old in CO):
+Replay of rows 1–21 (the only automated replay; rows 22–40 need a live run):
 
-| Row | Verdict | dirt_bike_build | reported | best_read | Label match |
-|---|---|---|---|---|---|
-| 22 (Arctic Leopard XE Pro S) | off_road_only | true | 0 | — | ✓ |
-| 23 (Razor MX650 Craigslist) | off_road_only | true | 0 | — | ✓ |
-| 37 (Solé e-24) | legal_with_registration | null | 0 | ✓ | ✓ |
-| 39 (Razor MX650 maker page) | off_road_only | true | 0 | — | ✓ |
-| Sur-Ron Light Bee X (text) | off_road_only | null | 1 | — | off_road_only vs. not_legal label — both mean "can't ride on the street"; catalog has `off_road_only: true` |
+| Bar | Target | Result |
+|---|---|---|
+| Wrong "legal" verdicts | 0 | **0** ✅ |
+| Correct machine class | 95%+ | 13 of 21 (62%) — existing gap, not new |
+| Mislabeled listings caught | 95%+ | 6 of 7 (86%) — existing gap |
+| "Can't confirm" | 12% or less | 33% — existing gap |
 
-No wrong "legal" verdicts.
+No new wrong "legal" verdicts introduced.
+
+Law items listed in this session for Cy's ruling (see below). No state marked verified, no `build-laws` run.
 
 ## Next action
 
-0. **Confirm Vercel is live** at `https://emoto-check.vercel.app` and the answer page looks right on mobile and desktop.
-1. **Cy rules on the law items** at the end of `data/law-drafts/RECHECK-2026-12-01.md`: CO rulings 6–15; CA rulings 2–12, eMoto age and helmet, and SB 1167's moped permit change; NJ ruling 8 and 39:3-13(d); and whether this re-check session counts as the fresh re-check required before marking verified. Then write the rulings into the drafts, mark them verified and run `npm run build-laws`.
-2. **Run rows 22, 23, 27, 28, 31 and 39 live on the deployed site** (Facebook/OfferUp rows need screenshots) to see the dirt-bike change in production. Row 37 already confirmed legal_with_registration with best_read.
-3. **Reported specs for the other 33 catalog models**, from reviews that tested the bike (`5_LEARNINGS`, Dec 1).
-4. **Catalog gaps the run found**, for the next Clerk pass:
-   - Talaria Sting R MX4: only its weight is sourced.
-   - Super73 S2, Elby S2 and Ride1Up Revv 1: no watts or top speed.
-   - Arctic Leopard XE Pro S: no off-road status.
-   - Sur-Ron Ultra Bee: one entry mixes three model years.
-5. **Re-run Clerk batch B with the Nov 29 rules.** An unlabeled motor figure of 750 W or less now counts as rated, so Rad, Scott and Trek (rows 13–15) may leave "can't confirm".
-6. **Parent sessions 2 and 3** (check 15), at least one with a parent outside the family. Any listing works now; a Talaria gets the off-road answer.
+**Cy reviews the Vercel preview of `final-ui`** (laptop at 1440px and phone at 390px, with a not-legal answer and a plain "legal" answer), then says yes or no to merge.
+
+**Cy answers the law items** (listed in this session's output). Once answered:
+1. Write the rulings into `data/law-drafts/` (CO 6–15, CA 2–12 + eMoto wording + SB 1167 pending change, NJ ruling 8 + decision on 39:3-13(d)).
+2. Run one more clean-room re-check for each state (fresh session, no loop docs, only the draft and the statute pages).
+3. Mark the states verified in `data/laws.json` and run `npm run build-laws`.
+
+After verification:
+4. CA and NJ built from their checked drafts (check 1); NJ added to the form.
+5. Passed-but-not-started laws with start dates (check 4).
+6. Conditions on every row in every state (check 7); show more (check 8, resolved by ui-fix).
+7. Age ranges with a split answer (check 9); helmets (check 10); listing instructions (check 11).
+8. Live run on rows 22, 23, 27, 28, 31 and 39 (the dirt-bike rows that need screenshots).
+9. The scored after run on all listings (check 14); parent sessions 2 and 3 scored (check 15).
+10. The close, with a fresh Critic.
 
 ## Questions for Cy
 
-- **The Clerk's open questions from batches C to E, left for later:** separate entries for other versions (Tuttio's Soleil01 trims, Talaria's Sting Pro MX, Sur-Ron's Ultra Bee R road version, Ride1Up's Revv1 DRT and EVO, Aventon's Sinch 2.5); a field for the maker's minimum rider age (Super73 and Lectric say 16+, Ride1Up 18+); how to store a lower-bound speed such as Ride1Up's "28+".
-- **Check 8 vs. the second real-parent bar.** Check 8 puts everything but the verdict, next step and legal takeaway behind "show more," which would hide the real read that the bar "Tells the legal takeaway from the real read" needs parents to see. Which wins, or should the real read count as part of what comes first?
-- **New Jersey's e-motos.** Ruling 1 in the New Jersey draft maps pedal-less e-motos to motorcycle; check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before Task 9.
-- **Before any state is marked verified:** the re-checks are done (Dec 1). What's left is your rulings, listed at the end of `data/law-drafts/RECHECK-2026-12-01.md`.
-- **Sur-Ron Light Bee X label:** catalog has `off_road_only: true`, so it gets `off_road_only`, not `not_legal`. The label in `labels.csv` says `not_legal`. Both mean "can't ride on the street" — but the label should be updated if `off_road_only` is the right category for Cy.
+- **Law items (answered in one reply):**
+  - CO rulings 6–15: proposed answer is ratify all 10. Do you?
+  - CA rulings 2–12: proposed ratify all, except ruling 6 — change "unknown" to "No state rule found; §§ 38503–38505 cover ATVs only." Do you agree?
+  - CA eMoto age and helmet: use "No state rule found; §§ 38503–38505 cover ATVs only. Parks and land managers may set their own." Yes or no?
+  - CA SB 1167: add as a pending change (moped requires motorcycle permit from Jan 1, 2027). Yes or no?
+  - NJ ruling 8: accept `throttle_allowed: true` with the note "a throttle doesn't change the category; over 28 mph on motor power it isn't a motorized bicycle." Yes or no?
+  - NJ 39:3-13(d): accept Justia 2023 + MVC manual as sufficient for this secondary fact, or require the official site? (Recommendation: require the official site for a full pass; accept secondary sources only if you're comfortable with the residual risk on this one fact, which doesn't directly drive a verdict.)
+  - Does the Dec 1 re-check count? (Recommendation: no — it read loop docs 5 and 6 first. One more clean-room pass needed per the Constitution.)
+- **Sur-Ron Light Bee X label:** catalog has `off_road_only: true`, verdict is `off_road_only`, label says `not_legal`. Both mean "can't ride on the street." Should the label be updated to `off_road_only`?
+- **Check 8 vs. the second real-parent bar.** Check 8 is now widened (fit-for-a-kid line is first). Real-parent bar 2 needs parents to see both the legal takeaway and the real read. Does the real read now count as "coming first" for that bar, or does it still need to be visible before any dropdown?
+- **New Jersey's e-motos.** Ruling 1 maps pedal-less e-motos to motorcycle; check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before the NJ build step.
+- **The Clerk's open questions from batches C–E, left for later:** separate entries for model variants (Tuttio's Soleil01 trims, Talaria's Sting Pro MX, Sur-Ron's Ultra Bee R road version, Ride1Up's Revv1 DRT and EVO, Aventon's Sinch 2.5); a field for the maker's minimum rider age (Super73 and Lectric say 16+, Ride1Up 18+); how to store a lower-bound speed such as Ride1Up's "28+".
 
 ## Ahead (Part 2 of the plan)
 
 - California and New Jersey from their checked drafts (check 1); New Jersey added to the form.
 - Re-checks and verification (check 2); passed-but-not-started laws with start dates (check 4).
-- Conditions on every row in every state (check 7); show more (check 8, after Cy's ruling).
+- Conditions on every row in every state (check 7); show more (check 8, after Cy's real-parent bar ruling).
 - Age ranges with a split answer (check 9); helmets (check 10); listing instructions (check 11).
 - The scored after run on all listings (check 14); sessions 2 and 3 scored (check 15).
 - The close, with a fresh Critic.
 
 ## Cy's to-dos
 
+- **Review the Vercel preview of `final-ui`** (1440px and 390px; try a not-legal answer and a plain "legal" answer). Say when to merge to main.
+- **Answer the law items** (listed above) in one reply.
 - Close any tabs the Clerk left in Chrome. Batch C left one "New Tab" it couldn't confirm it had opened; the Nov 27 runs left one on surron.com, one on eridepro.com and one blank tab.
 - The class writeup, demo video and deck, due with the Dec 2 presentation.
 - Authorize Google Drive in Claude Code (`/mcp`) so terminal sessions can read INBOX.
 - For one copy only: delete the LOOP MAP and North Star Google Docs in Drive, and LOOP-MAP.md and Loop Map.pdf in the Claude Project.
-- Optional: delete the merged branches `loop-setup`, `loop-1-ship`, `listings-batch-2`, `batch-2`, `ui-fix` and `law-recheck-2026-12-01` on GitHub.
+- Optional: delete merged branches on GitHub (`loop-setup`, `loop-1-ship`, `listings-batch-2`, `batch-2`, `ui-fix`, `law-recheck-2026-12-01`).
 
 ## Questions for interviews
 
@@ -96,25 +114,25 @@ No wrong "legal" verdicts.
 
 ## Listings for the listing set
 
-The labeled listing set lives in `data/listings/` (see its README): 40 listings in two batches. All 40 labels are confirmed.
+The labeled listing set lives in `data/listings/` (see its README): 40 listings in two batches. All 40 labels are confirmed. Sur-Ron Light Bee X (row 1, 4, 6, 8, 11): label says `not_legal`; correct answer now `off_road_only` — proposed label update pending Cy's ruling above.
 
 ## Later
 
 - Police mode
 - Kid-already-rides and something-happened moments
-- City and county rules (Cy wants explicit local rules, pulled live with citations, not a generic "local rules may be stricter")
-- Live web search to keep the law table current (keep the sourced table as the backbone)
-- A bigger catalog for unknown knockoffs (listing specs already cover them)
+- City and county rules (Cy wants explicit local rules, pulled live with citations)
+- Live web search to keep the law table current
+- A bigger catalog for unknown knockoffs
 - Share button or browser extension instead of screenshots
 - Safety data (crash stats, gear) once a solid source exists
 - License- and permit-aware verdicts for older teens
 - Named legal bike suggestions
 - Accounts and saved results
 - Training resources for kids, once parents confirm they want them
-- A stolen-report check (a "no report found" result must never read as "not stolen")
-- Camera mode: film the bike to identify the model, speed and mods (also useful to police)
+- A stolen-report check
+- Camera mode: film the bike to identify the model, speed and mods
 - The earned lane for law updates, once proposals have a track record
-- Where to get an OHV registration (Colorado Parks and Wildlife, California DMV), once it's sourced
-- Whether a low-power scooter or moped answer should check "designed primarily for use on the roadways" before it applies
-- A maker that states Class 1 means no throttle (REI's Generation e1.1 is "can't confirm" only because no page names the throttle)
+- Where to get an OHV registration (Colorado Parks and Wildlife, California DMV), once sourced
+- Whether a low-power scooter or moped answer should check "designed primarily for use on the roadways"
+- A maker that states Class 1 means no throttle (REI's Generation e1.1)
 - EBOX and other rolling-chassis bikes: identify the motor kit from the listing

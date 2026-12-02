@@ -1,6 +1,6 @@
 # Deliverable: loop 1
 
-*Doc 3 of the Frameline loop system. Confirmed by Cy on Nov 27, 2026; checks 16 and 17 added Dec 1 with Cy's confirmation. Changes only after Cy confirms them.*
+*Doc 3 of the Frameline loop system. Confirmed by Cy on Nov 27, 2026; checks 16 and 17 added Dec 1 and check 8 widened Dec 1, all with Cy's confirmation. Changes only after Cy confirms them.*
 
 ## What loop 1 makes
 
@@ -24,7 +24,7 @@ Parent session 1 (Nov 26) showed three gaps: the answer ended without a next ste
 5. Every answer that isn't a plain "legal" ends with a next step: what it would take to make this bike legal, and the type of bike that would be legal for this kid, with words to search for.
 6. "The legal takeaway" and "The real read" are separate sections, and police or news reporting never appears in the takeaway.
 7. The where-to-ride table has no bare "Unknown" or "Yes": each row says its condition or what's unknown.
-8. The verdict, the next step and the legal takeaway come first; the rest sits behind "show more."
+8. The verdict, the next step and the legal takeaway come first; the rest sits behind "show more." When a bike's specs are past every e-bike class the state has (its highest speed in any mode, or its rated motor), the answer opens with a plain line, ahead of the verdict, that it's a poor choice for a kid and why. Plain code writes it from the specs and the state's e-bike limits, never the AI, and unknown specs never trigger it. *(Added Dec 1 with Cy's confirmation, after row 10.)*
 9. The parent picks an age range (7–14, 15–17 or 18+), and the answer splits when a state's age cutoff falls inside the range.
 10. The answer says who has to wear a helmet.
 11. Step-by-step instructions for getting a Facebook or OfferUp listing in are shown before the parent starts.

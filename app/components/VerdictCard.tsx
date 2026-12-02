@@ -137,7 +137,7 @@ function Dropdown({
 // ─── component ───────────────────────────────────────────────────────────────
 
 export default function VerdictCard({ data, ageRangeLabel }: { data: CheckOk; ageRangeLabel: string }) {
-  const { specs, result, explanation, law, next_step } = data;
+  const { specs, result, explanation, law, next_step, fit_note } = data;
   const v = result.verdict as Verdict;
   const isLegal = v === 'legal';
 
@@ -185,7 +185,17 @@ export default function VerdictCard({ data, ageRangeLabel }: { data: CheckOk; ag
               <p className="type-secondary opacity-80">
                 {specs.model} for a rider {ageRangeLabel}, in {law.state_name}
               </p>
-              <h2 className="type-verdict mt-2">{HEADLINES[v]}</h2>
+              {/* Fit-for-a-kid line (check 8): written by code, shown first when the specs are past every e-bike class */}
+              {fit_note && (
+                <div className="mt-4 rounded-lg bg-gold px-4 py-3 text-ink">
+                  <p className="flex items-center gap-2 type-sub font-bold">
+                    <WarningIcon className="h-5 w-5 shrink-0" />
+                    {fit_note.title}
+                  </p>
+                  <p className="type-body mt-1">{fit_note.text}</p>
+                </div>
+              )}
+              <h2 className="type-verdict mt-4">{HEADLINES[v]}</h2>
               {explanation.why && (
                 <p className="type-body mt-3 opacity-90">{explanation.why}</p>
               )}
@@ -318,11 +328,15 @@ export default function VerdictCard({ data, ageRangeLabel }: { data: CheckOk; ag
           )}
         </div>
 
-        {/* ── Desktop two-column layout ──────────────────────────────── */}
-        <div className="lg:flex lg:gap-12 mt-8">
+        {/* ── Two-column layout (CSS grid on desktop) ─────────────────── */}
+        {/* DOM order: left col → right col → dropdowns.                   */}
+        {/* On desktop: right col spans both grid rows (sticky); dropdowns  */}
+        {/* land at row 2, col 1 — visually below "Where can they ride".   */}
+        {/* On mobile: single column in that DOM order.                     */}
+        <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
 
-          {/* Left column: wider */}
-          <div className="min-w-0 lg:flex-1 space-y-8">
+          {/* Left column: row 1, col 1 */}
+          <div className="min-w-0 space-y-8">
 
             {/* 4. What is it, legally? */}
             <section>
@@ -360,8 +374,8 @@ export default function VerdictCard({ data, ageRangeLabel }: { data: CheckOk; ag
             </section>
           </div>
 
-          {/* Right column: ~360px */}
-          <div className="min-w-[300px] lg:w-[360px] lg:shrink-0 space-y-6 mt-8 lg:mt-0">
+          {/* Right column: row 1-2, col 2 — sticky on desktop, not phone */}
+          <div className="mt-8 lg:mt-0 lg:row-span-2 lg:sticky lg:top-6 lg:self-start space-y-6">
 
             {/* 6. What's actually happening? */}
             <section>
@@ -409,155 +423,160 @@ export default function VerdictCard({ data, ageRangeLabel }: { data: CheckOk; ag
               <p className="mt-3 type-secondary text-slate">From police and news reports, not the law.</p>
             </div>
 
-            {/* 8. Dropdowns */}
-            <div>
-              {specs.mod_signs.length > 0 && (
-                <Dropdown title="Signs of modification">
-                  <p className="type-secondary text-slate mb-2">
-                    Signs, not proof. Many changes can&rsquo;t be seen in photos.
-                  </p>
-                  <ul className="space-y-3">
-                    {specs.mod_signs.map((m) => (
-                      <li key={m.evidence} className="rounded-[10px] border border-divider px-4 py-3">
-                        <p className="font-semibold text-ink">
-                          {m.affects_speed_or_power && (
-                            <span className="mr-2 rounded-full bg-red-tint px-2 py-0.5 type-secondary font-semibold text-red">
-                              Can raise speed
-                            </span>
-                          )}
-                          {m.evidence}
-                        </p>
-                        <p className="mt-1 text-slate">
-                          <strong className="text-ink">What it usually does: </strong>
-                          {m.effect}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                </Dropdown>
-              )}
-
-              {!isLegal && (
-                <Dropdown title="Ask the seller before you buy">
-                  <ol className="list-decimal space-y-1 pl-5 type-body text-ink">
-                    {explanation.seller_questions.map((q) => <li key={q}>{q}</li>)}
-                  </ol>
-                </Dropdown>
-              )}
-
-              <Dropdown title="What Frameline read about this bike">
-                <p className="type-body text-ink">
-                  {specs.motor_watts != null
-                    ? `${specs.motor_watts.toLocaleString()}W nominal`
-                    : 'Nominal watts: not found'}
-                  {specs.peak_watts != null && ` (${specs.peak_watts.toLocaleString()}W peak)`}
-                  {' · '}Top speed{' '}
-                  {specs.max_speed_mph != null ? `${specs.max_speed_mph} mph` : 'not found'}
-                  {' · '}Pedals:{' '}
-                  {specs.has_pedals == null ? 'not found' : specs.has_pedals ? 'yes' : 'no'}
-                  {' · '}Throttle:{' '}
-                  {specs.has_throttle == null ? 'not found' : specs.has_throttle ? 'yes' : 'no'}
-                  {specs.off_road_only === true && ' · Sold for off-road use only'}
-                  {' · '}Read from{' '}
-                  {
-                    {
-                      page: 'the listing',
-                      catalog: 'our spec catalog',
-                      both: 'the listing, checked against our spec catalog',
-                      screenshot: 'your screenshots',
-                    }[specs.source]
-                  }
-                </p>
-                {specs.missing.length > 0 && (
-                  <p className="mt-1 type-secondary text-slate">
-                    Not found: {specs.missing.map((m) => plain(m, law.state_name)).join(', ')}.
-                  </p>
-                )}
-                {specs.mismatches.map((m) => (
-                  <p key={m} className="mt-1 type-secondary text-red">{m}</p>
-                ))}
-              </Dropdown>
-
-              <Dropdown id="sources-dropdown" title="Where this comes from">
-                {law.sources.length > 0 ? (
-                  <ul className="space-y-1">
-                    {law.sources.map((s) => (
-                      <li key={s.url}>
-                        <a
-                          href={s.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-frame underline underline-offset-2"
-                        >
-                          {s.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="type-secondary text-slate">No sources available.</p>
-                )}
-                {law.law_as_of && (
-                  <p className="mt-2 type-secondary text-slate">
-                    Law as of {fmtDate(law.law_as_of)}.
-                  </p>
-                )}
-                {/* Explain what "not verified yet" means */}
-                {!law.verified && (
-                  <div className="mt-3 rounded-[10px] border border-dashed border-ink px-4 py-3 type-secondary text-ink">
-                    {law.checked_draft ? (
-                      <p>
-                        <strong>Not verified yet</strong> means this state&rsquo;s law was drawn
-                        directly from {law.state_name}&rsquo;s statutes and legislature pages, but
-                        an independent check hasn&rsquo;t confirmed every fact yet. The answer is
-                        Frameline&rsquo;s best read of the law, not a finished legal review.
-                      </p>
-                    ) : (
-                      <p>
-                        <strong>Not verified yet</strong> means this state&rsquo;s law was drafted
-                        with AI help and hasn&rsquo;t been checked by hand against the official
-                        statutes. Use it as a starting point and check with your state&rsquo;s DMV
-                        before you rely on it.
-                      </p>
-                    )}
-                  </div>
-                )}
-              </Dropdown>
-            </div>
-
-            {/* 9. Footer note */}
-            <div className="pt-2 space-y-1">
-              {law.verified ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 type-secondary font-semibold text-ink">
-                  <CheckCircleIcon className="h-4 w-4" />
-                  Verified by Frameline
-                  {law.verified_date && <> · {fmtDate(law.verified_date)}</>}
-                </span>
-              ) : law.checked_draft ? (
-                <span className="inline-block rounded-full border border-dashed border-ink px-3 py-1 type-secondary font-semibold text-ink">
-                  Not verified yet: drawn from {law.state_name}&rsquo;s laws, final check still to come
-                </span>
-              ) : (
-                <span className="inline-block rounded-full border border-dashed border-ink px-3 py-1 type-secondary font-semibold text-ink">
-                  Not verified yet: drafted with AI help, not yet checked by hand
-                </span>
-              )}
-              <p className="type-secondary text-slate">
-                Assumes your kid has no motorcycle license or permit.
-              </p>
-              <p className="type-secondary text-slate">
-                General information, not legal advice. City and county rules can be stricter than
-                state law.
-              </p>
-              {data.fallback && (
-                <p className="type-secondary text-slate italic">
-                  Explanation shown in plain template form.
-                </p>
-              )}
-            </div>
-
           </div>
+
+          {/* Dropdowns: row 2, col 1 on desktop; flows after right col on mobile */}
+          <div className="mt-8 lg:mt-0">
+            {specs.mod_signs.length > 0 && (
+              <Dropdown title="Signs of modification">
+                <p className="type-secondary text-slate mb-2">
+                  Signs, not proof. Many changes can&rsquo;t be seen in photos.
+                </p>
+                <ul className="space-y-3">
+                  {specs.mod_signs.map((m) => (
+                    <li key={m.evidence} className="rounded-[10px] border border-divider px-4 py-3">
+                      <p className="font-semibold text-ink">
+                        {m.affects_speed_or_power && (
+                          <span className="mr-2 rounded-full bg-red-tint px-2 py-0.5 type-secondary font-semibold text-red">
+                            Can raise speed
+                          </span>
+                        )}
+                        {m.evidence}
+                      </p>
+                      <p className="mt-1 text-slate">
+                        <strong className="text-ink">What it usually does: </strong>
+                        {m.effect}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </Dropdown>
+            )}
+
+            {!isLegal && (
+              <Dropdown title="Ask the seller before you buy">
+                <ol className="list-decimal space-y-1 pl-5 type-body text-ink">
+                  {explanation.seller_questions.map((q) => <li key={q}>{q}</li>)}
+                </ol>
+              </Dropdown>
+            )}
+
+            <Dropdown title="What Frameline read about this bike">
+              <p className="type-body text-ink">
+                {specs.motor_watts != null
+                  ? `${specs.motor_watts.toLocaleString()}W nominal`
+                  : 'Nominal watts: not found'}
+                {specs.peak_watts != null && ` (${specs.peak_watts.toLocaleString()}W peak)`}
+                {' · '}Top speed{' '}
+                {specs.max_speed_mph != null ? `${specs.max_speed_mph} mph` : 'not found'}
+                {' · '}Pedals:{' '}
+                {specs.has_pedals == null ? 'not found' : specs.has_pedals ? 'yes' : 'no'}
+                {' · '}Throttle:{' '}
+                {specs.has_throttle == null ? 'not found' : specs.has_throttle ? 'yes' : 'no'}
+                {specs.off_road_only === true && ' · Sold for off-road use only'}
+                {' · '}Read from{' '}
+                {
+                  {
+                    page: 'the listing',
+                    catalog: 'our spec catalog',
+                    both: 'the listing, checked against our spec catalog',
+                    screenshot: 'your screenshots',
+                  }[specs.source]
+                }
+              </p>
+              {specs.missing.length > 0 && (
+                <p className="mt-1 type-secondary text-slate">
+                  Not found: {specs.missing.map((m) => plain(m, law.state_name)).join(', ')}.
+                </p>
+              )}
+              {specs.mismatches.map((m) => (
+                <p key={m} className="mt-1 type-secondary text-red">{m}</p>
+              ))}
+            </Dropdown>
+
+            <Dropdown id="sources-dropdown" title="Where this comes from">
+              {law.sources.length > 0 ? (
+                <ul className="space-y-1">
+                  {law.sources.map((s) => (
+                    <li key={s.url}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-frame underline underline-offset-2"
+                      >
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="type-secondary text-slate">No sources available.</p>
+              )}
+              {law.law_as_of && (
+                <p className="mt-2 type-secondary text-slate">
+                  Law as of {fmtDate(law.law_as_of)}.
+                </p>
+              )}
+              {!law.verified && (
+                <div className="mt-3 rounded-[10px] border border-dashed border-ink px-4 py-3 type-secondary text-ink">
+                  {law.checked_draft ? (
+                    <p>
+                      <strong>Not verified yet</strong> means this state&rsquo;s law was drawn
+                      directly from {law.state_name}&rsquo;s statutes and legislature pages, but
+                      an independent check hasn&rsquo;t confirmed every fact yet. The answer is
+                      Frameline&rsquo;s best read of the law, not a finished legal review.
+                    </p>
+                  ) : (
+                    <p>
+                      <strong>Not verified yet</strong> means this state&rsquo;s law was drafted
+                      with AI help and hasn&rsquo;t been checked by hand against the official
+                      statutes. Use it as a starting point and check with your state&rsquo;s DMV
+                      before you rely on it.
+                    </p>
+                  )}
+                </div>
+              )}
+            </Dropdown>
+          </div>
+
         </div>
+
+        {/* Footer: full-width below both columns */}
+        <div className="mt-8 border-t border-divider pt-4 space-y-1">
+          {law.verified ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 type-secondary font-semibold text-ink">
+              <CheckCircleIcon className="h-4 w-4" />
+              Verified by Frameline
+              {law.verified_date && <> · {fmtDate(law.verified_date)}</>}
+            </span>
+          ) : law.checked_draft ? (
+            <span className="inline-block rounded-full border border-dashed border-ink px-3 py-1 type-secondary font-semibold text-ink">
+              Not verified yet: drawn from {law.state_name}&rsquo;s laws, final check still to come
+            </span>
+          ) : (
+            <span className="inline-block rounded-full border border-dashed border-ink px-3 py-1 type-secondary font-semibold text-ink">
+              Not verified yet: drafted with AI help, not yet checked by hand
+            </span>
+          )}
+          <p className="type-secondary text-ink">
+            Frameline tells you what the law says and what this vehicle can actually do. What
+            you do with that is your call. We&rsquo;re here to make sure it&rsquo;s an informed one.
+          </p>
+          <p className="type-secondary text-slate">
+            Assumes your kid has no motorcycle license or permit.
+          </p>
+          <p className="type-secondary text-slate">
+            General information, not legal advice. City and county rules can be stricter than
+            state law.
+          </p>
+          {data.fallback && (
+            <p className="type-secondary text-slate italic">
+              Explanation shown in plain template form.
+            </p>
+          )}
+        </div>
+
       </div>
     </article>
   );

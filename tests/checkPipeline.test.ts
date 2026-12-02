@@ -137,3 +137,18 @@ test('a legal e-bike gets no best read, and no data means empty reporting', asyn
   expect(r.body.reported).toEqual([]);
   expect(r.body.best_read).toBeNull();
 });
+
+// Dec 1 (Cy; check 8): the response carries the code-written fit-for-a-kid line.
+test('a real e-bike answer has no fit-for-a-kid line', async () => {
+  const r = await runCheck({ bike: 'Test Bike', age: 12, state: 'ZZ' }, deps());
+  expect(r.status === 200 && r.body.fit_note).toBeNull();
+});
+
+test('a bike past every e-bike class opens with the fit-for-a-kid line', async () => {
+  const spectrx = makeSpecs({ model: 'Nireeka Spectrx', has_pedals: true, motor_watts: 4000, max_speed_mph: 50 });
+  const r = await runCheck({ bike: 'x', age: 16, state: 'ZZ' }, deps({ read: async () => ({ ok: true as const, specs: spectrx }) }));
+  expect(r.status).toBe(200);
+  if (r.status !== 200) return;
+  expect(r.body.fit_note?.title).toBe('A poor choice for a kid');
+  expect(r.body.fit_note?.text).toMatch(/^It can reach 50 mph\./);
+});
