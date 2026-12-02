@@ -60,8 +60,22 @@ export default function HomeClient({ states }: { states: StateOption[] }) {
             Is that &ldquo;e-bike&rdquo; really a motorcycle?
           </h1>
           <p className="type-body mt-4 text-slate">
-            Add the listing your kid sent you. You&rsquo;ll see what it legally is in your state, where they can ride it, and what to do next.
+            Add a listing of your choosing, or one that was sent to you.
           </p>
+          <ul className="mt-4 space-y-2">
+            <li className="flex items-center gap-2.5 type-body text-ink">
+              <span className="inline-block h-3 w-3 shrink-0 rounded-full bg-red" aria-hidden="true" />
+              What it legally is in your state
+            </li>
+            <li className="flex items-center gap-2.5 type-body text-ink">
+              <span className="inline-block h-3 w-3 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+              Where they can ride it
+            </li>
+            <li className="flex items-center gap-2.5 type-body text-ink">
+              <span className="inline-block h-3 w-3 shrink-0 rounded-full bg-green" aria-hidden="true" />
+              What you can do next
+            </li>
+          </ul>
         </header>
 
         {/* Right column: form */}
