@@ -95,6 +95,9 @@ Every fact is stored as `{ "value": ..., "source": "<url>", "quotes": [{ "text",
 - `reasons`: plain-language list, each pointing to the spec and the law fact that drove it
 - `age_ok`, `where_ride` grid, `where_conditions` (the condition or unknown behind each row: no bare "Yes" or "Unknown"), `unlock_flag`, `missing_facts`
 
+### 4.3a Fit note (response field `fit_note`)
+`{ title, text }` or null. See Section 5, item 0.
+
 ### 4.4 Catalog (`data/catalog.json`)
 Every model in the test set, with specs the Clerk recorded from the maker's own pages, each with its exact text (`quotes`), plus `maker_sites` and `model_years`. "Off-road use only" is quoted from one of the maker's sites, or from a maker document (an owner's manual) that the maker's site links (`quotes[].linked_from`). Built by `scripts/catalog-from-clerk.ts` from the Clerk's batches; a model with no maker source the Clerk could verify isn't added. It is a check on the bike reader, not a list of recommendations.
 
@@ -102,6 +105,7 @@ Every model in the test set, with specs the Clerk recorded from the maker's own 
 
 From top to bottom (changed Nov 27 for loop 1's checks 5 to 7):
 
+0. **Fit for a kid** (Dec 1, check 8), only when the bike's highest speed in any mode, or its rated motor, is past every e-bike class the state has: "A poor choice for a kid," with the number that decides it and the state's limit. Written by code (`lib/fitForKid.ts`) from the specs and the law entry's e-bike limits, never the AI. Unknown specs never trigger it. It isn't a legal call; the headline below still comes from the classifier.
 1. **Headline:** one of the verdicts (*Legal for your kid* / *Legal only with registration and a license* / *Off-road only* / *Private land only* / *Not legal for your kid*), or *Couldn't determine*. Plus one plain sentence of why, from law and specs only.
 2. **Top speed:** the highest speed in any mode, and the advertised speed when it's lower.
 3. **The legal takeaway:** what this bike legally is in the state, with the deciding specs and limits; then where they can ride it (streets, bike lanes, bike paths, trails, private land), each row Yes, No or Not sure with its condition. Never police or news reporting.
