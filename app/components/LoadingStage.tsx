@@ -201,7 +201,7 @@ export default function LoadingStage({ stateName }: { stateName: string }) {
 
       {/* Timing note */}
       <p className="type-secondary text-slate text-center">
-        This should take less than 20 seconds.
+        This can take up to 30 seconds.
       </p>
     </div>
   );
