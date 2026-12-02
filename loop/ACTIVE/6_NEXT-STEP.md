@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026: final-polish session. Branch `final-polish` pushed; waiting for Cy to review the Vercel preview and say when to merge.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026: `final-polish` merged to main and deployed.*
 
 ## Done
 
@@ -42,15 +42,17 @@
   - 302 tests pass. `npm run build` clean. Replay unchanged (wrong "legal" 0).
   - Timed 4 checks on Vercel preview: Craigslist link 16–25 s, name only 15–17 s.
   - Pushed `final-polish`. Vercel preview: `https://emoto-check-git-final-polish-soko11.vercel.app`
+  - **Change 3:** Hero restyle — animated stoplight with dark housing, hoods on each lamp, dim/lit colors with glow, tinted row highlights cycling every 1.7 s. Warm off-white (`#F7F4EE`) hero background, red pill on "motorcycle?". Responsive lamp sizing (50→38 px below 600 px). `prefers-reduced-motion` shows all lamps lit, no cycling. All styles inline (Tailwind v4 wasn't applying custom `.fl-*` CSS classes). Removed 63 lines of dead `.fl-*` CSS from `globals.css`.
+  - Merged `final-polish` to main and pushed. 302 tests pass.
+- [x] **Dec 2 (stoplight-spacing):** Stoplight housing lamps were bunched at top with empty black space at bottom. Replaced fixed `gap` with `justify-content: space-evenly` so lamps distribute over full housing height aligned to their rows. Symmetric 14 px vertical padding clears the top hood arc. Verified at desktop and mobile. Merged to main.
 
 ## Where work stopped
 
-`final-polish` is pushed with 2 commits. The Vercel preview is live. Cy needs to review it and say when to merge to main.
+All `final-polish` changes plus the stoplight spacing fix are merged to `main` and deployed.
 
 ## Next action
 
-1. **Cy reviews the `final-polish` preview** and says merge or fix.
-2. After merge: continue with the remaining loop 1 work (see Ahead below).
+1. Continue with the remaining loop 1 work (see Ahead below).
 
 ## Open from form-fixes
 
@@ -75,13 +77,12 @@
 
 ## Cy's to-dos
 
-- **Review the `final-polish` Vercel preview** and say when to merge.
 - **Answer the law items** (listed above) in one reply.
 - Close any tabs the Clerk left in Chrome.
 - The class writeup, demo video and deck, due with the Dec 2 presentation.
 - Authorize Google Drive in Claude Code (`/mcp`) so terminal sessions can read INBOX.
 - For one copy only: delete the LOOP MAP and North Star Google Docs in Drive, and LOOP-MAP.md and Loop Map.pdf in the Claude Project.
-- Optional: delete merged branches on GitHub (`loop-setup`, `loop-1-ship`, `listings-batch-2`, `batch-2`, `ui-fix`, `law-recheck-2026-12-01`, `co-verified-2026-12-02`, `final-ui`, `form-fixes-2026-12-02`, `api-key-fallback`).
+- Optional: delete merged branches on GitHub (`loop-setup`, `loop-1-ship`, `listings-batch-2`, `batch-2`, `ui-fix`, `law-recheck-2026-12-01`, `co-verified-2026-12-02`, `final-ui`, `form-fixes-2026-12-02`, `api-key-fallback`, `final-polish`, `stoplight-spacing`).
 
 ## Questions for interviews
 
