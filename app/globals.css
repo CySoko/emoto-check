@@ -47,13 +47,13 @@ body {
 }
 
 .type-home-question {
-  font-size: 36px;
+  font-size: 25px;
   font-weight: 850;
   font-stretch: 108%;
   line-height: 0.98;
 }
 @media (min-width: 768px) {
-  .type-home-question { font-size: 60px; }
+  .type-home-question { font-size: 42px; }
 }
 
 .type-section {
