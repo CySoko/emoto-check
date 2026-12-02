@@ -236,7 +236,10 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
 
   // 4a. Sold for off-road use only, and not an e-bike → the state's off-highway answer (check 3). Bolt-on pedals
   // don't change that (Cy, Nov 29): a bike past the e-bike limits isn't a bicycle.
-  if (specs.off_road_only === true && (specs.has_pedals !== true || notEbikeWhy != null)) {
+  // Dec 1 (Cy): a pedal-less e-moto nobody calls off-road only, whose photos or title show a dirt-bike build,
+  // gets the same answer: "illegal unless off-road". A maker or seller who says street legal still wins.
+  const dirtBike = specs.off_road_only == null && specs.has_pedals !== true && specs.dirt_bike_build === true;
+  if ((specs.off_road_only === true && (specs.has_pedals !== true || notEbikeWhy != null)) || dirtBike) {
     if (!oh || row?.streets?.value == null) missing.push('where_allowed.off_highway.streets');
     if (!oh || row?.private_land?.value == null) missing.push('where_allowed.off_highway.private_land');
     if (missing.length) return undetermined();
@@ -255,8 +258,10 @@ export function classify(specs: BikeSpecs, kidAge: number, law: StateLaw): Class
 
     reasons.unshift(
       {
-        text: `${notEbikeWhy}${specs.has_pedals === true ? ", and pedals don't change that" : ''}. It's sold for off-road use only, so in ${law.state_name} it counts as ${article(ohLabel)} ${ohLabel}.`,
-        spec: 'off_road_only, has_pedals, max_speed_mph',
+        text: dirtBike
+          ? `${notEbikeWhy}. Nobody in the listing says it's off-road only, but it's built like a dirt bike (${(specs.build_evidence ?? 'from the photos and title').replace(/\.$/, '')}), so in ${law.state_name} it counts as ${article(ohLabel)} ${ohLabel} unless it was built and titled for the road.`
+          : `${notEbikeWhy}${specs.has_pedals === true ? ", and pedals don't change that" : ''}. It's sold for off-road use only, so in ${law.state_name} it counts as ${article(ohLabel)} ${ohLabel}.`,
+        spec: dirtBike ? 'dirt_bike_build, has_pedals, max_speed_mph' : 'off_road_only, has_pedals, max_speed_mph',
         law_source: oh.definition?.[0]?.url ?? row.streets.source,
       },
       {

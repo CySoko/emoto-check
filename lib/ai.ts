@@ -84,6 +84,8 @@ const EXTRACT_TOOL = {
       unlockable: { type: ['boolean', 'null'], description: 'True if an off-road, race, sport, unlocked or derestricted mode is mentioned, or a faster speed than the advertised one is stated.' },
       has_pedals: { type: ['boolean', 'null'], description: 'True ONLY if the bike has crank arms with pedals that turn the drivetrain (bicycle-style). Footpegs, foot rests and flat metal pegs are NOT pedals: e-motos like Sur-Ron and Talaria have footpegs, so this is false for them. If photos show pegs and no cranks, false. If you cannot tell, null.' },
       off_road_only: { type: ['boolean', 'null'], description: 'True if the listing or page says off-road use only, not street legal, private land only, for off-road/trail use, or similar. False only if it says it is street legal / road registered. Otherwise null.' },
+      dirt_bike_build: { type: ['boolean', 'null'], description: 'What the PHOTOS and TITLE show the bike is built as. True if it is built like an off-road dirt bike: knobby tires, motocross-style bodywork or number plates, and no headlight, turn signals, mirrors or license plate; or the title calls it a dirt bike / pit bike / MX. False if it has road equipment (headlight AND turn signals or mirrors, a license plate, DOT markings). Lights or a plate the seller added to a dirt bike count as added, so describe them in build_evidence. null if you cannot tell.' },
+      build_evidence: { type: ['string', 'null'], description: 'One short plain sentence naming what you saw that decided dirt_bike_build (e.g. "Knobby tires and motocross bodywork; no headlight, mirrors or plate."). null when dirt_bike_build is null.' },
       has_throttle: { type: ['boolean', 'null'] },
       weight: {
         anyOf: [{ type: 'object', properties: { value: { type: 'number' }, unit: { type: 'string', enum: ['lb', 'kg'] } }, required: ['value', 'unit'] }, { type: 'null' }],
@@ -102,7 +104,7 @@ const EXTRACT_TOOL = {
         },
       },
     },
-    required: ['is_electric_two_wheeler', 'model', 'claimed_model', 'photo_model', 'photo_matches_claim', 'motor_watts', 'peak_watts', 'speeds', 'advertised_speed', 'unlockable', 'has_pedals', 'has_throttle', 'weight', 'mod_signs', 'off_road_only'],
+    required: ['is_electric_two_wheeler', 'model', 'claimed_model', 'photo_model', 'photo_matches_claim', 'motor_watts', 'peak_watts', 'speeds', 'advertised_speed', 'unlockable', 'has_pedals', 'has_throttle', 'weight', 'mod_signs', 'off_road_only', 'dirt_bike_build', 'build_evidence'],
   },
 };
 
@@ -132,7 +134,7 @@ export const extractSpecs: AiExtract = async ({ pageText, images, hint }) => {
     schema: EXTRACT_TOOL.input_schema,
     content,
   });
-  return { ...r, speeds: r.speeds ?? [], mod_signs: r.mod_signs ?? [], off_road_only: r.off_road_only ?? null };
+  return { ...r, speeds: r.speeds ?? [], mod_signs: r.mod_signs ?? [], off_road_only: r.off_road_only ?? null, dirt_bike_build: r.dirt_bike_build ?? null, build_evidence: r.build_evidence ?? null };
 };
 
 const WRITE_TOOL = {

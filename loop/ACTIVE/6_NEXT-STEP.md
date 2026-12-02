@@ -28,6 +28,8 @@
   - **All of it merged to `main` and live.** 273 tests pass.
 - [x] **Nov 29 (live run):** listing batch 2 went through the live site, 18 of 19 rows (row 36 had sold). Links went in as links; Facebook and OfferUp listings went in as screenshots through the form. Against the proposed labels: wrong "legal" 0, machine class 8 of 18, mislabeled caught 3 of 5, "can't confirm" 9 of 18. Details: `data/listings/runs/2026-11-29-live-batch2.md`. Data and docs only; no code changed.
 
+- [x] **Dec 1 (labels):** Cy confirmed rows 22–40 (row 35: option A). Every label in the set is now confirmed (check 13).
+- [x] **Dec 1 (dirt-bike ruling, on branch `law-recheck-2026-12-01`, not merged):** a pedal-less e-moto built like a dirt bike gets "Off-road only" even when nobody says so. Tests pass; not yet run on real listings.
 - [x] **Dec 1 (law re-check):** the Nov 27 re-checks ran for Colorado, California and New Jersey. Results and proposals: `data/law-drafts/RECHECK-2026-12-01.md`. The drafts haven't been edited, and no state is marked verified yet.
 
 ## Where work stopped
@@ -46,9 +48,11 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 
 ## Next action
 
+0a. **Merge branch `law-recheck-2026-12-01`, then run rows 22, 23, 27, 28, 31 and 39 live** to see the dirt-bike change on real listings. Live runs need the API key, so they go through the deployed site or Cy's machine.
+0b. **Cy picks how the over-the-cutoff real read is sourced** (5_LEARNINGS, Dec 1).
 0. **Cy rules on the law items** at the end of `data/law-drafts/RECHECK-2026-12-01.md`: CO rulings 6–15; CA rulings 2–12, eMoto age and helmet, and SB 1167's moped permit change; NJ ruling 8 and 39:3-13(d); and whether this session counts as the fresh re-check. Then write the rulings into the drafts, mark them verified and run `npm run build-laws`.
-1. **Cy checks the 19 proposed labels**, rows 22–40 of `data/listings/labels.csv`. Row 35 needs his ruling (below). Row 24 matters most now. It's a Jasion "Electric Dirt Bike" with pedals and no plate or lights, and the seller says it tops 40 mph. The live answer, "registration and a license" with streets "Yes" once registered, is right under its proposed over-the-cutoff label. If Cy calls it an off-road build, that answer is a wrong "legal."
-2. **Cy rules on e-motos that nobody calls "off-road only."** This is the live run's biggest gap. The labels follow his Nov 27 ruling: a pedal-less e-moto built for off-road use is an off-highway vehicle. The classifier gives that answer only when a maker, dealer or seller says "off-road only." The question: should such a bike get the off-highway answer from what the listing shows (dirt-bike build, no lights or plate), or stay "can't confirm" with streets "No"? It covers 6 of the 9 "can't confirm" rows. Any change is made test-first and re-run live.
+1. ~~Cy checks the 19 proposed labels~~ (done Dec 1). Old note:, rows 22–40 of `data/listings/labels.csv`. Row 35 needs his ruling (below). Row 24 matters most now. It's a Jasion "Electric Dirt Bike" with pedals and no plate or lights, and the seller says it tops 40 mph. The live answer, "registration and a license" with streets "Yes" once registered, is right under its proposed over-the-cutoff label. If Cy calls it an off-road build, that answer is a wrong "legal."
+2. ~~Cy rules on e-motos that nobody calls "off-road only."~~ (ruled Dec 1: dirt-bike build means off-road only). Old note: This is the live run's biggest gap. The labels follow his Nov 27 ruling: a pedal-less e-moto built for off-road use is an off-highway vehicle. The classifier gives that answer only when a maker, dealer or seller says "off-road only." The question: should such a bike get the off-highway answer from what the listing shows (dirt-bike build, no lights or plate), or stay "can't confirm" with streets "No"? It covers 6 of the 9 "can't confirm" rows. Any change is made test-first and re-run live.
 3. **Catalog gaps the run found**, for the next Clerk pass (with batch B below):
    - Talaria Sting R MX4: only its weight is sourced.
    - Super73 S2, Elby S2 and Ride1Up Revv 1: no watts or top speed.
@@ -61,7 +65,7 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 
 ## Questions for Cy
 
-- **Row 35, a used Super73 S2.** Super73 says bikes paired with its app before Jan 1, 2025 can reach modes beyond Class 2, but never says how fast. Label it "ask the seller" (legal unless modified, as proposed) or "not an e-bike" under the Nov 29 ruling?
+- ~~**Row 35, a used Super73 S2.**~~ Ruled Dec 1: option A. Super73 says bikes paired with its app before Jan 1, 2025 can reach modes beyond Class 2, but never says how fast. Label it "ask the seller" (legal unless modified, as proposed) or "not an e-bike" under the Nov 29 ruling?
 - **The Clerk's open questions from batches C to E, left for later:** separate entries for other versions (Tuttio's Soleil01 trims, Talaria's Sting Pro MX, Sur-Ron's Ultra Bee R road version, Ride1Up's Revv1 DRT and EVO, Aventon's Sinch 2.5); a field for the maker's minimum rider age (Super73 and Lectric say 16+, Ride1Up 18+); how to store a lower-bound speed such as Ride1Up's "28+".
 - **Check 8 vs. the second real-parent bar.** Check 8 puts everything but the verdict, next step and legal takeaway behind "show more," which would hide the real read that the bar "Tells the legal takeaway from the real read" needs parents to see. Which wins, or should the real read count as part of what comes first?
 - **New Jersey's e-motos.** Ruling 1 in the New Jersey draft maps pedal-less e-motos to motorcycle; check 3 asks for each state's off-highway answer. Which applies to an off-road-only e-moto in New Jersey? Needed before Task 9.
@@ -79,7 +83,6 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 
 ## Cy's to-dos
 
-- Confirm or fix the 19 proposed labels (rows 22–40).
 - Close any tabs the Clerk left in Chrome. Batch C left one "New Tab" it couldn't confirm it had opened; the Nov 27 runs left one on surron.com, one on eridepro.com and one blank tab.
 - The class writeup, demo video and deck, due with the Dec 2 presentation.
 - Authorize Google Drive in Claude Code (`/mcp`) so terminal sessions can read INBOX.
@@ -95,6 +98,8 @@ Row 24's answer ("registration and a license," streets "Yes" once registered) is
 The labeled listing set lives in `data/listings/` (see its README): 40 listings in two batches. Rows 1–21 are confirmed; rows 22–40 are proposed. New listings go there; labels count once Cy confirms them.
 
 ## Later
+
+- A sourced `reported_speed` (what riders and reviews report), shown as reporting beside the maker's spec, never used by the classifier (Cy, Dec 1)
 
 - Police mode
 - Kid-already-rides and something-happened moments

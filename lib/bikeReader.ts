@@ -23,6 +23,8 @@ export interface RawExtraction {
   weight: { value: number; unit: 'lb' | 'kg' } | null;
   mod_signs: ModSign[];
   off_road_only: boolean | null;
+  dirt_bike_build?: boolean | null;
+  build_evidence?: string | null;
 }
 
 export type AiExtract = (input: { pageText?: string; images?: ImageInput[]; hint?: string }) => Promise<RawExtraction>;
@@ -104,6 +106,8 @@ function fromRaw(raw: RawExtraction, source: BikeSpecs['source']): BikeSpecs {
     model_mismatch: null,
     mod_signs: (raw.mod_signs ?? []).filter((m) => m && typeof m.evidence === 'string'),
     off_road_only: raw.off_road_only ?? null,
+    dirt_bike_build: raw.dirt_bike_build ?? null,
+    build_evidence: raw.build_evidence ?? null,
   };
   specs.missing = SPEC_KEYS.filter((k) => specs[k] == null);
   return specs;
