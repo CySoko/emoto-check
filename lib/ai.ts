@@ -12,8 +12,11 @@ export const WRITER_MODEL = 'claude-sonnet-5-5';
 
 let client: Anthropic | null = null;
 export function getClient(): Anthropic {
-  if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not set');
-  client ??= new Anthropic();
+  // Vercel holds the key as ANTHROPIC_API_KEY2 (a sensitive variable can't be renamed there).
+  // Prefer ANTHROPIC_API_KEY when it exists, e.g. in .env.local.
+  const apiKey = process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY2;
+  if (!apiKey) throw new Error('Neither ANTHROPIC_API_KEY nor ANTHROPIC_API_KEY2 is set');
+  client ??= new Anthropic({ apiKey });
   return client;
 }
 
