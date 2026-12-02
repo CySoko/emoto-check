@@ -173,9 +173,32 @@ export default function CheckForm({
       onPaste={handlePaste}
       className="space-y-6 rounded-[24px] bg-fog p-6 sm:p-8 md:rounded-[28px]"
     >
+      {/* Listing text / link */}
+      <div>
+        <label htmlFor="bike" className="type-body font-semibold text-ink block">
+          Paste a link to the listing
+        </label>
+        <p className="mt-1 type-secondary text-slate">
+          Copy the address from your browser&rsquo;s address bar. No link? Type the bike&rsquo;s brand and model, or paste the listing&rsquo;s description.
+        </p>
+        <textarea
+          id="bike"
+          rows={3}
+          value={bike}
+          onChange={(e) => setBike(e.target.value)}
+          onDragOver={(e) => { if ([...e.dataTransfer.items].some((i) => i.kind === 'file')) e.preventDefault(); }}
+          onDrop={(e) => {
+            // A screenshot dropped here goes to the screenshot box, not into the text.
+            if (e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); }
+          }}
+          placeholder="https://www.facebook.com/marketplace/item/…"
+          className="mt-2 w-full rounded-[14px] border border-divider bg-white px-4 py-3 type-body text-ink outline-none focus:border-frame focus:ring-2 focus:ring-frame/20 placeholder:text-slate/50"
+        />
+      </div>
+
       {/* Screenshots */}
       <div>
-        <span className="type-body font-semibold text-ink block">Add a screenshot of the whole listing</span>
+        <span className="type-body font-semibold text-ink block">And add a screenshot of the whole listing</span>
         <p className="mt-1 type-secondary text-slate">
           Get the photos, title, price and the full description in the shot. The more of the listing we can see, the better we can tell what the bike really is. A long screenshot is fine.
         </p>
@@ -255,29 +278,6 @@ export default function CheckForm({
             <p><strong className="text-ink">Chromebook:</strong> Press Ctrl + Shift + Show Windows (the rectangle with two lines), then drag to select.</p>
           </div>
         )}
-      </div>
-
-      {/* Listing text / link */}
-      <div>
-        <label htmlFor="bike" className="type-body font-semibold text-ink block">
-          And paste a link to the listing
-        </label>
-        <p className="mt-1 type-secondary text-slate">
-          Copy the address from your browser&rsquo;s address bar. No link? Type the bike&rsquo;s brand and model, or paste the listing&rsquo;s description.
-        </p>
-        <textarea
-          id="bike"
-          rows={3}
-          value={bike}
-          onChange={(e) => setBike(e.target.value)}
-          onDragOver={(e) => { if ([...e.dataTransfer.items].some((i) => i.kind === 'file')) e.preventDefault(); }}
-          onDrop={(e) => {
-            // A screenshot dropped here goes to the screenshot box, not into the text.
-            if (e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); }
-          }}
-          placeholder="https://www.facebook.com/marketplace/item/…"
-          className="mt-2 w-full rounded-[14px] border border-divider bg-white px-4 py-3 type-body text-ink outline-none focus:border-frame focus:ring-2 focus:ring-frame/20 placeholder:text-slate/50"
-        />
       </div>
 
       {/* Age segmented control */}
