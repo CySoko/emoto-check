@@ -49,7 +49,7 @@ export const MESSAGES: Record<ErrorCode, string> = {
 const err = (status: 400 | 422 | 503, code: ErrorCode, message = MESSAGES[code]): CheckResponse => ({ status, body: { error: { code, message } } });
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-const MAX_IMAGES = 4;
+const MAX_IMAGES = 10;
 const MAX_IMAGE_B64 = 1_500_000; // ~1.1 MB each; the page downsizes before upload
 
 function parseAge(a: unknown): number | null {

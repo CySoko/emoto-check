@@ -44,8 +44,8 @@ test('bike blank but screenshots given → ok', async () => {
 });
 
 test('bad images → 400', async () => {
-  const five = Array(5).fill({ media_type: 'image/jpeg', data: 'AAAA' });
-  expect((await runCheck({ bike: '', age: 12, state: 'ZZ', images: five }, deps())).status).toBe(400);
+  const eleven = Array(11).fill({ media_type: 'image/jpeg', data: 'AAAA' });
+  expect((await runCheck({ bike: '', age: 12, state: 'ZZ', images: eleven }, deps())).status).toBe(400);
   expect((await runCheck({ bike: '', age: 12, state: 'ZZ', images: [{ media_type: 'text/html', data: 'AAAA' }] }, deps())).status).toBe(400);
 });
 

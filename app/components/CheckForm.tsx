@@ -8,7 +8,7 @@ type StateOption = { code: string; name: string; verified: boolean };
 type Shot = { media_type: 'image/jpeg'; data: string; preview: string; name: string };
 type AgeRange = '7-14' | '15-17' | '18+';
 
-const MAX_SHOTS = 4;
+const MAX_SHOTS = 10;
 const MAX_EDGE = 1400;
 
 const AGE_RANGES: { value: AgeRange; label: string; youngest: number }[] = [
