@@ -2,6 +2,7 @@
 import { classify } from './classifier';
 import { explain, type AiWrite } from './verdictWriter';
 import { nextStep, type NextStep } from './nextStep';
+import { fitForKid, type FitNote } from './fitForKid';
 import type { ImageInput, ReaderInput, ReadResult } from './bikeReader';
 import type { BikeSpecs, ClassifierResult, Explanation, StateLaw } from './types';
 
@@ -22,6 +23,7 @@ export type CheckResponse =
         result: ClassifierResult;
         explanation: Explanation;
         next_step: NextStep | null; // written by code from the law entry (check 5)
+        fit_note: FitNote | null; // the fit-for-a-kid line, written by code from the specs and the e-bike limits (check 8)
         fallback: boolean;
         law: {
           state: string;
@@ -144,6 +146,7 @@ export async function runCheck(body: unknown, deps: PipelineDeps): Promise<Check
       result,
       ...explained,
       next_step: nextStep(result, law, age),
+      fit_note: fitForKid(read.specs, law),
       law: {
         state: law.state,
         state_name: law.state_name,

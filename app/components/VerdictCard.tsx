@@ -137,7 +137,7 @@ function Dropdown({
 // ─── component ───────────────────────────────────────────────────────────────
 
 export default function VerdictCard({ data, ageRangeLabel }: { data: CheckOk; ageRangeLabel: string }) {
-  const { specs, result, explanation, law, next_step } = data;
+  const { specs, result, explanation, law, next_step, fit_note } = data;
   const v = result.verdict as Verdict;
   const isLegal = v === 'legal';
 
@@ -185,7 +185,17 @@ export default function VerdictCard({ data, ageRangeLabel }: { data: CheckOk; ag
               <p className="type-secondary opacity-80">
                 {specs.model} for a rider {ageRangeLabel}, in {law.state_name}
               </p>
-              <h2 className="type-verdict mt-2">{HEADLINES[v]}</h2>
+              {/* Fit-for-a-kid line (check 8): written by code, shown first when the specs are past every e-bike class */}
+              {fit_note && (
+                <div className="mt-4 rounded-lg bg-gold px-4 py-3 text-ink">
+                  <p className="flex items-center gap-2 type-sub font-bold">
+                    <WarningIcon className="h-5 w-5 shrink-0" />
+                    {fit_note.title}
+                  </p>
+                  <p className="type-body mt-1">{fit_note.text}</p>
+                </div>
+              )}
+              <h2 className="type-verdict mt-4">{HEADLINES[v]}</h2>
               {explanation.why && (
                 <p className="type-body mt-3 opacity-90">{explanation.why}</p>
               )}
