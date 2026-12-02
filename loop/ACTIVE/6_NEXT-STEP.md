@@ -1,6 +1,6 @@
 # Next Step
 
-*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 1, 2026, after merging law-recheck-2026-12-01 and ui-fix to main.*
+*Rewritten at the end of every session, for a reader with zero memory. Last updated Dec 2, 2026, final-ui session.*
 
 ## Done
 
@@ -50,6 +50,10 @@ Live check results (rows 22, 23, 37, 39, Sur-Ron as text, all as 16-year-old in 
 | Sur-Ron Light Bee X (text) | off_road_only | null | 1 | — | off_road_only vs. not_legal label — both mean "can't ride on the street"; catalog has `off_road_only: true` |
 
 No wrong "legal" verdicts.
+
+Also on ui-fix (not yet in main before final-ui):
+- Standing note added to every answer footer (Cy's wording, Dec 1 evening).
+- Fit-for-a-kid line: a bike past every e-bike class opens with "A poor choice for a kid" (`lib/fitForKid.ts`, `fit_note` in response, check 8 widened).
 
 ## Next action
 
