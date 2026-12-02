@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import type { CheckResponse } from '@/lib/checkPipeline';
 import type { CheckOk } from './VerdictCard';
+import LoadingStage from './LoadingStage';
 
 type StateOption = { code: string; name: string; verified: boolean };
 type Part = { media_type: 'image/jpeg'; data: string };
@@ -168,193 +169,198 @@ export default function CheckForm({
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      onPaste={handlePaste}
-      className="space-y-6 rounded-[24px] bg-fog p-6 sm:p-8 md:rounded-[28px]"
-    >
-      {/* Listing text / link */}
-      <div>
-        <label htmlFor="bike" className="type-body font-semibold text-ink block">
-          Paste a link to the listing
-        </label>
-        <p className="mt-1 type-secondary text-slate">
-          Copy the address from your browser&rsquo;s address bar. No link? Type the bike&rsquo;s brand and model, or paste the listing&rsquo;s description.
-        </p>
-        <textarea
-          id="bike"
-          rows={3}
-          value={bike}
-          onChange={(e) => setBike(e.target.value)}
-          onDragOver={(e) => { if ([...e.dataTransfer.items].some((i) => i.kind === 'file')) e.preventDefault(); }}
-          onDrop={(e) => {
-            // A screenshot dropped here goes to the screenshot box, not into the text.
-            if (e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); }
-          }}
-          placeholder="https://www.facebook.com/marketplace/item/…"
-          className="mt-2 w-full rounded-[14px] border border-divider bg-white px-4 py-3 type-body text-ink outline-none focus:border-frame focus:ring-2 focus:ring-frame/20 placeholder:text-slate/50"
-        />
-      </div>
-
-      {/* Screenshots */}
-      <div>
-        <span className="type-body font-semibold text-ink block">And add a screenshot of the whole listing</span>
-        <p className="mt-1 type-secondary text-slate">
-          Get the photos, title, price and the full description in the shot. The more of the listing we can see, the better we can tell what the bike really is. A long screenshot is fine.
-        </p>
-        <div
-          tabIndex={0}
-          aria-label="Screenshot box. Click here, then paste a screenshot."
-          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}
-          className={`group mt-2 cursor-text rounded-[14px] border-2 border-dashed p-4 transition min-h-[80px] md:min-h-[148px] flex flex-col justify-center outline-none focus:border-frame focus:ring-2 focus:ring-frame/20 ${
-            dragging ? 'border-frame bg-white' : 'border-divider bg-white'
-          }`}
-        >
-          {partsUsed < MAX_PARTS && (
-            <p className="mb-3 flex items-center type-secondary text-slate" aria-hidden="true">
-              <span className="paste-caret mr-1.5 inline-block h-5 w-[2px] bg-ink" />
-              Click here, then paste your screenshot (Cmd+V or Ctrl+V)
-            </p>
-          )}
-          {shots.length > 0 && (
-            <ul className="mb-3 flex flex-wrap gap-3">
-              {shots.map((s, i) => (
-                <li key={i} className="relative">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.preview} alt={`Screenshot ${i + 1}`} className="h-24 w-24 rounded-[10px] border border-divider object-cover object-top" />
-                  {s.parts.length > 1 && (
-                    <span className="absolute bottom-1 left-1 rounded-full bg-ink/80 px-1.5 text-xs leading-5 text-white">
-                      long shot
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setShots((all) => all.filter((_, j) => j !== i))}
-                    className="absolute -right-2 -top-2 rounded-full bg-ink px-2 text-sm leading-6 text-white"
-                    aria-label={`Remove screenshot ${i + 1}`}
-                  >
-                    &times;
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {partsUsed < MAX_PARTS && (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => fileRef.current?.click()}
-                className="rounded-[14px] border-2 border-ink bg-white px-4 py-2.5 type-secondary font-semibold text-ink transition hover:bg-fog"
-              >
-                {shots.length ? 'Add another file' : 'Choose file'}
-              </button>
-              <span className="type-secondary text-slate">or drag it here</span>
-            </div>
-          )}
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            multiple
-            hidden
-            onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ''; }}
+    <>
+      {/* The form is hidden (not unmounted) during loading so all input state survives errors. */}
+      <form
+        onSubmit={onSubmit}
+        onPaste={handlePaste}
+        className={`space-y-6 rounded-[24px] bg-fog p-6 sm:p-8 md:rounded-[28px] ${loading ? 'hidden' : ''}`}
+      >
+        {/* Listing text / link */}
+        <div>
+          <label htmlFor="bike" className="type-body font-semibold text-ink block">
+            Paste a link to the listing
+          </label>
+          <p className="mt-1 type-secondary text-slate">
+            Copy the address from your browser&rsquo;s address bar. No link? Type the bike&rsquo;s brand and model, or paste the listing&rsquo;s description.
+          </p>
+          <textarea
+            id="bike"
+            rows={3}
+            value={bike}
+            onChange={(e) => setBike(e.target.value)}
+            onDragOver={(e) => { if ([...e.dataTransfer.items].some((i) => i.kind === 'file')) e.preventDefault(); }}
+            onDrop={(e) => {
+              // A screenshot dropped here goes to the screenshot box, not into the text.
+              if (e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); }
+            }}
+            placeholder="https://www.facebook.com/marketplace/item/…"
+            className="mt-2 w-full rounded-[14px] border border-divider bg-white px-4 py-3 type-body text-ink outline-none focus:border-frame focus:ring-2 focus:ring-frame/20 placeholder:text-slate/50"
           />
         </div>
-        <button
-          type="button"
-          onClick={() => setShowHelp(!showHelp)}
-          className="mt-2 type-secondary text-frame font-semibold underline underline-offset-4"
-        >
-          How do I take a screenshot?
-        </button>
-        {showHelp && (
-          <div className="mt-2 rounded-[14px] bg-white border border-divider p-4 type-secondary text-slate space-y-2">
-            <p><strong className="text-ink">iPhone / iPad:</strong> Press the side button and volume up at the same time. The screenshot saves to your Photos.</p>
-            <p><strong className="text-ink">Android:</strong> Press power and volume down at the same time, or swipe down and tap the screenshot icon.</p>
-            <p><strong className="text-ink">Mac:</strong> Press Cmd + Shift + 4, then drag to select the area. It saves to your desktop.</p>
-            <p><strong className="text-ink">Windows:</strong> Press Win + Shift + S, then drag to select the area. It copies to your clipboard — paste it here.</p>
-            <p><strong className="text-ink">Chromebook:</strong> Press Ctrl + Shift + Show Windows (the rectangle with two lines), then drag to select.</p>
-          </div>
-        )}
-      </div>
 
-      {/* Age segmented control */}
-      <div>
-        <span className="type-body font-semibold text-ink block">Your kid&rsquo;s age</span>
-        <div className="mt-2 flex gap-0 rounded-[14px] border border-divider bg-white p-1" role="radiogroup" aria-label="Age range">
-          {AGE_RANGES.map((r) => (
-            <button
-              key={r.value}
-              type="button"
-              role="radio"
-              aria-checked={ageRange === r.value}
-              onClick={() => setAgeRange(r.value)}
-              className={`flex-1 rounded-[10px] py-2.5 text-center type-secondary font-semibold transition ${
-                ageRange === r.value
-                  ? 'bg-frame text-white'
-                  : 'text-ink hover:bg-fog'
-              }`}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* State select */}
-      <div>
-        <label htmlFor="state" className="type-body font-semibold text-ink block">
-          Your state
-        </label>
-        <select
-          id="state"
-          value={state}
-          onChange={(e) => setState(e.target.value)}
-          className="mt-2 w-full rounded-[14px] border border-divider bg-white px-4 py-3 type-body text-ink outline-none focus:border-frame focus:ring-2 focus:ring-frame/20"
-          required
-        >
-          {states.map((s) => (
-            <option key={s.code} value={s.code}>
-              {s.name}
-              {s.verified ? '' : ' (not verified yet)'}
-            </option>
-          ))}
-        </select>
-        {/* Constitution rule 2: unverified states always labeled */}
-        {selectedState && (
-          <div className="mt-1.5">
-            {selectedState.verified ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 type-secondary font-semibold text-ink">
-                <CheckCircleIcon className="h-3.5 w-3.5" />
-                Verified by Frameline
-              </span>
-            ) : (
-              <span className="inline-block rounded-full border border-dashed border-ink px-2.5 py-0.5 type-secondary text-ink">
-                Not verified yet
-              </span>
+        {/* Screenshots */}
+        <div>
+          <span className="type-body font-semibold text-ink block">And add a screenshot of the whole listing</span>
+          <p className="mt-1 type-secondary text-slate">
+            Get the photos, title, price and the full description in the shot. The more of the listing we can see, the better we can tell what the bike really is. A long screenshot is fine.
+          </p>
+          <div
+            tabIndex={0}
+            aria-label="Screenshot box. Click here, then paste a screenshot."
+            onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}
+            className={`group mt-2 cursor-text rounded-[14px] border-2 border-dashed p-4 transition min-h-[80px] md:min-h-[148px] flex flex-col justify-center outline-none focus:border-frame focus:ring-2 focus:ring-frame/20 ${
+              dragging ? 'border-frame bg-white' : 'border-divider bg-white'
+            }`}
+          >
+            {partsUsed < MAX_PARTS && (
+              <p className="mb-3 flex items-center type-secondary text-slate" aria-hidden="true">
+                <span className="paste-caret mr-1.5 inline-block h-5 w-[2px] bg-ink" />
+                Click here, then paste your screenshot (Cmd+V or Ctrl+V)
+              </p>
             )}
+            {shots.length > 0 && (
+              <ul className="mb-3 flex flex-wrap gap-3">
+                {shots.map((s, i) => (
+                  <li key={i} className="relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.preview} alt={`Screenshot ${i + 1}`} className="h-24 w-24 rounded-[10px] border border-divider object-cover object-top" />
+                    {s.parts.length > 1 && (
+                      <span className="absolute bottom-1 left-1 rounded-full bg-ink/80 px-1.5 text-xs leading-5 text-white">
+                        long shot
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setShots((all) => all.filter((_, j) => j !== i))}
+                      className="absolute -right-2 -top-2 rounded-full bg-ink px-2 text-sm leading-6 text-white"
+                      aria-label={`Remove screenshot ${i + 1}`}
+                    >
+                      &times;
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {partsUsed < MAX_PARTS && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => fileRef.current?.click()}
+                  className="rounded-[14px] border-2 border-ink bg-white px-4 py-2.5 type-secondary font-semibold text-ink transition hover:bg-fog"
+                >
+                  {shots.length ? 'Add another file' : 'Choose file'}
+                </button>
+                <span className="type-secondary text-slate">or drag it here</span>
+              </div>
+            )}
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              multiple
+              hidden
+              onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ''; }}
+            />
           </div>
+          <button
+            type="button"
+            onClick={() => setShowHelp(!showHelp)}
+            className="mt-2 type-secondary text-frame font-semibold underline underline-offset-4"
+          >
+            How do I take a screenshot?
+          </button>
+          {showHelp && (
+            <div className="mt-2 rounded-[14px] bg-white border border-divider p-4 type-secondary text-slate space-y-2">
+              <p><strong className="text-ink">iPhone / iPad:</strong> Press the side button and volume up at the same time. The screenshot saves to your Photos.</p>
+              <p><strong className="text-ink">Android:</strong> Press power and volume down at the same time, or swipe down and tap the screenshot icon.</p>
+              <p><strong className="text-ink">Mac:</strong> Press Cmd + Shift + 4, then drag to select the area. It saves to your desktop.</p>
+              <p><strong className="text-ink">Windows:</strong> Press Win + Shift + S, then drag to select the area. It copies to your clipboard — paste it here.</p>
+              <p><strong className="text-ink">Chromebook:</strong> Press Ctrl + Shift + Show Windows (the rectangle with two lines), then drag to select.</p>
+            </div>
+          )}
+        </div>
+
+        {/* Age segmented control */}
+        <div>
+          <span className="type-body font-semibold text-ink block">Your kid&rsquo;s age</span>
+          <div className="mt-2 flex gap-0 rounded-[14px] border border-divider bg-white p-1" role="radiogroup" aria-label="Age range">
+            {AGE_RANGES.map((r) => (
+              <button
+                key={r.value}
+                type="button"
+                role="radio"
+                aria-checked={ageRange === r.value}
+                onClick={() => setAgeRange(r.value)}
+                className={`flex-1 rounded-[10px] py-2.5 text-center type-secondary font-semibold transition ${
+                  ageRange === r.value
+                    ? 'bg-frame text-white'
+                    : 'text-ink hover:bg-fog'
+                }`}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* State select */}
+        <div>
+          <label htmlFor="state" className="type-body font-semibold text-ink block">
+            Your state
+          </label>
+          <select
+            id="state"
+            value={state}
+            onChange={(e) => setState(e.target.value)}
+            className="mt-2 w-full rounded-[14px] border border-divider bg-white px-4 py-3 type-body text-ink outline-none focus:border-frame focus:ring-2 focus:ring-frame/20"
+            required
+          >
+            {states.map((s) => (
+              <option key={s.code} value={s.code}>
+                {s.name}
+                {s.verified ? '' : ' (not verified yet)'}
+              </option>
+            ))}
+          </select>
+          {/* Constitution rule 2: unverified states always labeled */}
+          {selectedState && (
+            <div className="mt-1.5">
+              {selectedState.verified ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-0.5 type-secondary font-semibold text-ink">
+                  <CheckCircleIcon className="h-3.5 w-3.5" />
+                  Verified by Frameline
+                </span>
+              ) : (
+                <span className="inline-block rounded-full border border-dashed border-ink px-2.5 py-0.5 type-secondary text-ink">
+                  Not verified yet
+                </span>
+              )}
+            </div>
+          )}
+          <p className="mt-1 type-secondary text-slate">More states are being added.</p>
+        </div>
+
+        {/* Error */}
+        {error && (
+          <p role="alert" className="rounded-[14px] border border-red bg-red-tint px-4 py-3 type-secondary font-semibold text-red">
+            {error}
+          </p>
         )}
-        <p className="mt-1 type-secondary text-slate">More states are being added.</p>
-      </div>
 
-      {/* Error */}
-      {error && (
-        <p role="alert" className="rounded-[14px] border border-red bg-red-tint px-4 py-3 type-secondary font-semibold text-red">
-          {error}
-        </p>
-      )}
+        {/* Submit */}
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-[14px] bg-frame px-5 py-4 h-[60px] type-body font-semibold text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
+        >
+          Check this bike
+        </button>
+      </form>
 
-      {/* Submit */}
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full rounded-[14px] bg-frame px-5 py-4 h-[60px] type-body font-semibold text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
-      >
-        {loading ? 'Checking\u2026 this takes about 15 seconds' : 'Check this bike'}
-      </button>
-    </form>
+      {loading && <LoadingStage stateName={selectedState?.name ?? 'your state'} />}
+    </>
   );
 }
