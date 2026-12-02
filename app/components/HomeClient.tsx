@@ -67,13 +67,13 @@ function Stoplight() {
     <div className="mt-6 flex items-stretch gap-4 sm:gap-5" aria-hidden="true">
       {/* Housing */}
       <div
-        className="shrink-0 flex flex-col"
+        className="shrink-0 flex flex-col items-center"
         style={{
           background: '#1F1F1E',
           border: '3px solid #3A3A38',
           borderRadius: narrow ? 16 : 22,
-          padding: narrow ? '12px 10px' : '18px 15px',
-          gap: narrow ? 10 : 14,
+          padding: narrow ? '14px 10px' : '14px 15px',
+          justifyContent: 'space-evenly',
         }}
       >
         {STOPLIGHT_ROWS.map((r, i) => {
