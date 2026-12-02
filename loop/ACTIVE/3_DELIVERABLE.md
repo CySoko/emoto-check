@@ -1,6 +1,6 @@
 # Deliverable: loop 1
 
-*Doc 3 of the Frameline loop system. Confirmed by Cy on Nov 27, 2026. Changes only after Cy confirms them.*
+*Doc 3 of the Frameline loop system. Confirmed by Cy on Nov 27, 2026; checks 16 and 17 added Dec 1 with Cy's confirmation. Changes only after Cy confirms them.*
 
 ## What loop 1 makes
 
@@ -28,6 +28,8 @@ Parent session 1 (Nov 26) showed three gaps: the answer ended without a next ste
 9. The parent picks an age range (7–14, 15–17 or 18+), and the answer splits when a state's age cutoff falls inside the range.
 10. The answer says who has to wear a helmet.
 11. Step-by-step instructions for getting a Facebook or OfferUp listing in are shown before the parent starts.
+16. For a model in the catalog, the answer shows what riders and reviewers report it really does (top speed, and power where reported), each with its source and labeled as reporting, beside the maker's numbers. *(Added Dec 1, confirmed by Cy.)*
+17. When a pedal bike is over the e-bike cutoff, the real read adds one line labeled as Frameline's best read, drawn from consumer and news reporting in that state, with its sources. *(Added Dec 1, ruled by Cy.)*
 
 **Proof**
 

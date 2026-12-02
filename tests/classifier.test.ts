@@ -199,6 +199,34 @@ test('pedal-less e-moto, off-road status unknown → cannot_determine, never a s
   expect(r.where_conditions.trails).toMatch(/^If it's an off-highway vehicle: [a-z]/);
 });
 
+// Dec 1 (Cy): a pedal-less e-moto nobody calls "off-road only" gets the off-road answer when the listing's
+// photos or title show a dirt-bike build. "They would be illegal unless off-road."
+test('pedal-less e-moto built like a dirt bike, off-road status unstated → off_road_only (Cy, Dec 1)', () => {
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: null, dirt_bike_build: true, build_evidence: 'Knobby tires, motocross bodywork, no headlight, mirrors or plate.' }), 16, sampleLaw);
+  expect(r.verdict).toBe('off_road_only');
+  expect(r.category).toBe('off_highway');
+  expect(r.where_ride.streets).toBe(false);
+  expect(r.missing_facts).toEqual([]);
+  expect(r.reasons[0].text).toMatch(/built like a dirt bike/);
+  expect(r.reasons[0].text).toMatch(/Knobby tires/);
+});
+
+test('pedal-less e-moto with road equipment, off-road status unstated → still cannot_determine', () => {
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 3000, max_speed_mph: 46, off_road_only: null, dirt_bike_build: false }), 16, sampleLaw);
+  expect(r.verdict).toBe('cannot_determine');
+  expect(r.where_ride.streets).toBe(false);
+});
+
+test('dirt-bike build never overrides a maker or seller who says street legal', () => {
+  const r = classify(makeSpecs({ has_pedals: false, motor_watts: 6000, max_speed_mph: 50, off_road_only: false, dirt_bike_build: true }), 17, sampleLaw);
+  expect(r.verdict).toBe('legal_with_registration');
+});
+
+test('dirt-bike build does not touch a pedal e-bike', () => {
+  const r = classify(makeSpecs({ dirt_bike_build: true }), 12, sampleLaw);
+  expect(r.verdict).toBe('legal');
+});
+
 test('pedals and off-road status both unknown at 50 mph → cannot_determine, streets not true', () => {
   const r = classify(makeSpecs({ has_pedals: null, motor_watts: null, max_speed_mph: 50, off_road_only: null }), 16, sampleLaw);
   expect(r.verdict).toBe('cannot_determine');

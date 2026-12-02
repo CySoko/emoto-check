@@ -1,0 +1,31 @@
+{
+  "_about": "Frameline's best read for a pedal bike over the e-bike cutoff (doc 3, check 17; Cy, Dec 1). Written from news and consumer reporting in each state, never law. Each source's quote was checked on its page on the date given.",
+  "CO": {
+    "over_cutoff": {
+      "text": "Most Colorado reporting is about e-motos, but police across the Front Range say they're cracking down on high-powered bikes, and bikes over the 750-watt line are named targets in places like Douglas County. Officers also say fast riders are hard to catch, and some towns now go after parents instead. Expect it to depend on where and how your kid rides, not on luck.",
+      "sources": [
+        { "source": "CBS Colorado", "url": "https://www.cbsnews.com/colorado/news/colorado-law-enforcement-modified-e-bikes-dangerous/", "date": "2026-03-12", "quote": "Law enforcement agencies across Colorado's Front Range are cracking down on high-powered electric bikes", "checked": "2026-12-01" },
+        { "source": "Axios Denver (Douglas County)", "url": "https://www.axios.com/local/douglas/2026/06/09/douglas-county-e-moto-rules-safety-concerns", "date": "2026-06-09", "quote": "He adds vehicles exceeding the state's 750-watt e-bike threshold are among the proposal's primary targets.", "checked": "2026-12-01" },
+        { "source": "Denver Gazette", "url": "https://www.denvergazette.com/2026/06/08/as-juvenile-e-motorcycle-riders-zoom-out-of-control-counties-threaten-to-go-after-parents/", "date": "2026-06-08", "quote": "Because the bikes reach such high speeds, violators are hard to catch and ticket", "checked": "2026-12-01" }
+      ]
+    }
+  },
+  "CA": {
+    "over_cutoff": {
+      "text": "California is the riskiest of the three to chance it. Since Jan 1, 2026, police can impound for at least 48 hours a bike that isn't a legal e-bike and goes over 20 mph on the motor when the rider isn't licensed, and cities are running enforcement operations that end in impounds.",
+      "sources": [
+        { "source": "California Highway Patrol", "url": "https://www.chp.ca.gov/news-alerts/news-list/new-year-new-laws--chp-highlights-public-safety-laws-taking-effect-in-2026", "date": "2026-01", "quote": "Assembly Bill 875 authorizes a peace officer to impound a vehicle for at least 48 hours if the vehicle has fewer than four wheels but does not meet the definition of an electric bicycle", "checked": "2026-12-01" },
+        { "source": "ABC30 Fresno (Clovis police)", "url": "https://abc30.com/post/clovis-police-target-unsafe-bike-use-amid-rise-juvenile-incidents/19082960/", "date": "2026-05-12", "quote": "Over the weekend, officers conducted an enforcement operation that resulted in 21 stops.", "checked": "2026-12-01" }
+      ]
+    }
+  },
+  "NJ": {
+    "over_cutoff": {
+      "text": "New Jersey has been writing tickets since July 19, 2026, and police can impound bikes that aren't registered or insured. A bike over the e-bike cutoff can't be registered as an e-bike at all, so it's exposed from the first stop.",
+      "sources": [
+        { "source": "KYW Newsradio", "url": "https://www.audacy.com/kywnewsradio/news/local/nj-e-bike-license-registration", "date": "2026-07-17", "quote": "Police will begin issuing $50 tickets and impounding unregistered or uninsured bikes starting on July 19.", "checked": "2026-12-01" },
+        { "source": "News 12 New Jersey", "url": "https://newjersey.news12.com/2026/07/19/new-jersey-e-bike-law-takes-effect-license-registration-and-insurance-now-required/6ZkNuhlnZBD9VD0EJkALC4", "date": "2026-07-19", "quote": "Enforcement of New Jersey's new e-bike law began Sunday", "checked": "2026-12-01" }
+      ]
+    }
+  }
+}

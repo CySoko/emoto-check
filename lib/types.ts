@@ -93,6 +93,10 @@ export interface BikeSpecs {
   model_mismatch: string | null; // plain-text warning when the two disagree
   mod_signs: ModSign[]; // signs of modification, never proof
   off_road_only: boolean | null; // sold/marked "off-road use only" / "not street legal" (added Nov 4)
+  // Added Dec 1 (Cy): what the photos and title show it's built as. true = dirt-bike build (knobbies, MX bodywork,
+  // no road lights, mirrors or plate); false = road equipment. Read by the AI; the classifier decides what it means.
+  dirt_bike_build?: boolean | null;
+  build_evidence?: string | null;
 }
 
 export interface ModSign {

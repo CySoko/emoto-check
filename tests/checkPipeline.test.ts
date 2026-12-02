@@ -117,3 +117,23 @@ test('sources carry a readable label, and a drafted entry says so with its date'
   const s = r.body.law.sources.find((x) => x.url === law.ebike_classes[1].max_watts.source);
   expect(s?.label).toBe('T.S. 1-2');
 });
+
+// Dec 1 (checks 16 and 17): reported specs and the best read ride along with the answer, from their own data.
+test('the answer carries reported specs for the model, and the best read for a pedal bike over the cutoff', async () => {
+  const reported = [{ model: 'Test Bike', reports: [{ summary: '40 mph once unlocked', top_mph: 40, quote: 'q q q q q q', url: 'https://example.com', source: 'Mag', kind: 'review' as const, date: null, checked: '2026-12-01' }] }];
+  const bestReads = { ZZ: { over_cutoff: { text: 'Best read here.', sources: [] } } };
+  const over = deps({ read: vi.fn(async () => ({ ok: true as const, specs: makeSpecs({ has_pedals: true, motor_watts: 1500, max_speed_mph: 35 }) })), reported, bestReads });
+  const r = await runCheck({ bike: 'Test Bike', age: 16, state: 'ZZ' }, over);
+  expect(r.status).toBe(200);
+  if (r.status !== 200) return;
+  expect(r.body.reported).toHaveLength(1);
+  expect(['moped', 'motorcycle']).toContain(r.body.result.category);
+  expect(r.body.best_read?.text).toBe('Best read here.');
+});
+
+test('a legal e-bike gets no best read, and no data means empty reporting', async () => {
+  const r = await runCheck({ bike: 'Test Bike', age: 12, state: 'ZZ' }, deps());
+  if (r.status !== 200) throw new Error('expected 200');
+  expect(r.body.reported).toEqual([]);
+  expect(r.body.best_read).toBeNull();
+});

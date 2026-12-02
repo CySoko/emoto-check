@@ -1,0 +1,138 @@
+[
+  {
+    "model": "Sur-Ron Light Bee X",
+    "reports": [
+      {
+        "summary": "Shipped governed to about 16 mph; 45–50 mph once unlocked",
+        "top_mph": 50,
+        "quote": "A quick YouTube search shows how easy it is to “hack” the Light Bee’s electronics and unlock a top speed of 45-50 mph.",
+        "url": "https://www.cyclenews.com/2022/07/article/surron-light-bee-x-review/",
+        "source": "Cycle News",
+        "kind": "review",
+        "date": "2022-07-28",
+        "checked": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "model": "Talaria XXX (X3)",
+    "reports": [
+      {
+        "summary": "Sold limited to 20 mph in the US; owner videos show 49 mph in Sport mode, and 54 mph on the speedometer",
+        "top_mph": 54,
+        "quote": "A range test video posted by Talaria Boys shows the bike hitting a top speed of 49 mph in Sport mode and 27 mph top speed in Eco mode.",
+        "url": "https://www.slashgear.com/1746619/talaria-xxx-how-fast-top-speed/",
+        "source": "SlashGear",
+        "kind": "review",
+        "date": null,
+        "checked": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "model": "Sur-Ron Ultra Bee",
+    "reports": [
+      {
+        "summary": "Tested at a 56 mph top speed",
+        "top_mph": 56,
+        "quote": "The Ultra Bee has a top speed of 56 mph and a claimed 87 miles of range (depending on riding conditions, of course).",
+        "url": "https://www.cyclenews.com/2023/11/article/2023-surron-ultra-bee-review/",
+        "source": "Cycle News",
+        "kind": "review",
+        "date": "2023-11-16",
+        "checked": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "model": "Sur-Ron Hyper Bee",
+    "reports": [
+      {
+        "summary": "Reviewed at a 34 mph top speed",
+        "top_mph": 34,
+        "quote": "It has a top speed of 34 miles per hour.",
+        "url": "https://www.cyclenews.com/2025/05/article/2025-surron-hyper-bee-review/",
+        "source": "Cycle News",
+        "kind": "review",
+        "date": "2025-05",
+        "checked": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "model": "Talaria Sting R MX4",
+    "reports": [
+      {
+        "summary": "Reported top speed of 52 mph",
+        "top_mph": 52,
+        "quote": "Thanks to this setup, the bike can hit a rather impressive top speed of 52 miles per hour.",
+        "url": "https://insideevs.com/news/661418/talaria-sting-electric-bike-luna-cycle/",
+        "source": "InsideEVs",
+        "kind": "review",
+        "date": "2023",
+        "checked": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "model": "Super73-S2",
+    "reports": [
+      {
+        "summary": "Tested at 39 mph in its off-road mode (31 mph on throttle alone)",
+        "top_mph": 39,
+        "quote": "While testing this bike in off-road mode, our maximum speed was 39 mph.",
+        "url": "https://www.outdoorgearlab.com/reviews/biking/electric-bike/super73-s2",
+        "source": "OutdoorGearLab",
+        "kind": "review",
+        "date": "2023-05-23",
+        "checked": "2026-12-01",
+        "note": "Tested in 2023. Super73 says bikes paired with its app after Jan 1, 2025 stay in Class 2."
+      }
+    ]
+  },
+  {
+    "model": "Ride1Up Revv 1",
+    "reports": [
+      {
+        "summary": "A little over 33 mph in its unlockable Off-Road mode",
+        "top_mph": 33,
+        "quote": "There's also an unlockable \"Off-Road\" mode that removes the speed limit altogether and lets the bike go a little over 33 mph (based on my testing as a roughly 230-pound rider).",
+        "url": "https://www.cnn.com/cnn-underscored/reviews/ride1up-revv-1",
+        "source": "CNN Underscored",
+        "kind": "review",
+        "date": null,
+        "checked": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "model": "Yozma IN 10 Pro",
+    "reports": [
+      {
+        "summary": "Over 40 mph in its fastest mode",
+        "top_mph": 40,
+        "quote": "Top speed climbs beyond 40 mph, and throttle response becomes substantially more aggressive.",
+        "url": "https://riderguide.com/reviews/yozma-in10-pro-review/",
+        "source": "RiderGuide",
+        "kind": "review",
+        "date": "2026",
+        "checked": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "model": "Yozma IN 10",
+    "reports": [
+      {
+        "summary": "Rated 40 mph; usually plateaus around 35 mph in testing",
+        "top_mph": 35,
+        "quote": "That 40mph figure takes a long runway and the motor usually plateaus around 35.",
+        "url": "https://electrek.co/2026/04/18/yozma-in10-review-1200-somehow-buys-a-40mph-ultra-capable-mini-electric-dirtbike/",
+        "source": "Electrek",
+        "kind": "review",
+        "date": "2026-04-18",
+        "checked": "2026-12-01"
+      }
+    ]
+  }
+]
